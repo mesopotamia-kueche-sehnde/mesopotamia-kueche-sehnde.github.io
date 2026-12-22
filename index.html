@@ -129,6 +129,7 @@
       object-fit: cover;
       border-radius: 8px;
       background: var(--surface);
+      display: block;
     }
     .row { display: flex; justify-content: space-between; align-items: baseline; gap: 0.5rem; }
     .price { font-weight: 700; color: var(--accent); white-space: nowrap; }
@@ -230,7 +231,7 @@
   <script>
     (function () {
       var SHEET_ID = "1wFG8QbyTU3FbbpjSoPQS5zI1LC61aLTNDKVOEe6ho40";
-      var CACHE_KEY = "mesopotamia_menu_cache_v15";
+      var CACHE_KEY = "mesopotamia_menu_cache_v17";
       var RTL = { ar: true };
 
       var UI = {
@@ -395,13 +396,3 @@
         var map = normMap(state.settings);
         return map[String(key).toLowerCase()] || "";
       }
-
-      function resolvePhotoUrl(photo, imgBase) {
-        var clean = String(photo || "").trim().replace(/^\/+/, "");
-        if (!clean) return "";
-        if (/^https?:\/\//i.test(clean)) return clean;
-        var base = String(imgBase || "").trim();
-        if (!base || base.indexOf("raw.githubusercontent.com") !== -1) {
-          base = "images/";
-        } else {
-          base = base.replace(/\/?
