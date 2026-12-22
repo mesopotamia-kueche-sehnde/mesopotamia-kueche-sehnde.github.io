@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://mesopotamia-kueche-sehnde.github.io/sitemap.xml
