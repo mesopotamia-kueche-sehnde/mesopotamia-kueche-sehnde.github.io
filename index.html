@@ -235,6 +235,29 @@ footer a { color: var(--hero-fg); }
 .legal p { max-width: 68ch; }
 .todo { background: #fff3a0; color: #000; outline: 2px dashed #d08a00; padding: 0 4px; border-radius: 4px; }
 
+/* digital menu */
+.banner { background: var(--accent); color: var(--on-accent); font-weight: 600; text-align: center; padding: 8px 0; }
+.dishes { display: grid; gap: 14px; grid-template-columns: 1fr; }
+@media (min-width: 760px) { .dishes { grid-template-columns: 1fr 1fr; } }
+.dish { background: var(--surface); border: 1px solid var(--line); border-radius: 12px; overflow: hidden; display: flex; flex-direction: column; }
+.dish-img { width: 100%; aspect-ratio: 16 / 9; object-fit: cover; display: block; background: var(--line); }
+.dish-body { padding: 14px 16px 16px; display: flex; flex-direction: column; gap: 8px; }
+.dish-head { display: flex; justify-content: space-between; gap: 12px; align-items: baseline; }
+.dish-head h4 { margin: 0; font: 400 1.2rem var(--font-display); }
+html[lang="ar"] .dish-head h4 { font-family: var(--font-ar); font-weight: 600; }
+.dish-price { font-weight: 700; white-space: nowrap; }
+.badges { display: flex; flex-wrap: wrap; gap: 6px; }
+.badge { font-size: 13px; font-weight: 600; padding: 3px 10px; border-radius: 999px; border: 1px solid var(--line); background: var(--bg); }
+.badge.diet { border-color: #2e7d32; color: #2e7d32; }
+.badge.disc-b { border-color: var(--accent); background: color-mix(in srgb, var(--accent) 22%, transparent); }
+.chip { display: inline-block; min-width: 22px; text-align: center; font-weight: 700; font-size: 13px; padding: 1px 6px; border-radius: 6px; background: var(--hero); color: var(--hero-fg); }
+.allerg-legend { margin-top: 28px; background: var(--surface); border: 1px solid var(--line); border-radius: 12px; padding: 18px 20px; }
+.legend { list-style: none; padding: 0; margin: 10px 0; display: grid; gap: 6px 18px; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); }
+.item s { color: var(--muted); font-weight: 400; }
+.disc { color: var(--danger); font-weight: 600; }
+.codes { font-weight: 700; }
+html[lang="zh"] body, html[lang="zh"] input, html[lang="zh"] select, html[lang="zh"] textarea, html[lang="zh"] button { font-family: var(--font-body), "PingFang SC", "Microsoft YaHei", "Noto Sans SC", sans-serif; }
+
 /* action bar */
 .bar {
   position: fixed; inset: auto 0 0 0; z-index: 30; background: var(--surface); border-top: 1px solid var(--line);
@@ -268,6 +291,7 @@ footer a { color: var(--hero-fg); }
         <button type="button" data-lang="en" aria-pressed="false">EN</button>
         <button type="button" data-lang="tr" aria-pressed="false">TR</button>
         <button type="button" data-lang="ar" aria-pressed="false">AR</button>
+        <button type="button" data-lang="zh" aria-pressed="false">ZH</button>
       </div>
     </div>
     <nav class="nav view-main" aria-label="Navigation">
@@ -283,6 +307,7 @@ footer a { color: var(--hero-fg); }
     </nav>
   </div>
 </header>
+<div class="banner" id="banner" hidden><div class="wrap" id="bannerText"></div></div>
 
 <div id="top" class="hero view-main">
   <img class="hero-img" onerror="this.style.display='none'" src="hero.jpg" alt="Außenansicht des Restaurants an der Breiten Straße in Sehnde" width="1024" height="744">
@@ -418,9 +443,9 @@ footer a { color: var(--hero-fg); }
   <section id="menu">
     <div class="wrap">
       <h2 data-i18n="menuTitle">Speisekarte</h2>
-      <div class="menu-box">
-        <p data-i18n="menuSoon">Unsere Speisekarte mit allen Gerichten und Preisen folgt hier in Kürze.</p>
-      </div>
+      <p class="sec-intro" id="menuIntro"></p>
+      <div id="menuDetail"></div>
+      <div class="allerg-legend" id="allergLegend"></div>
     </div>
   </section>
 
@@ -685,6 +710,8 @@ footer a { color: var(--hero-fg); }
     <!-- TODO-FILL: Besser Google Fonts lokal einbinden (Schriftdateien ins Repository legen), dann diesen Abschnitt löschen. -->
     <h3>4. Externe Programmbibliothek (QR-Code)</h3>
     <p>Für die Darstellung des QR-Codes wird eine Programmbibliothek vom Content Delivery Network cdnjs (Cloudflare, Inc., 101 Townsend St., San Francisco, CA 94107, USA) geladen. Dabei wird Ihre IP-Adresse an den Anbieter übertragen. Rechtsgrundlage ist Art. 6 Abs. 1 lit. f DSGVO.</p>
+    <h3>4a. Speisekarte aus Google Sheets</h3>
+    <p>Die Speisekarte (Gerichte, Preise, Zutaten, Allergene) wird beim Aufruf der Seite aus einer Google-Tabelle geladen (Google Ireland Limited, Gordon House, Barrow Street, Dublin 4, Irland). Dabei wird Ihre IP-Adresse an Google übertragen, die Server können sich auch in den USA befinden. Rechtsgrundlage ist Art. 6 Abs. 1 lit. f DSGVO (Interesse an einer stets aktuellen Speisekarte). Ihre Bestellangaben werden dabei nicht übertragen.</p>
     <h3>5. Spracheinstellung im Browser</h3>
     <p>Wenn Sie die Sprache wechseln, speichert Ihr Browser diese Auswahl lokal auf Ihrem Gerät (localStorage). Die Information verlässt Ihr Gerät nicht und dient nur dazu, die Seite beim nächsten Besuch in Ihrer Sprache anzuzeigen. Dies ist für den von Ihnen gewünschten Dienst erforderlich (§ 25 Abs. 2 Nr. 2 TDDDG).</p>
     <h3>6. Reservierung und Bestellung</h3>
@@ -874,7 +901,31 @@ footer a { color: var(--hero-fg); }
     }
   };
 
-  var LANGS = ["de", "en", "tr", "ar"];
+  T.zh = Object.assign({}, T.en, {
+    nHome: "首页", nOrder: "订餐", nMenu: "菜单", nAbout: "关于我们", nReserve: "订座", nContact: "联系我们", nShop: "自取下单", nReviews: "评价", nStory: "我们的美食",
+    lead: "位于森德市中心的东方美食。可堂食、外带或外送。", reserve: "预订餐桌", orderNow: "在线订餐",
+    addrLabel: "地址", hoursLabel: "营业时间", hoursVal: "每天 11:30 – 22:00", hoursNote: "节假日营业时间可能不同。", phoneLabel: "电话", copy: "复制", copied: "已复制",
+    orderTitle: "订餐", orderIntro: "请选择外送或自取，您将直接进入合作平台的订餐页面。",
+    deliveryTitle: "外送", deliveryText: "美食送到您家，配送费由平台决定。", pickupTitle: "自取", pickupText: "在线下单，到餐厅取餐，地址：Breite Straße 35。",
+    menuTitle: "菜单", aboutTitle: "关于我们", aboutText: "Matyar 位于森德市中心的 Breite Straße，提供东方菜肴、纯素选择和户外座位。",
+    tagOutdoor: "户外座位", tagVegan: "纯素选择", tagTakeaway: "可外带", tagRoom: "独立包间", tagHappy: "欢乐时光餐点", reviews: "谷歌评价",
+    resTitle: "预订餐桌", resIntro: "请填写表格，然后一键通过 WhatsApp 或短信发送给餐厅。",
+    fName: "姓名", fPhone: "您的电话号码", fDate: "日期", fTime: "时间", fGuests: "人数", fNotes: "备注（选填）",
+    submit: "准备预订请求", pickTime: "选择时间", person: "位", persons: "位",
+    eName: "请输入您的姓名。", ePhone: "请输入有效的电话号码。", eDate: "请选择今天或之后的日期。", eTime: "请选择时间。",
+    sumTitle: "您的预订请求", sendWa: "通过 WhatsApp 发送", sendSms: "通过短信发送", sumCopy: "复制文本", sumEdit: "修改",
+    kName: "姓名", kPhone: "电话", kDate: "日期", kTime: "时间", kGuests: "人数", kNotes: "备注",
+    contactTitle: "联系方式与路线", mapOpen: "在谷歌地图中查看", mapRoute: "规划路线", qrTitle: "二维码", legalPriv: "隐私政策", storyMore: "了解我们的美食",
+    directOrder: "自取下单", shopTitle: "自取下单", shopIntro: "选择菜品，到餐厅取餐。订单通过 WhatsApp 发送给我们，经我们确认后生效，取餐时付款。",
+    cartTitle: "您的订单", cartEmpty: "尚未选择菜品。", total: "合计", oTime: "取餐时间（今天）",
+    oTerms: "我确认下单并将前来取餐。如未取餐，餐厅可收取订单金额。", oSubmit: "核对订单",
+    eoCart: "请至少选择一道菜。", eoLate: "请选择更晚的取餐时间。", eoTerms: "请同意以上条款。", eoNoSlot: "今天已无可选取餐时间，请致电我们。",
+    osTitle: "核对您的订单", osWarn: "订单尚未发送。请点击 WhatsApp 或短信发送，餐厅确认后生效。", osNr: "订单号",
+    revTitle: "评价", revIntro: "客人在谷歌上的评价。", revRead: "查看全部评价", revWrite: "写评价",
+    callToast: "电话没有拨出？号码：", barCall: "致电", barOrder: "订餐", barReserve: "订座"
+  });
+
+  var LANGS = ["de", "en", "tr", "ar", "zh"];
   var lang = "de";
   var lastSummary = null;
 
@@ -914,7 +965,7 @@ footer a { color: var(--hero-fg); }
       btns[j].setAttribute("aria-pressed", btns[j].getAttribute("data-lang") === l ? "true" : "false");
     }
     buildGuests(); buildTimes(); clearErrors();
-    buildOrderTimes(); renderCart(); if (lastOrder && !$("orderSummary").hidden) renderOrderSummary();
+    buildOrderTimes(); buildMenuViews(); renderCart(); if (lastOrder && !$("orderSummary").hidden) renderOrderSummary();
     if (lastSummary && !$("summary").hidden) renderSummary();
   }
 
@@ -1035,54 +1086,268 @@ footer a { color: var(--hero-fg); }
   $("copyPhone").addEventListener("click", function () {
     copyText(PHONE_DISPLAY, this, T[lang].copied, function () { return T[lang].copy; });
   });
-  /* ---- direct pickup order, sent by WhatsApp ---- */
-  var MENU_IS_EXAMPLE = true; /* set to false once the real menu is entered below */
-  var MENU = [
-    { cat: 'Vorspeisen', items: [
-      { id: 'v1', name: 'Linsensuppe', desc: 'Rote Linsen, Zitrone', price: 5.5 },
-      { id: 'v2', name: 'Gemischter Salat', desc: 'Mit Schafskäse', price: 9.9 },
-      { id: 'v3', name: 'Gefüllte Weinblätter', desc: 'Sechs Stück', price: 8.5 }
-    ] },
-    { cat: 'Hauptgerichte', items: [
-      { id: 'h1', name: 'Gegrillte Hähnchenspieße', desc: 'Mit Reis und Salat', price: 15.9 },
-      { id: 'h2', name: 'Lammkoteletts', desc: 'Mit Gemüse und Reis', price: 24.9 },
-      { id: 'h3', name: 'Vegane Gemüsepfanne', desc: 'Mit Bulgur', price: 13.9 }
-    ] },
-    { cat: 'Getränke', items: [
-      { id: 'g1', name: 'Ayran', desc: '0,25 l', price: 2.5 },
-      { id: 'g2', name: 'Tee', desc: 'Schwarzer Tee', price: 2.2 },
-      { id: 'g3', name: 'Cola', desc: '0,33 l', price: 3.0 }
-    ] }
-  ];
+  /* ---- digital menu from Google Sheet + direct pickup order ---- */
+  /* Sheet must be shared as "Anyone with the link". Tabs: Menu, Settings, Allergens_Ref, Categories. */
+  var SHEET_ID = '1wFG8QbyTU3FbbpjSoPQS5zI1LC61aLTNDKVOEe6ho40';
+  var SHEET_TABS = { menu: 'Menu', settings: 'Settings', allergens: 'Allergens_Ref', categories: 'Categories' };
+  var DATA = {"menu": [{"ID": "M001", "Category": "Grillgerichte", "Meal_DE": "Adana Kebap Teller", "Meal_EN": "Adana Kebab Plate", "Meal_TR": "Adana Kebap Tabağı", "Meal_AR": "طبق أضنة كباب", "Meal_ZH": "阿达纳烤肉拼盘", "Price": "15.5", "Midday_Discount": "x", "Direct_Order_Discount": "yes", "Daily_Special": "", "Season": "", "Valid_From": "", "Valid_Until": "", "Dietary": "", "Allergen_Codes": "A, G", "Zutaten_Allergene_DE": "Lamm- & Rinderhackfleisch, Fladenbrot, Joghurt", "Ingredients_Allergens_EN": "Lamb & beef mince, flatbread, yogurt", "Ingredients_Allergens_TR": "Kuzu ve dana kıyma, pide/lavaş, yoğurt", "Ingredients_Allergens_AR": "لحم ضأن وبقر مفروم، خبز مسطح، زبادي", "Ingredients_Allergens_ZH": "羊肉和牛肉碎、烤饼、酸奶", "Portion_Size": "350g", "Prep_Note": "Gegrillt auf Holzkohle mit Reis & Salat", "Prep_Note_TR": "Odun kömüründe ızgara, pilav ve salata ile", "Prep_Note_AR": "مشوي على الفحم مع أرز وسلطة", "Prep_Note_ZH": "炭火烤制，配米饭和沙拉", "Photo_Filename": "adana-kebap.jpeg", "Available": "yes"}, {"ID": "M002", "Category": "Grillgerichte", "Meal_DE": "Lammspieß Teller (Kuzu Şiş)", "Meal_EN": "Lamb Skewer Plate", "Meal_TR": "Kuzu Şiş Tabağı", "Meal_AR": "طبق شيش لحم ضأن", "Meal_ZH": "烤羊肉串拼盘", "Price": "17.9", "Midday_Discount": "no", "Direct_Order_Discount": "yes", "Daily_Special": "", "Season": "", "Valid_From": "", "Valid_Until": "", "Dietary": "", "Allergen_Codes": "A, G", "Zutaten_Allergene_DE": "Lammfleisch, Fladenbrot, Knoblauchjoghurt", "Ingredients_Allergens_EN": "Lamb, flatbread, garlic yogurt", "Ingredients_Allergens_TR": "Kuzu eti, pide/lavaş, sarımsaklı yoğurt", "Ingredients_Allergens_AR": "لحم ضأن، خبز مسطح، زبادي بالثوم", "Ingredients_Allergens_ZH": "羊肉、烤饼、蒜味酸奶", "Portion_Size": "380g", "Prep_Note": "Mariniert in Kräutern, mit Grillgemüse", "Prep_Note_TR": "Otlarla marine edilmiş, ızgara sebzeler ile", "Prep_Note_AR": "متبل بالأعشاب، مع خضار مشوية", "Prep_Note_ZH": "香草腌制，配烤蔬菜", "Photo_Filename": "lammspiess.jpg", "Available": "yes"}, {"ID": "M003", "Category": "Grillgerichte", "Meal_DE": "Mesopotamia Grillplatte", "Meal_EN": "Mesopotamia Mixed Grill", "Meal_TR": "Mezopotamya Karışık Izgara", "Meal_AR": "طبق مشاوي بلاد الرافدين المشكل", "Meal_ZH": "美索不达米亚混合烧烤拼盘", "Price": "21.5", "Midday_Discount": "no", "Direct_Order_Discount": "yes", "Daily_Special": "", "Season": "", "Valid_From": "", "Valid_Until": "", "Dietary": "", "Allergen_Codes": "A, G, K", "Zutaten_Allergene_DE": "Lamm, Hähnchen, Adana, Fladenbrot, Sesamsoße", "Ingredients_Allergens_EN": "Lamb, chicken, Adana, flatbread, sesame sauce", "Ingredients_Allergens_TR": "Kuzu, tavuk, Adana, pide/lavaş, tahin sosu", "Ingredients_Allergens_AR": "لحم ضأن، دجاج، أضنة، خبز مسطح، صلصة سمسم", "Ingredients_Allergens_ZH": "羊肉、鸡肉、阿达纳烤肉、烤饼、芝麻酱", "Portion_Size": "500g", "Prep_Note": "Für 1 Person, mit Bulgur und Salat", "Prep_Note_TR": "1 kişilik, bulgur pilavı ve salata ile", "Prep_Note_AR": "لشخص واحد، مع برغل وسلطة", "Prep_Note_ZH": "单人份，配碾碎干小麦和沙拉", "Photo_Filename": "grillplatte.jpg", "Available": "yes"}, {"ID": "M004", "Category": "Mittagstisch", "Meal_DE": "Tavuk Şiş Mittagsteller", "Meal_EN": "Chicken Skewer Lunch Plate", "Meal_TR": "Tavuk Şiş Öğle Tabağı", "Meal_AR": "طبق غداء شيش دجاج", "Meal_ZH": "烤鸡肉串午市套餐", "Price": "12.5", "Midday_Discount": "x", "Direct_Order_Discount": "yes", "Daily_Special": "Mon", "Season": "", "Valid_From": "", "Valid_Until": "", "Dietary": "", "Allergen_Codes": "A, G", "Zutaten_Allergene_DE": "Hähnchenbrust, Fladenbrot, Joghurt-Dip", "Ingredients_Allergens_EN": "Chicken breast, flatbread, yogurt dip", "Ingredients_Allergens_TR": "Tavuk göğsü, pide/lavaş, yoğurt sos", "Ingredients_Allergens_AR": "صدر دجاج، خبز مسطح، غموس زبادي", "Ingredients_Allergens_ZH": "鸡胸肉、烤饼、酸奶蘸酱", "Portion_Size": "300g", "Prep_Note": "Mittagsangebot inkl. kleinem Salat", "Prep_Note_TR": "Küçük salata dahil öğle menüsü", "Prep_Note_AR": "عرض الغداء يشمل سلطة صغيرة", "Prep_Note_ZH": "午市特惠，含小份沙拉", "Photo_Filename": "tavuk-sis.jpg", "Available": "yes"}, {"ID": "M005", "Category": "Tagesgericht", "Meal_DE": "Linsensuppe nach Hausart", "Meal_EN": "Homemade Lentil Soup", "Meal_TR": "Ev Yapımı Mercimek Çorbası", "Meal_AR": "شوربة عدس منزلية", "Meal_ZH": "家常扁豆汤", "Price": "6.5", "Midday_Discount": "x", "Direct_Order_Discount": "yes", "Daily_Special": "Daily", "Season": "", "Valid_From": "", "Valid_Until": "", "Dietary": "Vegan", "Allergen_Codes": "A", "Zutaten_Allergene_DE": "Rote Linsen, Gewürze, serviert mit Brot", "Ingredients_Allergens_EN": "Red lentils, spices, served with bread", "Ingredients_Allergens_TR": "Kırmızı mercimek, baharatlar, ekmek ile", "Ingredients_Allergens_AR": "عدس أحمر، توابل، يُقدّم مع خبز", "Ingredients_Allergens_ZH": "红扁豆、香料、配面包", "Portion_Size": "350ml", "Prep_Note": "Täglich frisch gekocht", "Prep_Note_TR": "Her gün taze pişirilir", "Prep_Note_AR": "تُطهى طازجة يومياً", "Prep_Note_ZH": "每日新鲜现煮", "Photo_Filename": "linsensuppe.jpg", "Available": "yes"}, {"ID": "M006", "Category": "Vegetarisch", "Meal_DE": "Falafel Teller", "Meal_EN": "Falafel Plate", "Meal_TR": "Falafel Tabağı", "Meal_AR": "طبق فلافل", "Meal_ZH": "炸鹰嘴豆饼拼盘", "Price": "11.5", "Midday_Discount": "x", "Direct_Order_Discount": "yes", "Daily_Special": "", "Season": "", "Valid_From": "", "Valid_Until": "", "Dietary": "Vegan", "Allergen_Codes": "A, K", "Zutaten_Allergene_DE": "Kichererbsen, Sesampaste (Tahini), Fladenbrot", "Ingredients_Allergens_EN": "Chickpeas, sesame paste (tahini), flatbread", "Ingredients_Allergens_TR": "Nohut, tahin (susam ezmesi), pide/lavaş", "Ingredients_Allergens_AR": "حمص، طحينة (معجون سمسم)، خبز مسطح", "Ingredients_Allergens_ZH": "鹰嘴豆、芝麻酱（塔希尼）、烤饼", "Portion_Size": "320g", "Prep_Note": "Mit Hummus, Tabouleh & Salat", "Prep_Note_TR": "Humus, tabule ve salata ile", "Prep_Note_AR": "مع حمص وتبولة وسلطة", "Prep_Note_ZH": "配鹰嘴豆泥、塔布勒沙拉及蔬菜沙拉", "Photo_Filename": "falafel-teller.jpg", "Available": "yes"}, {"ID": "M007", "Category": "Vorspeisen", "Meal_DE": "Meze Platte (Kalt & Warm)", "Meal_EN": "Mixed Meze Platter", "Meal_TR": "Karışık Meze Tabağı (Soğuk & Sıcak)", "Meal_AR": "طبق مقبلات مشكل (بارد وساخن)", "Meal_ZH": "冷热混合开胃菜拼盘", "Price": "10.9", "Midday_Discount": "no", "Direct_Order_Discount": "yes", "Daily_Special": "", "Season": "", "Valid_From": "", "Valid_Until": "", "Dietary": "Vegetarisch", "Allergen_Codes": "A, G, H, K", "Zutaten_Allergene_DE": "Hummus, Cacık, Sigara Böreği, Walnüsse", "Ingredients_Allergens_EN": "Hummus, cacık, sigara böreği, walnuts", "Ingredients_Allergens_TR": "Humus, cacık, sigara böreği, ceviz", "Ingredients_Allergens_AR": "حمص، جاجيك، سيجارا بوريك، جوز", "Ingredients_Allergens_ZH": "鹰嘴豆泥、黄瓜酸奶、炸奶酪卷、核桃", "Portion_Size": "280g", "Prep_Note": "Ideal als Vorspeise zum Teilen", "Prep_Note_TR": "Paylaşım için ideal başlangıç", "Prep_Note_AR": "مثالي كمقبلات للمشاركة", "Prep_Note_ZH": "适合分享的开胃前菜", "Photo_Filename": "meze-platte.jpg", "Available": "yes"}, {"ID": "M008", "Category": "Saisonales", "Meal_DE": "Festtags-Lammhaxe mit Zimtreis", "Meal_EN": "Festive Lamb Shank with Spiced Rice", "Meal_TR": "Tarçınlı Pilav ile Özel Kuzu İncik", "Meal_AR": "موزة لحم ضأن احتفالية مع أرز متبل", "Meal_ZH": "节日香料羊胫骨配肉桂饭", "Price": "22.9", "Midday_Discount": "no", "Direct_Order_Discount": "yes", "Daily_Special": "", "Season": "Christmas", "Valid_From": "2026-12-01", "Valid_Until": "2026-12-31", "Dietary": "", "Allergen_Codes": "G, H", "Zutaten_Allergene_DE": "Lammhaxe, Butterreis, Mandeln, Rosinen", "Ingredients_Allergens_EN": "Lamb shank, butter rice, almonds, raisins", "Ingredients_Allergens_TR": "Kuzu incik, tereyağlı pilav, badem, kuru üzüm", "Ingredients_Allergens_AR": "موزة ضأن، أرز بالزبدة، لوز، زبيب", "Ingredients_Allergens_ZH": "羊膝、黄油饭、杏仁、葡萄干", "Portion_Size": "450g", "Prep_Note": "Langsam geschmort, nur im Dezember", "Prep_Note_TR": "Ağır ateşte pişirilmiş, sadece Aralık ayında", "Prep_Note_AR": "مطبوخ على نار هادئة، متوفر في ديسمبر فقط", "Prep_Note_ZH": "慢火炖煮，仅限十二月供应", "Photo_Filename": "festtags-lammhaxe.jpg", "Available": "yes"}, {"ID": "M009", "Category": "Getränke", "Meal_DE": "Hausgemachter Ayran", "Meal_EN": "Homemade Ayran", "Meal_TR": "Ev Yapımı Ayran", "Meal_AR": "عيران منزلي", "Meal_ZH": "自制酸奶饮品 (Ayran)", "Price": "3.2", "Midday_Discount": "no", "Direct_Order_Discount": "no", "Daily_Special": "", "Season": "", "Valid_From": "", "Valid_Until": "", "Dietary": "Vegetarisch", "Allergen_Codes": "G", "Zutaten_Allergene_DE": "Joghurt, Wasser, Prise Salz", "Ingredients_Allergens_EN": "Yogurt, water, pinch of salt", "Ingredients_Allergens_TR": "Yoğurt, su, bir tutam tuz", "Ingredients_Allergens_AR": "زبادي، ماء، رشة ملح", "Ingredients_Allergens_ZH": "酸奶、水、少许盐", "Portion_Size": "0.3l", "Prep_Note": "Frisch aufgeschlagen & gekühlt", "Prep_Note_TR": "Taze çırpılmış ve soğutulmuş", "Prep_Note_AR": "مخفوق طازج ومبرد", "Prep_Note_ZH": "新鲜搅打冰镇", "Photo_Filename": "ayran.jpg", "Available": "yes"}, {"ID": "M010", "Category": "Getränke", "Meal_DE": "Schwarzer Tee (Çay)", "Meal_EN": "Traditional Black Tea", "Meal_TR": "Geleneksel Siyah Çay", "Meal_AR": "شاي أسود تقليدي", "Meal_ZH": "传统红茶", "Price": "2.5", "Midday_Discount": "no", "Direct_Order_Discount": "no", "Daily_Special": "", "Season": "", "Valid_From": "", "Valid_Until": "", "Dietary": "Vegan", "Allergen_Codes": "", "Zutaten_Allergene_DE": "Schwarzer Tee", "Ingredients_Allergens_EN": "Black tea", "Ingredients_Allergens_TR": "Siyah çay", "Ingredients_Allergens_AR": "شاي أسود", "Ingredients_Allergens_ZH": "红茶", "Portion_Size": "0.2l", "Prep_Note": "Im traditionellen Glas serviert", "Prep_Note_TR": "Geleneksel ince belli bardakta servis edilir", "Prep_Note_AR": "يُقدم في الكوب التقليدي", "Prep_Note_ZH": "采用传统玻璃杯盛装", "Photo_Filename": "cay.jpg", "Available": "yes"}], "categories": [{"Sort_Order": "1", "Category": "Grillgerichte", "Active": "yes", "Category_EN": "Grill Specialties", "Category_TR": "Izgara Çeşitleri", "Category_AR": "المشويات", "Category_ZH": "烧烤类"}, {"Sort_Order": "2", "Category": "Mittagstisch", "Active": "yes", "Category_EN": "Lunch Specials", "Category_TR": "Öğle Menüsü", "Category_AR": "عروض الغداء", "Category_ZH": "午市特惠"}, {"Sort_Order": "3", "Category": "Tagesgericht", "Active": "yes", "Category_EN": "Daily Specials", "Category_TR": "Günün Yemeği", "Category_AR": "طبق اليوم", "Category_ZH": "每日特选"}, {"Sort_Order": "4", "Category": "Vorspeisen", "Active": "yes", "Category_EN": "Starters", "Category_TR": "Başlangıçlar", "Category_AR": "المقبلات", "Category_ZH": "开胃菜"}, {"Sort_Order": "5", "Category": "Kalte Vorspeisen", "Active": "yes", "Category_EN": "Cold Starters", "Category_TR": "Soğuk Mezeler", "Category_AR": "مقبلات باردة", "Category_ZH": "冷盘开胃菜"}, {"Sort_Order": "6", "Category": "Warme Vorspeisen", "Active": "yes", "Category_EN": "Warm Starters", "Category_TR": "Sıcak Başlangıçlar", "Category_AR": "مقبلات ساخنة", "Category_ZH": "热盘开胃菜"}, {"Sort_Order": "7", "Category": "Platten", "Active": "yes", "Category_EN": "Platters", "Category_TR": "Paylaşımlık Tabaklar", "Category_AR": "الأطباق العائلية", "Category_ZH": "拼盘"}, {"Sort_Order": "8", "Category": "Beilagen", "Active": "yes", "Category_EN": "Sides", "Category_TR": "Yan Ürünler", "Category_AR": "الأطباق الجانبية", "Category_ZH": "配菜"}, {"Sort_Order": "9", "Category": "Vegetarisch", "Active": "yes", "Category_EN": "Vegetarian", "Category_TR": "Vejetaryen", "Category_AR": "أطباق نباتية", "Category_ZH": "素食"}, {"Sort_Order": "10", "Category": "Saisonales", "Active": "yes", "Category_EN": "Seasonal", "Category_TR": "Mevsimlik", "Category_AR": "أطباق موسمية", "Category_ZH": "时令菜品"}, {"Sort_Order": "11", "Category": "Für Kinder", "Active": "yes", "Category_EN": "Kids Menu", "Category_TR": "Çocuk Menüsü", "Category_AR": "قائمة الأطفال", "Category_ZH": "儿童餐"}, {"Sort_Order": "12", "Category": "Desserts", "Active": "yes", "Category_EN": "Desserts", "Category_TR": "Tatlılar", "Category_AR": "الحلويات", "Category_ZH": "甜点"}, {"Sort_Order": "13", "Category": "Getränke", "Active": "yes", "Category_EN": "Cold Drinks", "Category_TR": "Soğuk İçecekler", "Category_AR": "مشروبات باردة", "Category_ZH": "冷饮"}, {"Sort_Order": "14", "Category": "Heißgetränke", "Active": "yes", "Category_EN": "Hot Drinks", "Category_TR": "Sıcak İçecekler", "Category_AR": "مشروبات ساخنة", "Category_ZH": "热饮"}], "allergens": [{"Code": "A", "German Name": "Glutenhaltiges Getreide", "English Name": "Cereals containing gluten", "Turkish Name": "Gluten içeren tahıllar", "Arabic Name": "حبوب تحتوي على الغلوتين", "Chinese Name": "含麸质谷物"}, {"Code": "B", "German Name": "Krebstiere", "English Name": "Crustaceans", "Turkish Name": "Kabuklu deniz ürünleri", "Arabic Name": "القشريات", "Chinese Name": "甲壳类动物"}, {"Code": "C", "German Name": "Eier", "English Name": "Eggs", "Turkish Name": "Yumurta", "Arabic Name": "البيض", "Chinese Name": "蛋类"}, {"Code": "D", "German Name": "Fisch", "English Name": "Fish", "Turkish Name": "Balık", "Arabic Name": "الأسماك", "Chinese Name": "鱼类"}, {"Code": "E", "German Name": "Erdnüsse", "English Name": "Peanuts", "Turkish Name": "Yer fıstığı", "Arabic Name": "الفول السوداني", "Chinese Name": "花生"}, {"Code": "F", "German Name": "Soja", "English Name": "Soybeans", "Turkish Name": "Soya", "Arabic Name": "فول الصويا", "Chinese Name": "大豆"}, {"Code": "G", "German Name": "Milch / Laktose", "English Name": "Milk / Lactose", "Turkish Name": "Süt / Laktoz", "Arabic Name": "الحليب / اللاكتوز", "Chinese Name": "乳类 / 乳糖"}, {"Code": "H", "German Name": "Schalenfrüchte (Nüsse)", "English Name": "Tree nuts", "Turkish Name": "Sert kabuklu yemişler", "Arabic Name": "المكسرات الشجرية", "Chinese Name": "坚果"}, {"Code": "I", "German Name": "Sellerie", "English Name": "Celery", "Turkish Name": "Kereviz", "Arabic Name": "الكرفس", "Chinese Name": "芹菜"}, {"Code": "J", "German Name": "Senf", "English Name": "Mustard", "Turkish Name": "Hardal", "Arabic Name": "الخردل", "Chinese Name": "芥末"}, {"Code": "K", "German Name": "Sesam", "English Name": "Sesame", "Turkish Name": "Susam", "Arabic Name": "السمسم", "Chinese Name": "芝麻"}, {"Code": "L", "German Name": "Schwefeldioxid / Sulfite", "English Name": "Sulphur dioxide / Sulphites", "Turkish Name": "Kükürt dioksit / Sülfitler", "Arabic Name": "ثاني أكسيد الكبريت / الكبريتات", "Chinese Name": "二氧化硫 / 亚硫酸盐"}, {"Code": "M", "German Name": "Lupinen", "English Name": "Lupins", "Turkish Name": "Acı bakla", "Arabic Name": "الترمس", "Chinese Name": "羽扇豆"}, {"Code": "N", "German Name": "Weichtiere", "English Name": "Molluscs", "Turkish Name": "Yumuşakçalar", "Arabic Name": "الرخويات", "Chinese Name": "软体动物"}], "settings": {"Midday_Percent": "15", "Midday_Hours": "11:30-15:00", "Midday_Days": "Mon-Fri", "Direct_Order_Percent": "10", "Direct_Order_Scope": "takeout", "Allow_Stacking": "no", "Round_Step": "0.50", "Happy_Hour_Percent": "0", "Happy_Hour_Hours": "17:00-19:00", "Announcement_Banner": "Weihnachts-Special im Dezember: Festtags-Lammhaxe!", "GitHub_Images_Base_URL": "./images/"}}; /* snapshot of the sheet, used until (or if) the live sheet cannot be loaded */
   var cart = {};
   var lastOrder = null;
+  var NAME_F = { de: 'Meal_DE', en: 'Meal_EN', tr: 'Meal_TR', ar: 'Meal_AR', zh: 'Meal_ZH' };
+  var INGR_F = { de: 'Zutaten_Allergene_DE', en: 'Ingredients_Allergens_EN', tr: 'Ingredients_Allergens_TR', ar: 'Ingredients_Allergens_AR', zh: 'Ingredients_Allergens_ZH' };
+  var PREP_F = { de: 'Prep_Note', en: 'Prep_Note_EN', tr: 'Prep_Note_TR', ar: 'Prep_Note_AR', zh: 'Prep_Note_ZH' };
+  var CAT_F = { de: 'Category', en: 'Category_EN', tr: 'Category_TR', ar: 'Category_AR', zh: 'Category_ZH' };
+  var ALG_F = { de: 'German Name', en: 'English Name', tr: 'Turkish Name', ar: 'Arabic Name', zh: 'Chinese Name' };
+  var DOW = ['sun', 'mon', 'tue', 'wed', 'thu', 'fri', 'sat'];
+  var DAYN = {
+    de: ['Sonntag', 'Montag', 'Dienstag', 'Mittwoch', 'Donnerstag', 'Freitag', 'Samstag'],
+    en: ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'],
+    tr: ['Pazar', 'Pazartesi', 'Salı', 'Çarşamba', 'Perşembe', 'Cuma', 'Cumartesi'],
+    ar: ['الأحد', 'الاثنين', 'الثلاثاء', 'الأربعاء', 'الخميس', 'الجمعة', 'السبت'],
+    zh: ['周日', '周一', '周二', '周三', '周四', '周五', '周六']
+  };
+  var U = {
+    de: { ingr: 'Zutaten', portion: 'Portion', allerg: 'Allergene', legendTitle: 'Allergene und Kennzeichnung', legendNote: 'Bei Allergien oder Unverträglichkeiten sprechen Sie uns bitte vor der Bestellung an.', menuIntro: 'Alle Preise in Euro. Allergene sind mit Buchstaben gekennzeichnet, die Erklärung steht unten.', vegan: 'Vegan', vegetarisch: 'Vegetarisch', daily: 'Tagesgericht', only: 'Nur ', midday: 'Mittagsrabatt', direct: 'Direktbestellung', instead: 'statt', pickupPrice: 'Preis bei Abholung', noMenu: 'Die Speisekarte kann gerade nicht geladen werden. Bitte rufen Sie uns an.', unavailToday: 'Heute nicht verfügbar', season: { christmas: 'Weihnachten', easter: 'Ostern', ramadan: 'Ramadan', summer: 'Sommer', winter: 'Winter', spring: 'Frühling', autumn: 'Herbst' } },
+    en: { ingr: 'Ingredients', portion: 'Portion', allerg: 'Allergens', legendTitle: 'Allergens and labelling', legendNote: 'If you have allergies or intolerances, please tell us before you order.', menuIntro: 'All prices in euros. Allergens are marked with letters, explained below.', vegan: 'Vegan', vegetarisch: 'Vegetarian', daily: 'Dish of the day', only: 'Only ', midday: 'Lunch discount', direct: 'Direct order', instead: 'instead of', pickupPrice: 'Pickup price', noMenu: 'The menu cannot be loaded right now. Please call us.', unavailToday: 'Not available today', season: { christmas: 'Christmas', easter: 'Easter', ramadan: 'Ramadan', summer: 'Summer', winter: 'Winter', spring: 'Spring', autumn: 'Autumn' } },
+    tr: { ingr: 'İçindekiler', portion: 'Porsiyon', allerg: 'Alerjenler', legendTitle: 'Alerjenler ve işaretler', legendNote: 'Alerjiniz veya intoleransınız varsa lütfen sipariş vermeden önce bize söyleyin.', menuIntro: 'Tüm fiyatlar euro cinsindendir. Alerjenler harflerle gösterilir, açıklaması aşağıdadır.', vegan: 'Vegan', vegetarisch: 'Vejetaryen', daily: 'Günün yemeği', only: 'Sadece ', midday: 'Öğle indirimi', direct: 'Doğrudan sipariş', instead: 'yerine', pickupPrice: 'Gel-al fiyatı', noMenu: 'Menü şu anda yüklenemiyor. Lütfen bizi arayın.', unavailToday: 'Bugün mevcut değil', season: { christmas: 'Noel', easter: 'Paskalya', ramadan: 'Ramazan', summer: 'Yaz', winter: 'Kış', spring: 'İlkbahar', autumn: 'Sonbahar' } },
+    ar: { ingr: 'المكونات', portion: 'الحصة', allerg: 'مسببات الحساسية', legendTitle: 'مسببات الحساسية والرموز', legendNote: 'إذا كانت لديك حساسية أو عدم تحمل، يرجى إخبارنا قبل الطلب.', menuIntro: 'جميع الأسعار باليورو. مسببات الحساسية مشار إليها بحروف، وشرحها في الأسفل.', vegan: 'نباتي صرف', vegetarisch: 'نباتي', daily: 'طبق اليوم', only: 'فقط ', midday: 'خصم الغداء', direct: 'الطلب المباشر', instead: 'بدلاً من', pickupPrice: 'سعر الاستلام', noMenu: 'تعذّر تحميل القائمة حالياً. يرجى الاتصال بنا.', unavailToday: 'غير متوفر اليوم', season: { christmas: 'عيد الميلاد', easter: 'عيد الفصح', ramadan: 'رمضان', summer: 'الصيف', winter: 'الشتاء', spring: 'الربيع', autumn: 'الخريف' } },
+    zh: { ingr: '配料', portion: '分量', allerg: '过敏原', legendTitle: '过敏原说明', legendNote: '如有过敏或不耐受，请在点餐前告知我们。', menuIntro: '价格均以欧元计。过敏原以字母标注，说明见下方。', vegan: '纯素', vegetarisch: '素食', daily: '今日特选', only: '仅限', midday: '午市优惠', direct: '直接下单', instead: '原价', pickupPrice: '自取价', noMenu: '暂时无法加载菜单，请致电我们。', unavailToday: '今日不供应', season: { christmas: '圣诞节', easter: '复活节', ramadan: '斋月', summer: '夏季', winter: '冬季', spring: '春季', autumn: '秋季' } }
+  };
+  function u(k) { return (U[lang] && U[lang][k] !== undefined) ? U[lang][k] : U.en[k]; }
 
+  function esc(s) { return String(s == null ? '' : s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;'); }
   function money(n) { return n.toFixed(2).replace('.', ',') + ' €'; }
   function pad2(n) { return String(n).padStart(2, '0'); }
-  function cartItems() {
-    var out = [];
-    MENU.forEach(function (c) { c.items.forEach(function (it) { if (cart[it.id]) out.push({ it: it, q: cart[it.id] }); }); });
+  function isYes(v) { return /^\s*(x|yes|ja|y|true|1)\s*$/i.test(String(v == null ? '' : v)); }
+  function num(v) {
+    var s = String(v == null ? '' : v).replace(/[^\d.,-]/g, '');
+    if (s.indexOf(',') > -1 && s.indexOf('.') > -1) {
+      if (s.lastIndexOf(',') > s.lastIndexOf('.')) s = s.replace(/\./g, '').replace(',', '.'); else s = s.replace(/,/g, '');
+    } else if (s.indexOf(',') > -1) s = s.replace(',', '.');
+    return parseFloat(s) || 0;
+  }
+  function isoDate(v) {
+    var s = String(v || ''), m;
+    if ((m = s.match(/(\d{4})-(\d{1,2})-(\d{1,2})/))) return m[1] + '-' + pad2(m[2]) + '-' + pad2(m[3]);
+    if ((m = s.match(/(\d{1,2})\.(\d{1,2})\.(\d{4})/))) return m[3] + '-' + pad2(m[2]) + '-' + pad2(m[1]);
+    return '';
+  }
+  function loc(row, map, l, noFallback) {
+    var v = String(row[map[l]] || '').trim();
+    if (v || noFallback) return v;
+    return String(row[map.en] || row[map.de] || '').trim();
+  }
+  function parseCSV(text) {
+    var rows = [], row = [], cur = '', q = false, i, c;
+    for (i = 0; i < text.length; i++) {
+      c = text.charAt(i);
+      if (q) {
+        if (c === '"') { if (text.charAt(i + 1) === '"') { cur += '"'; i++; } else q = false; } else cur += c;
+      } else if (c === '"') q = true;
+      else if (c === ',') { row.push(cur); cur = ''; }
+      else if (c === '\n') { row.push(cur); rows.push(row); row = []; cur = ''; }
+      else if (c !== '\r') cur += c;
+    }
+    if (cur !== '' || row.length) { row.push(cur); rows.push(row); }
+    return rows;
+  }
+  function toObjects(rows) {
+    if (!rows.length) return [];
+    var head = rows[0].map(function (h) { return h.trim(); });
+    return rows.slice(1).map(function (r) { var o = {}; head.forEach(function (h, i) { if (h) o[h] = (r[i] || '').trim(); }); return o; });
+  }
+  function fetchTab(name) {
+    var url = 'https://docs.google.com/spreadsheets/d/' + SHEET_ID + '/gviz/tq?tqx=out:csv&sheet=' + encodeURIComponent(name);
+    var ctl = window.AbortController ? new AbortController() : null;
+    var timer = setTimeout(function () { if (ctl) ctl.abort(); }, 8000);
+    return fetch(url, ctl ? { signal: ctl.signal } : undefined).then(function (r) {
+      clearTimeout(timer);
+      if (!r.ok) throw new Error('sheet ' + name);
+      return r.text();
+    }).then(parseCSV);
+  }
+  function loadSheet() {
+    if (!window.fetch) return;
+    Promise.all([fetchTab(SHEET_TABS.menu), fetchTab(SHEET_TABS.settings), fetchTab(SHEET_TABS.allergens), fetchTab(SHEET_TABS.categories)]).then(function (r) {
+      var menu = toObjects(r[0]).filter(function (m) { return m.ID && m.Meal_DE; });
+      if (!menu.length) return;
+      var st = {};
+      r[1].forEach(function (row) { if (row[0] && row[0].trim() !== 'Setting') st[row[0].trim()] = (row[1] || '').trim(); });
+      var al = toObjects(r[2]).filter(function (a) { return a.Code; });
+      var ct = toObjects(r[3]).filter(function (c) { return c.Category; });
+      DATA = { menu: menu, settings: Object.keys(st).length ? st : DATA.settings, allergens: al.length ? al : DATA.allergens, categories: ct.length ? ct : DATA.categories };
+      buildMenuViews(); renderCart();
+    }).catch(function () { /* keep the built-in snapshot */ });
+  }
+
+  /* ---- menu model ---- */
+  function weekdaysOf(it) {
+    var m = String(it.special || '').toLowerCase().match(/\b(sun|mon|tue|wed|thu|fri|sat)/g);
+    return m && m.length ? m : null;
+  }
+  function dayAllowed(spec, dow) {
+    var s = String(spec || '').toLowerCase().replace(/\s/g, ''), parts = s.split(/[,;]/), ok = false;
+    parts.forEach(function (p) {
+      var m = p.match(/^([a-z]{3})[a-z]*-([a-z]{3})[a-z]*$/);
+      if (m) {
+        var a = DOW.indexOf(m[1]), b = DOW.indexOf(m[2]);
+        if (a < 0 || b < 0) return;
+        for (var d = a, n = 0; n < 8; n++, d = (d + 1) % 7) { if (d === dow) ok = true; if (d === b) break; }
+      } else if (p && DOW.indexOf(p.slice(0, 3)) === dow) ok = true;
+    });
+    return ok;
+  }
+  function inWindow(spec, hhmm) {
+    var m = String(spec || '').match(/(\d{1,2}):(\d{2})\s*-\s*(\d{1,2}):(\d{2})/);
+    if (!m || !hhmm) return false;
+    var t = Number(hhmm.split(':')[0]) * 60 + Number(hhmm.split(':')[1]);
+    return t >= Number(m[1]) * 60 + Number(m[2]) && t <= Number(m[3]) * 60 + Number(m[4]);
+  }
+  function shopModel() {
+    var today = todayIso(), cats = [], byCat = {}, seen = [];
+    DATA.categories.filter(function (c) { return c.Category && c.Category !== 'Total' && !/^(no|nein|false|0)$/i.test(c.Active || 'yes'); })
+      .sort(function (a, b) { return num(a.Sort_Order) - num(b.Sort_Order); })
+      .forEach(function (c) { cats.push(c); byCat[c.Category] = []; });
+    DATA.menu.forEach(function (r) {
+      if (!isYes(r.Available || 'yes')) return;
+      var from = isoDate(r.Valid_From), until = isoDate(r.Valid_Until);
+      if ((from && today < from) || (until && today > until)) return;
+      var it = {
+        id: r.ID, row: r, cat: r.Category, price: num(r.Price), midday: isYes(r.Midday_Discount), direct: isYes(r.Direct_Order_Discount),
+        special: r.Daily_Special || '', season: (r.Season || '').trim(), diet: (r.Dietary || '').trim(),
+        codes: String(r.Allergen_Codes || '').split(/[,;\s]+/).filter(Boolean).map(function (x) { return x.toUpperCase(); }), photo: r.Photo_Filename || ''
+      };
+      if (!byCat[it.cat]) { byCat[it.cat] = []; cats.push({ Category: it.cat }); }
+      byCat[it.cat].push(it);
+    });
+    return cats.map(function (c) { return { cat: c, items: byCat[c.Category] }; }).filter(function (g) { return g.items.length; });
+  }
+  function flatItems() { var out = []; shopModel().forEach(function (g) { g.items.forEach(function (it) { out.push(it); }); }); return out; }
+  function itemOpenToday(it) {
+    var w = weekdaysOf(it);
+    return !w || w.indexOf(DOW[new Date().getDay()]) > -1;
+  }
+  function pickupTime() { var s = $('oTime'); if (s && s.value) return s.value; var n = new Date(); return pad2(n.getHours()) + ':' + pad2(n.getMinutes()); }
+  function pricing(it, hhmm) {
+    var S = DATA.settings, base = it.price;
+    var scope = String(S.Direct_Order_Scope || 'off').toLowerCase();
+    var d = (it.direct && (scope === 'takeout' || scope === 'both')) ? num(S.Direct_Order_Percent) : 0;
+    var m = (it.midday && dayAllowed(S.Midday_Days, new Date().getDay()) && inWindow(S.Midday_Hours, hhmm)) ? num(S.Midday_Percent) : 0;
+    var p = base, kind = '';
+    if (d && m && isYes(S.Allow_Stacking)) { p = base * (1 - d / 100) * (1 - m / 100); kind = 'both'; }
+    else if (m >= d && m > 0) { p = base * (1 - m / 100); kind = 'mid'; }
+    else if (d > 0) { p = base * (1 - d / 100); kind = 'dir'; }
+    var step = num(S.Round_Step) || 0;
+    if (step > 0) p = Math.round(p / step) * step;
+    p = Math.round(Math.min(p, base) * 100) / 100;
+    var r = { base: base, price: p, d: d, m: m, kind: p < base ? kind : '' };
+    r.label = discLabel(r, lang);
+    return r;
+  }
+  function discLabel(r, l) {
+    if (!r.kind) return '';
+    var x = U[l] || U.en;
+    if (r.kind === 'both') return x.midday + ' -' + r.m + '% + ' + x.direct + ' -' + r.d + '%';
+    if (r.kind === 'mid') return x.midday + ' -' + r.m + '%';
+    return x.direct + ' -' + r.d + '%';
+  }
+  function allergenName(code) {
+    for (var i = 0; i < DATA.allergens.length; i++) if (String(DATA.allergens[i].Code).toUpperCase() === code) return loc(DATA.allergens[i], ALG_F, lang);
+    return '';
+  }
+  function dietLabel(d) { var k = d.toLowerCase(); return k.indexOf('vegan') === 0 ? u('vegan') : (k.indexOf('veg') === 0 ? u('vegetarisch') : d); }
+  function specialBadge(it) {
+    var w = weekdaysOf(it);
+    if (w) return u('only') + w.map(function (x) { return DAYN[lang][DOW.indexOf(x)]; }).join(', ');
+    if (/daily|täglich|tagesgericht/i.test(it.special)) return u('daily');
+    return it.special;
+  }
+  function seasonBadge(it) { return it.season ? (u('season')[it.season.toLowerCase()] || it.season) : ''; }
+  function imgSrc(it) { var b = DATA.settings.GitHub_Images_Base_URL || './images/'; return it.photo ? b + (b.slice(-1) === '/' ? '' : '/') + encodeURI(it.photo) : ''; }
+  function discountBadges(it) {
+    var S = DATA.settings, out = [];
+    if (it.midday && num(S.Midday_Percent) > 0) out.push('-' + num(S.Midday_Percent) + '% ' + u('midday') + ' (' + S.Midday_Days + ' ' + S.Midday_Hours + ')');
+    var scope = String(S.Direct_Order_Scope || '').toLowerCase();
+    if (it.direct && num(S.Direct_Order_Percent) > 0 && (scope === 'takeout' || scope === 'both')) out.push('-' + num(S.Direct_Order_Percent) + '% ' + u('direct'));
     return out;
   }
-  function cartTotal() { return cartItems().reduce(function (s, x) { return s + x.it.price * x.q; }, 0); }
 
-  function buildMenu() {
-    var html = '';
-    MENU.forEach(function (c) {
-      html += '<div class="menu-cat"><h3>' + c.cat + '</h3>';
-      c.items.forEach(function (it) {
-        html += '<div class="item"><div class="item-info"><div class="item-name">' + it.name + '</div><div class="small">' + it.desc + '</div></div>' +
-          '<div class="item-price">' + money(it.price) + '</div>' +
-          '<div class="stepper"><button type="button" data-id="' + it.id + '" data-d="-1" aria-label="− ' + it.name + '">−</button><span id="q-' + it.id + '">0</span><button type="button" data-id="' + it.id + '" data-d="1" aria-label="+ ' + it.name + '">+</button></div></div>';
+  function buildMenuViews() {
+    var model = shopModel(), t = U[lang] ? lang : 'en';
+    /* order list */
+    var hhmm = pickupTime(), html = '';
+    model.forEach(function (g) {
+      html += '<div class="menu-cat"><h3>' + esc(loc(g.cat, CAT_F, lang)) + '</h3>';
+      g.items.forEach(function (it) {
+        var name = loc(it.row, NAME_F, lang), pr = pricing(it, hhmm), open = itemOpenToday(it), dis = open ? '' : ' disabled';
+        var price = pr.label ? '<s>' + money(pr.base) + '</s> ' + money(pr.price) : money(pr.price);
+        var meta = [loc(it.row, INGR_F, lang)];
+        if (it.row.Portion_Size) meta.push(it.row.Portion_Size);
+        var codes = it.codes.length ? '<span class="codes">' + esc(it.codes.join(', ')) + '</span>' : '';
+        html += '<div class="item"><div class="item-info"><div class="item-name">' + esc(name) + '</div><div class="small">' + esc(meta.filter(Boolean).join(' · ')) + '</div>' +
+          (codes ? '<div class="small">' + esc(u('allerg')) + ': ' + codes + '</div>' : '') +
+          (pr.label ? '<div class="small disc">' + esc(pr.label) + '</div>' : '') +
+          (open ? '' : '<div class="small disc">' + esc(specialBadge(it)) + ' · ' + esc(u('unavailToday')) + '</div>') + '</div>' +
+          '<div class="item-price">' + price + '</div>' +
+          '<div class="stepper"><button type="button" data-id="' + esc(it.id) + '" data-d="-1"' + dis + ' aria-label="− ' + esc(name) + '">−</button><span id="q-' + esc(it.id) + '">' + (cart[it.id] || 0) + '</span><button type="button" data-id="' + esc(it.id) + '" data-d="1"' + dis + ' aria-label="+ ' + esc(name) + '">+</button></div></div>';
       });
       html += '</div>';
     });
-    $('menuList').innerHTML = html;
-    $('menuExample').hidden = !MENU_IS_EXAMPLE;
+    $('menuList').innerHTML = html || '<p class="notice">' + esc(u('noMenu')) + '</p>';
+    $('menuExample').hidden = true;
+
+    /* detailed menu */
+    var d = '';
+    model.forEach(function (g) {
+      d += '<div class="menu-cat"><h3>' + esc(loc(g.cat, CAT_F, lang)) + '</h3><div class="dishes">';
+      g.items.forEach(function (it) {
+        var name = loc(it.row, NAME_F, lang), badges = [], src = imgSrc(it);
+        if (it.diet) badges.push('<span class="badge diet">' + esc(dietLabel(it.diet)) + '</span>');
+        if (it.special && specialBadge(it)) badges.push('<span class="badge">' + esc(specialBadge(it)) + '</span>');
+        if (seasonBadge(it)) badges.push('<span class="badge">' + esc(seasonBadge(it)) + '</span>');
+        discountBadges(it).forEach(function (b) { badges.push('<span class="badge disc-b">' + esc(b) + '</span>'); });
+        var prep = loc(it.row, PREP_F, lang, lang === 'en'), ingr = loc(it.row, INGR_F, lang);
+        var al = it.codes.map(function (c) { return '<span class="chip" title="' + esc(allergenName(c)) + '">' + esc(c) + '</span>'; }).join('');
+        var alNames = it.codes.map(function (c) { return c + ' ' + allergenName(c); }).join(', ');
+        d += '<article class="dish">' + (src ? '<img class="dish-img" src="' + esc(src) + '" alt="' + esc(name) + '" loading="lazy" onerror="this.style.display=\'none\'">' : '') +
+          '<div class="dish-body"><div class="dish-head"><h4>' + esc(name) + '</h4><div class="dish-price">' + money(it.price) + '</div></div>' +
+          (badges.length ? '<div class="badges">' + badges.join('') + '</div>' : '') +
+          (ingr ? '<p class="small"><strong>' + esc(u('ingr')) + ':</strong> ' + esc(ingr) + '</p>' : '') +
+          (prep ? '<p class="small">' + esc(prep) + '</p>' : '') +
+          (it.row.Portion_Size ? '<p class="small"><strong>' + esc(u('portion')) + ':</strong> ' + esc(it.row.Portion_Size) + '</p>' : '') +
+          (al ? '<p class="small"><strong>' + esc(u('allerg')) + ':</strong> ' + al + ' <span>' + esc(alNames) + '</span></p>' : '') +
+          '</div></article>';
+      });
+      d += '</div></div>';
+    });
+    $('menuDetail').innerHTML = d;
+    $('menuIntro').textContent = u('menuIntro');
+
+    /* allergen legend */
+    var lg = '<h3>' + esc(u('legendTitle')) + '</h3><ul class="legend">';
+    DATA.allergens.forEach(function (a) { lg += '<li><span class="chip">' + esc(a.Code) + '</span> ' + esc(loc(a, ALG_F, lang)) + '</li>'; });
+    lg += '</ul><p class="small">' + esc(u('legendNote')) + '</p>';
+    $('allergLegend').innerHTML = lg;
+
+    /* announcement banner */
+    var bn = (DATA.settings.Announcement_Banner || '').trim();
+    $('bannerText').textContent = bn; $('banner').hidden = !bn || !$('legal').hidden || !$('privacy').hidden || !$('story').hidden;
   }
 
+  function cartItems() {
+    var out = [], hhmm = pickupTime();
+    flatItems().forEach(function (it) {
+      if (cart[it.id]) {
+        var pr = pricing(it, hhmm);
+        out.push({ it: { id: it.id, ref: it, price: pr.price, base: pr.base, pr: pr }, q: cart[it.id] });
+      }
+    });
+    return out;
+  }
+  function cartTotal() { return Math.round(cartItems().reduce(function (s, x) { return s + x.it.price * x.q; }, 0) * 100) / 100; }
+
   function renderCart() {
-    MENU.forEach(function (c) { c.items.forEach(function (it) { var q = $('q-' + it.id); if (q) q.textContent = cart[it.id] || 0; }); });
+    flatItems().forEach(function (it) { var q = $('q-' + it.id); if (q) q.textContent = cart[it.id] || 0; });
     var ul = $('cartLines');
     ul.innerHTML = '';
     var items = cartItems();
@@ -1091,14 +1356,14 @@ footer a { color: var(--hero-fg); }
     }
     items.forEach(function (x) {
       var li = document.createElement('li');
-      var a = document.createElement('span'); a.textContent = x.q + ' × ' + x.it.name;
+      var a = document.createElement('span'); a.textContent = x.q + ' × ' + loc(x.it.ref.row, NAME_F, lang);
       var b = document.createElement('span'); b.textContent = money(x.it.price * x.q);
       li.appendChild(a); li.appendChild(b); ul.appendChild(li);
     });
     $('cartTotal').textContent = money(cartTotal());
   }
 
-  function buildOrderTimes() {
+    function buildOrderTimes() {
     var sel = $('oTime'), cur = sel.value;
     sel.innerHTML = '';
     var ph = document.createElement('option'); ph.value = ''; ph.textContent = T[lang].pickTime; sel.appendChild(ph);
@@ -1136,7 +1401,10 @@ footer a { color: var(--hero-fg); }
       'Abholung: heute um ' + o.time + ' Uhr',
       '----------'
     ];
-    o.items.forEach(function (x) { lines.push(x.q + ' x ' + x.it.name + ' (' + money(x.it.price) + ') = ' + money(x.it.price * x.q)); });
+    o.items.forEach(function (x) {
+      var l = x.it.pr && x.it.pr.kind ? ' [' + discLabel(x.it.pr, 'de') + ', Normalpreis ' + money(x.it.base) + ']' : '';
+      lines.push(x.q + ' x ' + loc(x.it.ref.row, NAME_F, 'de') + ' (' + x.it.id + ') je ' + money(x.it.price) + l + ' = ' + money(x.it.price * x.q));
+    });
     lines.push('----------');
     lines.push('Gesamt: ' + money(o.total));
     lines.push('Zahlung: bei Abholung');
@@ -1150,7 +1418,7 @@ footer a { color: var(--hero-fg); }
     var o = lastOrder, t = T[lang], dl = $('osList');
     dl.innerHTML = '';
     var rows = [[t.osNr, o.id], [t.kName, o.name], [t.kPhone, o.phone], [t.oTime, o.time]];
-    o.items.forEach(function (x) { rows.push([x.q + ' ×', x.it.name + ' · ' + money(x.it.price * x.q)]); });
+    o.items.forEach(function (x) { rows.push([x.q + ' ×', loc(x.it.ref.row, NAME_F, lang) + ' · ' + money(x.it.price * x.q)]); });
     rows.push([t.total, money(o.total)]);
     if (o.notes) rows.push([t.kNotes, o.notes]);
     rows.forEach(function (r) {
@@ -1163,7 +1431,8 @@ footer a { color: var(--hero-fg); }
     $('osSms').href = 'sms:' + PHONE_E164 + '?&body=' + encodeURIComponent(text);
   }
 
-  buildMenu();
+  loadSheet();
+  $('oTime').addEventListener('change', function () { buildMenuViews(); renderCart(); });
   $('menuList').addEventListener('click', function (ev) {
     var b = ev.target.closest('button[data-id]');
     if (!b) return;
@@ -1215,6 +1484,7 @@ footer a { color: var(--hero-fg); }
     var mv = document.querySelectorAll('.view-main');
     for (var i = 0; i < mv.length; i++) mv[i].hidden = v !== 'main';
     ['story', 'legal', 'privacy'].forEach(function (id) { $(id).hidden = id !== v; });
+    $('banner').hidden = v !== 'main' || !$('bannerText').textContent;
   }
   function setHash(h) {
     try {
