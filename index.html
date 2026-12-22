@@ -240,7 +240,7 @@ footer a { color: var(--hero-fg); }
 .dishes { display: grid; gap: 14px; grid-template-columns: 1fr; }
 @media (min-width: 760px) { .dishes { grid-template-columns: 1fr 1fr; } }
 .dish { background: var(--surface); border: 1px solid var(--line); border-radius: 12px; overflow: hidden; display: flex; flex-direction: column; }
-.dish-img { width: 100%; aspect-ratio: 16 / 9; object-fit: cover; display: block; background: var(--line); }
+.dish-img { width: 100%; height: auto; max-height: 440px; object-fit: contain; display: block; background: var(--surface); }
 .dish-body { padding: 14px 16px 16px; display: flex; flex-direction: column; gap: 8px; }
 .dish-head { display: flex; justify-content: space-between; gap: 12px; align-items: baseline; }
 .dish-head h4 { margin: 0; font: 400 1.2rem var(--font-display); }
@@ -389,6 +389,7 @@ html[lang="zh"] body, html[lang="zh"] input, html[lang="zh"] select, html[lang="
     <div class='wrap'>
       <h2 data-i18n='shopTitle'>Direkt bestellen</h2>
       <p class='sec-intro' data-i18n='shopIntro'>Wählen Sie Ihre Gerichte und holen Sie sie im Restaurant ab. Die Bestellung geht per WhatsApp an uns und gilt, sobald wir sie bestätigen. Bezahlt wird bei Abholung.</p>
+      <p class='notice' id='shopStale' hidden></p>
       <p class='notice' id='menuExample' data-i18n='shopExample'>Beispielmenü: Gerichte und Preise werden durch die echte Speisekarte ersetzt.</p>
       <div class='shop'>
         <div id='menuList'></div>
@@ -444,6 +445,7 @@ html[lang="zh"] body, html[lang="zh"] input, html[lang="zh"] select, html[lang="
     <div class="wrap">
       <h2 data-i18n="menuTitle">Speisekarte</h2>
       <p class="sec-intro" id="menuIntro"></p>
+      <p class="notice" id="menuStale" hidden></p>
       <div id="menuDetail"></div>
       <div class="allerg-legend" id="allergLegend"></div>
     </div>
@@ -711,7 +713,7 @@ html[lang="zh"] body, html[lang="zh"] input, html[lang="zh"] select, html[lang="
     <h3>4. Externe Programmbibliothek (QR-Code)</h3>
     <p>Für die Darstellung des QR-Codes wird eine Programmbibliothek vom Content Delivery Network cdnjs (Cloudflare, Inc., 101 Townsend St., San Francisco, CA 94107, USA) geladen. Dabei wird Ihre IP-Adresse an den Anbieter übertragen. Rechtsgrundlage ist Art. 6 Abs. 1 lit. f DSGVO.</p>
     <h3>4a. Speisekarte aus Google Sheets</h3>
-    <p>Die Speisekarte (Gerichte, Preise, Zutaten, Allergene) wird beim Aufruf der Seite aus einer Google-Tabelle geladen (Google Ireland Limited, Gordon House, Barrow Street, Dublin 4, Irland). Dabei wird Ihre IP-Adresse an Google übertragen, die Server können sich auch in den USA befinden. Rechtsgrundlage ist Art. 6 Abs. 1 lit. f DSGVO (Interesse an einer stets aktuellen Speisekarte). Ihre Bestellangaben werden dabei nicht übertragen.</p>
+    <p>Die Speisekarte (Gerichte, Preise, Zutaten, Allergene) wird beim Aufruf der Seite aus einer Google-Tabelle geladen (Google Ireland Limited, Gordon House, Barrow Street, Dublin 4, Irland). Dabei wird Ihre IP-Adresse an Google übertragen, die Server können sich auch in den USA befinden. Rechtsgrundlage ist Art. 6 Abs. 1 lit. f DSGVO (Interesse an einer stets aktuellen Speisekarte). Ihre Bestellangaben werden dabei nicht übertragen. Falls Google nicht erreichbar ist, wird eine gespeicherte Kopie der Speisekarte von dieser Website selbst (menu.json) und, falls vorhanden, aus dem lokalen Speicher Ihres Browsers geladen.</p>
     <h3>5. Spracheinstellung im Browser</h3>
     <p>Wenn Sie die Sprache wechseln, speichert Ihr Browser diese Auswahl lokal auf Ihrem Gerät (localStorage). Die Information verlässt Ihr Gerät nicht und dient nur dazu, die Seite beim nächsten Besuch in Ihrer Sprache anzuzeigen. Dies ist für den von Ihnen gewünschten Dienst erforderlich (§ 25 Abs. 2 Nr. 2 TDDDG).</p>
     <h3>6. Reservierung und Bestellung</h3>
@@ -1107,11 +1109,11 @@ html[lang="zh"] body, html[lang="zh"] input, html[lang="zh"] select, html[lang="
     zh: ['周日', '周一', '周二', '周三', '周四', '周五', '周六']
   };
   var U = {
-    de: { ingr: 'Zutaten', portion: 'Portion', allerg: 'Allergene', legendTitle: 'Allergene und Kennzeichnung', legendNote: 'Bei Allergien oder Unverträglichkeiten sprechen Sie uns bitte vor der Bestellung an.', menuIntro: 'Alle Preise in Euro. Allergene sind mit Buchstaben gekennzeichnet, die Erklärung steht unten.', vegan: 'Vegan', vegetarisch: 'Vegetarisch', daily: 'Tagesgericht', only: 'Nur ', midday: 'Mittagsrabatt', direct: 'Direktbestellung', instead: 'statt', pickupPrice: 'Preis bei Abholung', noMenu: 'Die Speisekarte kann gerade nicht geladen werden. Bitte rufen Sie uns an.', unavailToday: 'Heute nicht verfügbar', season: { christmas: 'Weihnachten', easter: 'Ostern', ramadan: 'Ramadan', summer: 'Sommer', winter: 'Winter', spring: 'Frühling', autumn: 'Herbst' } },
-    en: { ingr: 'Ingredients', portion: 'Portion', allerg: 'Allergens', legendTitle: 'Allergens and labelling', legendNote: 'If you have allergies or intolerances, please tell us before you order.', menuIntro: 'All prices in euros. Allergens are marked with letters, explained below.', vegan: 'Vegan', vegetarisch: 'Vegetarian', daily: 'Dish of the day', only: 'Only ', midday: 'Lunch discount', direct: 'Direct order', instead: 'instead of', pickupPrice: 'Pickup price', noMenu: 'The menu cannot be loaded right now. Please call us.', unavailToday: 'Not available today', season: { christmas: 'Christmas', easter: 'Easter', ramadan: 'Ramadan', summer: 'Summer', winter: 'Winter', spring: 'Spring', autumn: 'Autumn' } },
-    tr: { ingr: 'İçindekiler', portion: 'Porsiyon', allerg: 'Alerjenler', legendTitle: 'Alerjenler ve işaretler', legendNote: 'Alerjiniz veya intoleransınız varsa lütfen sipariş vermeden önce bize söyleyin.', menuIntro: 'Tüm fiyatlar euro cinsindendir. Alerjenler harflerle gösterilir, açıklaması aşağıdadır.', vegan: 'Vegan', vegetarisch: 'Vejetaryen', daily: 'Günün yemeği', only: 'Sadece ', midday: 'Öğle indirimi', direct: 'Doğrudan sipariş', instead: 'yerine', pickupPrice: 'Gel-al fiyatı', noMenu: 'Menü şu anda yüklenemiyor. Lütfen bizi arayın.', unavailToday: 'Bugün mevcut değil', season: { christmas: 'Noel', easter: 'Paskalya', ramadan: 'Ramazan', summer: 'Yaz', winter: 'Kış', spring: 'İlkbahar', autumn: 'Sonbahar' } },
-    ar: { ingr: 'المكونات', portion: 'الحصة', allerg: 'مسببات الحساسية', legendTitle: 'مسببات الحساسية والرموز', legendNote: 'إذا كانت لديك حساسية أو عدم تحمل، يرجى إخبارنا قبل الطلب.', menuIntro: 'جميع الأسعار باليورو. مسببات الحساسية مشار إليها بحروف، وشرحها في الأسفل.', vegan: 'نباتي صرف', vegetarisch: 'نباتي', daily: 'طبق اليوم', only: 'فقط ', midday: 'خصم الغداء', direct: 'الطلب المباشر', instead: 'بدلاً من', pickupPrice: 'سعر الاستلام', noMenu: 'تعذّر تحميل القائمة حالياً. يرجى الاتصال بنا.', unavailToday: 'غير متوفر اليوم', season: { christmas: 'عيد الميلاد', easter: 'عيد الفصح', ramadan: 'رمضان', summer: 'الصيف', winter: 'الشتاء', spring: 'الربيع', autumn: 'الخريف' } },
-    zh: { ingr: '配料', portion: '分量', allerg: '过敏原', legendTitle: '过敏原说明', legendNote: '如有过敏或不耐受，请在点餐前告知我们。', menuIntro: '价格均以欧元计。过敏原以字母标注，说明见下方。', vegan: '纯素', vegetarisch: '素食', daily: '今日特选', only: '仅限', midday: '午市优惠', direct: '直接下单', instead: '原价', pickupPrice: '自取价', noMenu: '暂时无法加载菜单，请致电我们。', unavailToday: '今日不供应', season: { christmas: '圣诞节', easter: '复活节', ramadan: '斋月', summer: '夏季', winter: '冬季', spring: '春季', autumn: '秋季' } }
+    de: { stale: "Hinweis: Die Speisekarte konnte nicht live geladen werden (Stand {date}). Preise und Angebote können abweichen. Bitte rufen Sie uns im Zweifel an.", ingr: 'Zutaten', portion: 'Portion', allerg: 'Allergene', legendTitle: 'Allergene und Kennzeichnung', legendNote: 'Bei Allergien oder Unverträglichkeiten sprechen Sie uns bitte vor der Bestellung an.', menuIntro: 'Alle Preise in Euro. Allergene sind mit Buchstaben gekennzeichnet, die Erklärung steht unten.', vegan: 'Vegan', vegetarisch: 'Vegetarisch', daily: 'Tagesgericht', only: 'Nur ', midday: 'Mittagsrabatt', direct: 'Direktbestellung', instead: 'statt', pickupPrice: 'Preis bei Abholung', noMenu: 'Die Speisekarte kann gerade nicht geladen werden. Bitte rufen Sie uns an.', unavailToday: 'Heute nicht verfügbar', season: { christmas: 'Weihnachten', easter: 'Ostern', ramadan: 'Ramadan', summer: 'Sommer', winter: 'Winter', spring: 'Frühling', autumn: 'Herbst' } },
+    en: { stale: "Note: The menu could not be loaded live (as of {date}). Prices and offers may differ. If in doubt, please call us.", ingr: 'Ingredients', portion: 'Portion', allerg: 'Allergens', legendTitle: 'Allergens and labelling', legendNote: 'If you have allergies or intolerances, please tell us before you order.', menuIntro: 'All prices in euros. Allergens are marked with letters, explained below.', vegan: 'Vegan', vegetarisch: 'Vegetarian', daily: 'Dish of the day', only: 'Only ', midday: 'Lunch discount', direct: 'Direct order', instead: 'instead of', pickupPrice: 'Pickup price', noMenu: 'The menu cannot be loaded right now. Please call us.', unavailToday: 'Not available today', season: { christmas: 'Christmas', easter: 'Easter', ramadan: 'Ramadan', summer: 'Summer', winter: 'Winter', spring: 'Spring', autumn: 'Autumn' } },
+    tr: { stale: "Not: Menü canlı yüklenemedi (durum: {date}). Fiyatlar ve teklifler farklı olabilir. Şüphe halinde lütfen bizi arayın.", ingr: 'İçindekiler', portion: 'Porsiyon', allerg: 'Alerjenler', legendTitle: 'Alerjenler ve işaretler', legendNote: 'Alerjiniz veya intoleransınız varsa lütfen sipariş vermeden önce bize söyleyin.', menuIntro: 'Tüm fiyatlar euro cinsindendir. Alerjenler harflerle gösterilir, açıklaması aşağıdadır.', vegan: 'Vegan', vegetarisch: 'Vejetaryen', daily: 'Günün yemeği', only: 'Sadece ', midday: 'Öğle indirimi', direct: 'Doğrudan sipariş', instead: 'yerine', pickupPrice: 'Gel-al fiyatı', noMenu: 'Menü şu anda yüklenemiyor. Lütfen bizi arayın.', unavailToday: 'Bugün mevcut değil', season: { christmas: 'Noel', easter: 'Paskalya', ramadan: 'Ramazan', summer: 'Yaz', winter: 'Kış', spring: 'İlkbahar', autumn: 'Sonbahar' } },
+    ar: { stale: "ملاحظة: تعذّر تحميل القائمة مباشرة (آخر تحديث: {date}). قد تختلف الأسعار والعروض. عند الشك يرجى الاتصال بنا.", ingr: 'المكونات', portion: 'الحصة', allerg: 'مسببات الحساسية', legendTitle: 'مسببات الحساسية والرموز', legendNote: 'إذا كانت لديك حساسية أو عدم تحمل، يرجى إخبارنا قبل الطلب.', menuIntro: 'جميع الأسعار باليورو. مسببات الحساسية مشار إليها بحروف، وشرحها في الأسفل.', vegan: 'نباتي صرف', vegetarisch: 'نباتي', daily: 'طبق اليوم', only: 'فقط ', midday: 'خصم الغداء', direct: 'الطلب المباشر', instead: 'بدلاً من', pickupPrice: 'سعر الاستلام', noMenu: 'تعذّر تحميل القائمة حالياً. يرجى الاتصال بنا.', unavailToday: 'غير متوفر اليوم', season: { christmas: 'عيد الميلاد', easter: 'عيد الفصح', ramadan: 'رمضان', summer: 'الصيف', winter: 'الشتاء', spring: 'الربيع', autumn: 'الخريف' } },
+    zh: { stale: "提示：菜单无法实时加载（更新于 {date}），价格和优惠可能有出入，如有疑问请致电我们。", ingr: '配料', portion: '分量', allerg: '过敏原', legendTitle: '过敏原说明', legendNote: '如有过敏或不耐受，请在点餐前告知我们。', menuIntro: '价格均以欧元计。过敏原以字母标注，说明见下方。', vegan: '纯素', vegetarisch: '素食', daily: '今日特选', only: '仅限', midday: '午市优惠', direct: '直接下单', instead: '原价', pickupPrice: '自取价', noMenu: '暂时无法加载菜单，请致电我们。', unavailToday: '今日不供应', season: { christmas: '圣诞节', easter: '复活节', ramadan: '斋月', summer: '夏季', winter: '冬季', spring: '春季', autumn: '秋季' } }
   };
   function u(k) { return (U[lang] && U[lang][k] !== undefined) ? U[lang][k] : U.en[k]; }
 
@@ -1166,18 +1168,48 @@ html[lang="zh"] body, html[lang="zh"] input, html[lang="zh"] select, html[lang="
       return r.text();
     }).then(parseCSV);
   }
+  /* Loading order: live Google Sheet -> menu.json in the repo (synced by GitHub Action) -> copy saved in this browser -> built-in snapshot. */
+  var MENU_STAMP = { source: 'builtin', time: '2026-12-22T12:00:00Z' };
+  function validData(d) { return d && d.menu && d.menu.length && d.settings && d.allergens && d.categories; }
+  function applyData(d, source, time) {
+    DATA = { menu: d.menu, settings: d.settings, allergens: d.allergens, categories: d.categories };
+    MENU_STAMP = { source: source, time: time || '' };
+    buildMenuViews(); renderCart();
+  }
+  function fromRows(r) {
+    var menu = toObjects(r[0]).filter(function (m) { return m.ID && m.Meal_DE; });
+    if (!menu.length) return null;
+    var st = {};
+    r[1].forEach(function (row) { if (row[0] && row[0].trim() !== 'Setting') st[row[0].trim()] = (row[1] || '').trim(); });
+    var al = toObjects(r[2]).filter(function (a) { return a.Code; });
+    var ct = toObjects(r[3]).filter(function (c) { return c.Category; });
+    var d = { menu: menu, settings: st, allergens: al, categories: ct };
+    return (Object.keys(st).length && al.length >= 14 && ct.length) ? d : null;
+  }
   function loadSheet() {
+    var cached = null;
+    try { cached = JSON.parse(localStorage.getItem('mk-menu') || 'null'); } catch (e) {}
+    if (cached && validData(cached.data)) applyData(cached.data, 'cache', cached.time);
     if (!window.fetch) return;
-    Promise.all([fetchTab(SHEET_TABS.menu), fetchTab(SHEET_TABS.settings), fetchTab(SHEET_TABS.allergens), fetchTab(SHEET_TABS.categories)]).then(function (r) {
-      var menu = toObjects(r[0]).filter(function (m) { return m.ID && m.Meal_DE; });
-      if (!menu.length) return;
-      var st = {};
-      r[1].forEach(function (row) { if (row[0] && row[0].trim() !== 'Setting') st[row[0].trim()] = (row[1] || '').trim(); });
-      var al = toObjects(r[2]).filter(function (a) { return a.Code; });
-      var ct = toObjects(r[3]).filter(function (c) { return c.Category; });
-      DATA = { menu: menu, settings: Object.keys(st).length ? st : DATA.settings, allergens: al.length ? al : DATA.allergens, categories: ct.length ? ct : DATA.categories };
-      buildMenuViews(); renderCart();
-    }).catch(function () { /* keep the built-in snapshot */ });
+    Promise.all([fetchTab(SHEET_TABS.menu), fetchTab(SHEET_TABS.settings), fetchTab(SHEET_TABS.allergens), fetchTab(SHEET_TABS.categories)])
+      .then(function (r) {
+        var d = fromRows(r);
+        if (!d) throw new Error('sheet incomplete');
+        var now = new Date().toISOString();
+        try { localStorage.setItem('mk-menu', JSON.stringify({ time: now, data: d })); } catch (e) {}
+        applyData(d, 'live', now);
+      })
+      .catch(function () {
+        fetch('menu.json', { cache: 'no-cache' }).then(function (r) { if (!r.ok) throw new Error('no menu.json'); return r.json(); })
+          .then(function (d) { if (!validData(d)) throw new Error('bad menu.json'); applyData(d, 'file', d.updated); })
+          .catch(function () { buildMenuViews(); });
+      });
+  }
+  function staleNotice() {
+    if (MENU_STAMP.source === 'live') return '';
+    var t = MENU_STAMP.time ? new Date(MENU_STAMP.time) : null;
+    var when = t && !isNaN(t) ? pad2(t.getDate()) + '.' + pad2(t.getMonth() + 1) + '.' + t.getFullYear() + ' ' + pad2(t.getHours()) + ':' + pad2(t.getMinutes()) : '';
+    return u('stale').replace('{date}', when);
   }
 
   /* ---- menu model ---- */
@@ -1309,7 +1341,7 @@ html[lang="zh"] body, html[lang="zh"] input, html[lang="zh"] select, html[lang="
         var prep = loc(it.row, PREP_F, lang, lang === 'en'), ingr = loc(it.row, INGR_F, lang);
         var al = it.codes.map(function (c) { return '<span class="chip" title="' + esc(allergenName(c)) + '">' + esc(c) + '</span>'; }).join('');
         var alNames = it.codes.map(function (c) { return c + ' ' + allergenName(c); }).join(', ');
-        d += '<article class="dish">' + (src ? '<img class="dish-img" src="' + esc(src) + '" alt="' + esc(name) + '" loading="lazy" onerror="this.style.display=\'none\'">' : '') +
+        d += '<article class="dish">' + (src ? '<img class="dish-img" src="' + esc(src) + '" alt="' + esc(name) + '" loading="lazy" decoding="async" onerror="this.style.display=\'none\'">' : '') +
           '<div class="dish-body"><div class="dish-head"><h4>' + esc(name) + '</h4><div class="dish-price">' + money(it.price) + '</div></div>' +
           (badges.length ? '<div class="badges">' + badges.join('') + '</div>' : '') +
           (ingr ? '<p class="small"><strong>' + esc(u('ingr')) + ':</strong> ' + esc(ingr) + '</p>' : '') +
@@ -1322,6 +1354,8 @@ html[lang="zh"] body, html[lang="zh"] input, html[lang="zh"] select, html[lang="
     });
     $('menuDetail').innerHTML = d;
     $('menuIntro').textContent = u('menuIntro');
+    var sn = staleNotice();
+    ['menuStale', 'shopStale'].forEach(function (id) { $(id).textContent = sn; $(id).hidden = !sn; });
 
     /* allergen legend */
     var lg = '<h3>' + esc(u('legendTitle')) + '</h3><ul class="legend">';
