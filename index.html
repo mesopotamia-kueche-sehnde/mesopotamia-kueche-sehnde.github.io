@@ -22,11 +22,7 @@
       color: var(--text);
       line-height: 1.5;
     }
-    .ltr-num {
-      direction: ltr;
-      unicode-bidi: isolate;
-      display: inline-block;
-    }
+    .ltr-num { direction: ltr; unicode-bidi: isolate; display: inline-block; }
     .sticky-top {
       position: sticky;
       top: 0;
@@ -45,7 +41,7 @@
       align-items: center;
       justify-content: space-between;
     }
-    h1 { margin: 0; font-size: 1.15rem; letter-spacing: 0.02em; }
+    h1 { margin: 0; font-size: 1.15rem; }
     .sub { font-size: 0.85rem; color: var(--muted); }
     .controls { display: flex; flex-wrap: wrap; gap: 0.5rem; align-items: center; }
     select, button {
@@ -64,17 +60,12 @@
       border-color: transparent;
       font-weight: 600;
     }
-    .cats-wrap {
-      max-width: 1040px;
-      margin: 0 auto;
-      padding: 0 1rem 0.65rem;
-    }
+    .cats-wrap { max-width: 1040px; margin: 0 auto; padding: 0 1rem 0.65rem; }
     .cats {
       display: flex;
       flex-wrap: nowrap;
       gap: 0.45rem;
       overflow-x: auto;
-      overflow-y: hidden;
       -webkit-overflow-scrolling: touch;
       scrollbar-width: none;
     }
@@ -91,20 +82,14 @@
     .menu-section { margin-bottom: 2rem; }
     .section-header {
       display: flex;
-      align-items: baseline;
       justify-content: space-between;
-      gap: 0.75rem;
-      padding-bottom: 0.45rem;
-      margin-bottom: 0.9rem;
+      align-items: baseline;
       border-bottom: 1px solid var(--border);
+      padding-bottom: 0.4rem;
+      margin-bottom: 0.9rem;
     }
     .section-header h2 { margin: 0; font-size: 1.15rem; color: var(--accent); }
-    .section-count { font-size: 0.82rem; color: var(--muted); }
-    .grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(270px, 1fr));
-      gap: 1rem;
-    }
+    .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(270px, 1fr)); gap: 1rem; }
     .card {
       background: var(--card);
       border: 1px solid var(--border);
@@ -114,16 +99,8 @@
       flex-direction: column;
       gap: 0.5rem;
     }
-    .card img.thumb {
-      width: 100%;
-      height: 155px;
-      object-fit: cover;
-      border-radius: 8px;
-      background: var(--surface);
-    }
     .img-placeholder {
-      width: 100%;
-      height: 155px;
+      height: 140px;
       border-radius: 8px;
       background: var(--surface);
       border: 1px dashed var(--border);
@@ -132,38 +109,29 @@
       justify-content: center;
       color: var(--muted);
       font-size: 0.85rem;
-      text-align: center;
-      padding: 0.5rem;
     }
+    .card img.thumb { width: 100%; height: 140px; object-fit: cover; border-radius: 8px; }
     .row { display: flex; justify-content: space-between; align-items: baseline; gap: 0.5rem; }
     .price { font-weight: 700; color: var(--accent); white-space: nowrap; }
-    .desc { font-size: 0.9rem; color: var(--muted); margin: 0; }
-    .actions { display: flex; gap: 0.5rem; margin-top: auto; padding-top: 0.4rem; }
-    dialog {
-      max-width: 520px;
-      width: calc(100% - 2rem);
-      background: var(--surface);
-      color: var(--text);
-      border: 1px solid var(--border);
-      border-radius: 14px;
-      padding: 1.2rem;
-    }
-    dialog::backdrop { background: rgba(0, 0, 0, 0.72); }
+    .desc { margin: 0; font-size: 0.9rem; color: var(--muted); }
+    .actions { display: flex; gap: 0.5rem; margin-top: auto; }
     .cart-bar {
-      position: fixed;
-      left: 0; right: 0; bottom: 0;
-      z-index: 20;
-      background: var(--surface);
-      border-top: 1px solid var(--border);
-      padding: 0.75rem 1rem;
+      position: fixed; left: 0; right: 0; bottom: 0; z-index: 20;
+      background: var(--surface); border-top: 1px solid var(--border); padding: 0.75rem 1rem;
     }
     .cart-inner {
-      max-width: 1040px;
-      margin: 0 auto;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 1rem;
+      max-width: 1040px; margin: 0 auto;
+      display: flex; justify-content: space-between; align-items: center; gap: 0.75rem;
+    }
+    .modal-backdrop {
+      position: fixed; inset: 0; z-index: 50;
+      background: rgba(0,0,0,0.72);
+      display: none; align-items: center; justify-content: center; padding: 1rem;
+    }
+    .modal-backdrop.open { display: flex; }
+    .modal-box {
+      width: 100%; max-width: 520px; max-height: 85vh; overflow: auto;
+      background: var(--surface); border: 1px solid var(--border); border-radius: 14px; padding: 1.2rem;
     }
   </style>
 </head>
@@ -172,7 +140,7 @@
     <header>
       <div class="header-inner">
         <div>
-          <h1 id="brandTitle">MESOPOTAMİA KÜCHE SEHNDE</h1>
+          <h1>MESOPOTAMİA KÜCHE SEHNDE</h1>
           <div class="sub">Breite Str. 35, 31319 Sehnde</div>
         </div>
         <div class="controls">
@@ -182,7 +150,7 @@
             <option value="tr">🇹🇷 Türkçe</option>
             <option value="ar">🇸🇦 العربية</option>
           </select>
-          <button id="openCartBtn" class="primary">Warenkorb (0)</button>
+          <button id="openCartBtn" class="primary" type="button">Warenkorb (0)</button>
         </div>
       </div>
     </header>
@@ -199,188 +167,312 @@
   <div class="cart-bar">
     <div class="cart-inner">
       <span id="cartSummary">0 Artikel · 0,00 €</span>
-      <button id="checkoutBtn" class="primary">Bestellung senden</button>
+      <div style="display:flex;gap:0.5rem;align-items:center;">
+        <button id="topBtn" type="button" title="Top" aria-label="Top">🔝</button>
+        <button id="checkoutBtn" class="primary" type="button">Bestellung senden</button>
+      </div>
     </div>
   </div>
 
-  <dialog id="detailDialog">
-    <h2 id="detailTitle" style="margin-top:0"></h2>
-    <p id="detailDesc"></p>
-    <p><strong id="detailAllergenLabel"></strong> <span id="detailAllergens"></span></p>
-    <div style="display:flex;gap:0.5rem;justify-content:flex-end;margin-top:1rem;">
-      <button id="closeDetailBtn">Schließen</button>
+  <div id="detailModal" class="modal-backdrop">
+    <div class="modal-box">
+      <h2 id="detailTitle" style="margin-top:0"></h2>
+      <p id="detailDesc"></p>
+      <p><strong id="detailAllergenLabel"></strong> <span id="detailAllergens"></span></p>
+      <div style="display:flex;justify-content:flex-end;margin-top:1rem;">
+        <button id="closeDetailBtn" type="button">Schließen</button>
+      </div>
     </div>
-  </dialog>
+  </div>
 
-  <dialog id="cartDialog">
-    <h2 id="cartHeading" style="margin-top:0">Bestellung</h2>
-    <div id="cartItems"></div>
-    <p id="cartTotal" style="font-weight:700;"></p>
-    <div style="display:flex;gap:0.5rem;justify-content:flex-end;flex-wrap:wrap;margin-top:1rem;">
-      <button id="clearCartBtn">Leeren</button>
-      <button id="sendWhatsappBtn" class="primary">Per WhatsApp senden</button>
-      <button id="closeCartBtn">Schließen</button>
+  <div id="cartModal" class="modal-backdrop">
+    <div class="modal-box">
+      <h2 id="cartHeading" style="margin-top:0">Bestellung</h2>
+      <div id="cartItems"></div>
+      <p id="cartTotal" style="font-weight:700;"></p>
+      <div style="display:flex;gap:0.5rem;justify-content:flex-end;flex-wrap:wrap;margin-top:1rem;">
+        <button id="clearCartBtn" type="button">Leeren</button>
+        <button id="sendWhatsappBtn" class="primary" type="button">Per WhatsApp senden</button>
+        <button id="closeCartBtn" type="button">Schließen</button>
+      </div>
     </div>
-  </dialog>
+  </div>
 
   <script>
     (function () {
-      const SHEET_ID = "1wFG8QbyTU3FbbpjSoPQS5zI1LC61aLTNDKVOEe6ho40";
-      const CACHE_KEY = "mesopotamia_menu_cache_v8";
-      const FALLBACK_CHAIN = ["de", "en", "tr", "ar"];
-      const RTL_LANGS = new Set(["ar"]);
+      var SHEET_ID = "1wFG8QbyTU3FbbpjSoPQS5zI1LC61aLTNDKVOEe6ho40";
+      var CACHE_KEY = "mesopotamia_menu_cache_v10";
+      var RTL = { ar: true };
 
-      const CATEGORY_ORDER = [
-        "vorspeisen", "kalte vorspeisen", "warme vorspeisen", "suppen",
-        "tagesgericht", "mittagstisch", "hauptgerichte", "grillgerichte",
-        "platten", "vegetarisch", "beilagen", "für kinder", "fur kinder",
-        "saisonales", "desserts", "getränke", "getranke", "heißgetränke", "heissgetranke"
-      ];
-
-      const UI = {
-        de: {
-          all: "Alle", loading: "Lade Speisekarte…", cartBtn: n => `Warenkorb (${n})`,
-          itemsUnit: "Artikel", checkout: "Bestellung senden", allergensBtn: "Allergene",
+      var UI = {
+        de: { all: "Alle", loading: "Lade Speisekarte…", cartBtn: function (n) { return "Warenkorb (" + n + ")"; },
+          unit: "Artikel", checkout: "Bestellung senden", allergensBtn: "Allergene",
           allergensLabel: "Zutaten / Allergene:", noAllergens: "Keine Angabe", close: "Schließen",
           cartTitle: "Bestellung", clear: "Leeren", whatsapp: "Per WhatsApp senden", total: "Gesamt",
-          sourceLive: "Live Google Sheet", sourceCache: "Cache (wird aktualisiert)",
-          sourceOffline: "Offline/Fallback: Lokaler Cache aktiv", available: n => `${n} Artikel verfügbar`,
-          noPhoto: "Kein Foto", empty: "Keine Gerichte in dieser Kategorie."
-        },
-        en: {
-          all: "All", loading: "Loading menu…", cartBtn: n => `Cart (${n})`,
-          itemsUnit: "items", checkout: "Send order", allergensBtn: "Allergens",
+          live: "Live Google Sheet", cache: "Cache", offline: "Offline-Cache", noPhoto: "Kein Foto" },
+        en: { all: "All", loading: "Loading menu…", cartBtn: function (n) { return "Cart (" + n + ")"; },
+          unit: "items", checkout: "Send order", allergensBtn: "Allergens",
           allergensLabel: "Ingredients / Allergens:", noAllergens: "Not specified", close: "Close",
           cartTitle: "Order", clear: "Clear", whatsapp: "Send via WhatsApp", total: "Total",
-          sourceLive: "Live Google Sheet", sourceCache: "Cache (updating)",
-          sourceOffline: "Offline fallback: Local cache active", available: n => `${n} items available`,
-          noPhoto: "No photo", empty: "No dishes in this category."
-        },
-        tr: {
-          all: "Tümü", loading: "Menü yükleniyor…", cartBtn: n => `Sepet (${n})`,
-          itemsUnit: "ürün", checkout: "Sipariş gönder", allergensBtn: "Alerjenler",
+          live: "Live Google Sheet", cache: "Cache", offline: "Offline cache", noPhoto: "No photo" },
+        tr: { all: "Tümü", loading: "Menü yükleniyor…", cartBtn: function (n) { return "Sepet (" + n + ")"; },
+          unit: "ürün", checkout: "Sipariş gönder", allergensBtn: "Alerjenler",
           allergensLabel: "İçindekiler / Alerjenler:", noAllergens: "Belirtilmemiş", close: "Kapat",
           cartTitle: "Sipariş", clear: "Temizle", whatsapp: "WhatsApp ile gönder", total: "Toplam",
-          sourceLive: "Canlı Google Sheet", sourceCache: "Önbellek (güncelleniyor)",
-          sourceOffline: "Çevrimdışı yedek: Yerel önbellek aktif", available: n => `${n} ürün mevcut`,
-          noPhoto: "Fotoğraf yok", empty: "Bu kategoride yemek yok."
-        },
-        ar: {
-          all: "الكل", loading: "جاري تحميل القائمة…", cartBtn: n => `السلة (${n})`,
-          itemsUnit: "أصناف", checkout: "إرسال الطلب", allergensBtn: "مسببات الحساسية",
+          live: "Canlı Google Sheet", cache: "Önbellek", offline: "Çevrimdışı önbellek", noPhoto: "Fotoğraf yok" },
+        ar: { all: "الكل", loading: "جاري تحميل القائمة…", cartBtn: function (n) { return "السلة (" + n + ")"; },
+          unit: "أصناف", checkout: "إرسال الطلب", allergensBtn: "مسببات الحساسية",
           allergensLabel: "المكونات / مسببات الحساسية:", noAllergens: "غير محدد", close: "إغلاق",
           cartTitle: "الطلب", clear: "إفراغ", whatsapp: "إرسال عبر واتساب", total: "المجموع",
-          sourceLive: "جدول بيانات مباشر", sourceCache: "ذاكرة التخزين (جاري التحديث)",
-          sourceOffline: "وضع عدم الاتصال: التخزين المحلي نشط", available: n => `${n} أصناف متاحة`,
-          noPhoto: "لا توجد صورة", empty: "لا توجد أطباق في هذا القسم."
-        }
+          live: "جدول مباشر", cache: "ذاكرة التخزين", offline: "تخزين محلي", noPhoto: "لا توجد صورة" }
       };
 
-      const state = {
-        lang: (function () {
-          try { return localStorage.getItem("mesopotamia_lang") || "de"; } catch (_) { return "de"; }
-        })(),
-        activeNav: "ALL",
-        items: [],
-        categories: [],
-        settings: {},
-        sourceKey: "loading",
-        errorDetail: "",
-        cart: new Map()
-      };
+      var state = { lang: "de", activeNav: "ALL", items: [], categories: [], settings: {}, source: "loading", err: "", cart: {} };
+      var scrollLockUntil = 0;
 
-      let programmaticScrollUntil = 0;
-      const t = () => UI[state.lang] || UI.de;
-
-      function escapeHtml(str) {
-        return String(str ?? "")
-          .replace(/&/g, "&amp;").replace(/</g, "&lt;")
-          .replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+      function tr() { return UI[state.lang] || UI.de; }
+      function esc(s) {
+        return String(s || "").replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;");
       }
-
-      function getField(row, ...names) {
-        if (!row || typeof row !== "object") return "";
-        for (const name of names) {
-          if (row[name] !== undefined && row[name] !== "") return String(row[name]);
-        }
-        const lower = new Map(Object.entries(row).map(([k, v]) => [String(k).trim().toLowerCase(), v]));
-        for (const name of names) {
-          const val = lower.get(String(name).trim().toLowerCase());
-          if (val !== undefined && val !== "") return String(val);
+      function field(row, names) {
+        if (!row) return "";
+        for (var i = 0; i < names.length; i++) {
+          if (row[names[i]] !== undefined && row[names[i]] !== "") return String(row[names[i]]);
         }
         return "";
       }
-
+      function pick(row, prefix) {
+        var order = [state.lang, "de", "en", "tr", "ar"];
+        for (var i = 0; i < order.length; i++) {
+          var l = order[i];
+          var v = field(row, [prefix + "_" + l.toUpperCase(), prefix + "_" + l]);
+          if (v) return v;
+        }
+        return field(row, [prefix, "Name", "Title"]);
+      }
+      function roundHalf(v) {
+        var n = Number(String(v || "").replace(",", ".").replace(/[^\d.]/g, ""));
+        return isFinite(n) && n > 0 ? Math.round(n * 2) / 2 : 0;
+      }
+      function eur(v) {
+        return '<span class="ltr-num">' + roundHalf(v).toFixed(2).replace(".", ",") + ' €</span>';
+      }
       function parseCSV(text) {
-        if (/<!doctype html>|<html/i.test(text)) throw new Error("Sheet returned HTML");
-        const rows = [];
-        let row = [], field = "", inQuotes = false;
-        for (let i = 0; i < text.length; i++) {
-          const ch = text[i], next = text[i + 1];
-          if (inQuotes) {
-            if (ch === '"' && next === '"') { field += '"'; i++; }
-            else if (ch === '"') { inQuotes = false; }
-            else { field += ch; }
+        if (/<!doctype html>|<html/i.test(text)) throw new Error("HTML");
+        var rows = [], row = [], f = "", q = false;
+        for (var i = 0; i < text.length; i++) {
+          var c = text[i], n = text[i + 1];
+          if (q) {
+            if (c === '"' && n === '"') { f += '"'; i++; }
+            else if (c === '"') q = false;
+            else f += c;
           } else {
-            if (ch === '"') inQuotes = true;
-            else if (ch === ",") { row.push(field); field = ""; }
-            else if (ch === "\r" && next === "\n") { row.push(field); rows.push(row); row = []; field = ""; i++; }
-            else if (ch === "\n") { row.push(field); rows.push(row); row = []; field = ""; }
-            else { field += ch; }
+            if (c === '"') q = true;
+            else if (c === ",") { row.push(f); f = ""; }
+            else if (c === "\r" && n === "\n") { row.push(f); rows.push(row); row = []; f = ""; i++; }
+            else if (c === "\n") { row.push(f); rows.push(row); row = []; f = ""; }
+            else f += c;
           }
         }
-        if (field.length || row.length) { row.push(field); rows.push(row); }
+        if (f.length || row.length) { row.push(f); rows.push(row); }
         if (!rows.length) return [];
-        const headers = rows[0].map(h => String(h || "").replace(/^\uFEFF/, "").trim());
-        return rows.slice(1)
-          .filter(r => r.some(c => String(c || "").trim() !== ""))
-          .map(r => {
-            const obj = {};
-            headers.forEach((h, idx) => { obj[h] = String(r[idx] ?? "").trim(); });
-            return obj;
-          });
+        var headers = rows[0].map(function (h) { return String(h || "").replace(/^\uFEFF/, "").trim(); });
+        var out = [];
+        for (var r = 1; r < rows.length; r++) {
+          var obj = {}, hasVal = false;
+          for (var cIdx = 0; cIdx < headers.length; cIdx++) {
+            var val = String(rows[r][cIdx] || "").trim();
+            if (val) hasVal = true;
+            obj[headers[cIdx]] = val;
+          }
+          if (hasVal) out.push(obj);
+        }
+        return out;
       }
-
-      async function fetchSheetTab(sheetName) {
-        const urls = [
-          `https://docs.google.com/spreadsheets/d/${SHEET_ID}/gviz/tq?tqx=out:csv&sheet=${encodeURIComponent(sheetName)}`,
-          `https://docs.google.com/spreadsheets/d/${SHEET_ID}/export?format=csv&sheet=${encodeURIComponent(sheetName)}`
-        ];
-        let lastErr = new Error("Fetch failed");
-        for (const url of urls) {
-          try {
-            const res = await fetch(url, { cache: "no-store" });
-            if (!res.ok) throw new Error(`HTTP ${res.status}`);
-            return parseCSV(await res.text());
-          } catch (err) {
-            lastErr = err;
+      function fetchTab(name) {
+        var u1 = "https://docs.google.com/spreadsheets/d/" + SHEET_ID + "/gviz/tq?tqx=out:csv&sheet=" + encodeURIComponent(name);
+        return fetch(u1, { cache: "no-store" }).then(function (r) {
+          if (!r.ok) throw new Error("HTTP " + r.status);
+          return r.text().then(parseCSV);
+        });
+      }
+      function totals() {
+        var count = 0, total = 0;
+        for (var i = 0; i < state.items.length; i++) {
+          var id = field(state.items[i], ["ID", "Name_DE", "Name"]) || ("item-" + i);
+          var qty = state.cart[id] || 0;
+          if (qty > 0) {
+            count += qty;
+            total += roundHalf(field(state.items[i], ["Price", "Preis"])) * qty;
           }
         }
-        throw lastErr;
+        return { count: count, total: roundHalf(total) };
+      }
+      function renderCart() {
+        var u = tr(), t = totals();
+        document.getElementById("openCartBtn").textContent = u.cartBtn(t.count);
+        document.getElementById("cartSummary").innerHTML = '<span class="ltr-num">' + t.count + '</span> ' + esc(u.unit) + ' · ' + eur(t.total);
+      }
+      function scrollToId(id, key) {
+        state.activeNav = key;
+        scrollLockUntil = Date.now() + 700;
+        var btns = document.querySelectorAll("#categories button");
+        for (var i = 0; i < btns.length; i++) btns[i].className = (btns[i].getAttribute("data-k") === key) ? "active" : "";
+        if (!id) { window.scrollTo({ top: 0, behavior: "smooth" }); return; }
+        var el = document.getElementById(id);
+        if (!el) return;
+        var topH = (document.getElementById("stickyTop").offsetHeight || 110) + 8;
+        window.scrollTo({ top: Math.max(0, el.getBoundingClientRect().top + window.scrollY - topH), behavior: "smooth" });
+      }
+      function render() {
+        var u = tr();
+        document.documentElement.lang = state.lang;
+        document.documentElement.dir = RTL[state.lang] ? "rtl" : "ltr";
+        document.getElementById("langSelect").value = state.lang;
+        document.getElementById("checkoutBtn").textContent = u.checkout;
+        document.getElementById("detailAllergenLabel").textContent = u.allergensLabel;
+        document.getElementById("closeDetailBtn").textContent = u.close;
+        document.getElementById("cartHeading").textContent = u.cartTitle;
+        document.getElementById("clearCartBtn").textContent = u.clear;
+        document.getElementById("sendWhatsappBtn").textContent = u.whatsapp;
+        document.getElementById("closeCartBtn").textContent = u.close;
+
+        var st = document.getElementById("status");
+        if (state.source === "loading") st.textContent = u.loading;
+        else if (state.source === "error") st.textContent = "Sheet error: " + state.err;
+        else st.textContent = (u[state.source] || u.cache) + " · " + state.items.length;
+
+        var nav = document.getElementById("categories");
+        nav.innerHTML = "";
+        var allBtn = document.createElement("button");
+        allBtn.textContent = u.all;
+        allBtn.setAttribute("data-k", "ALL");
+        allBtn.className = state.activeNav === "ALL" ? "active" : "";
+        allBtn.onclick = function () { scrollToId("", "ALL"); };
+        nav.appendChild(allBtn);
+
+        var groups = {}, order = [];
+        for (var i = 0; i < state.items.length; i++) {
+          var item = state.items[i];
+          var catKey = field(item, ["Category_ID", "Category", "Name_DE"]) || "Menu";
+          if (!groups[catKey]) { groups[catKey] = []; order.push(catKey); }
+          groups[catKey].push(item);
+        }
+
+        var secBox = document.getElementById("menuSections");
+        secBox.innerHTML = "";
+        for (var g = 0; g < order.length; g++) {
+          var key = order[g], domId = "sec-" + g, list = groups[key];
+          var catRow = state.categories.find(function (c) { return (field(c, ["Category_ID", "Category", "Name_DE"]) === key); });
+          var label = catRow ? (pick(catRow, "Name") || key) : key;
+
+          var b = document.createElement("button");
+          b.textContent = label;
+          b.setAttribute("data-k", key);
+          b.className = state.activeNav === key ? "active" : "";
+          (function (d, k) { b.onclick = function () { scrollToId(d, k); }; })(domId, key);
+          nav.appendChild(b);
+
+          var sec = document.createElement("section");
+          sec.className = "menu-section";
+          sec.id = domId;
+          sec.setAttribute("data-k", key);
+          sec.innerHTML = '<div class="section-header"><h2>' + esc(label) + '</h2><span class="ltr-num">' + list.length + '</span></div>';
+
+          var grid = document.createElement("div");
+          grid.className = "grid";
+          for (var j = 0; j < list.length; j++) {
+            var it = list[j];
+            var id = field(it, ["ID", "Name_DE", "Name"]) || (key + "-" + j);
+            var title = pick(it, "Name") || id;
+            var card = document.createElement("article");
+            card.className = "card";
+            var photo = field(it, ["Photo_Filename", "Photo", "Image"]);
+            if (photo) {
+              var src = /^https?:\/\//i.test(photo) ? photo : ("images/" + photo.replace(/^images\//i, ""));
+              card.innerHTML = '<img class="thumb" src="' + esc(src) + '" alt="' + esc(title) + '" onerror="this.outerHTML=\'<div class=img-placeholder>' + esc(u.noPhoto) + '</div>\'">';
+            } else {
+              card.innerHTML = '<div class="img-placeholder">' + esc(u.noPhoto) + '</div>';
+            }
+            card.innerHTML += '<div class="row"><strong>' + esc(title) + '</strong><span class="price">' + eur(field(it, ["Price", "Preis"])) + '</span></div>' +
+              '<p class="desc">' + esc(pick(it, "Description")) + '</p>' +
+              '<div class="actions"><button type="button" data-info="' + j + '">' + esc(u.allergensBtn) + '</button><button type="button" class="primary" data-add="' + esc(id) + '">+</button></div>';
+            (function (itemRef) {
+              card.querySelector("[data-info]").onclick = function () {
+                document.getElementById("detailTitle").textContent = pick(itemRef, "Name");
+                document.getElementById("detailDesc").textContent = pick(itemRef, "Description");
+                document.getElementById("detailAllergens").textContent = field(itemRef, ["Allergens", "Ingredients"]) || u.noAllergens;
+                document.getElementById("detailModal").className = "modal-backdrop open";
+              };
+              card.querySelector("[data-add]").onclick = function () {
+                var k = this.getAttribute("data-add");
+                state.cart[k] = (state.cart[k] || 0) + 1;
+                renderCart();
+              };
+            })(it);
+            grid.appendChild(card);
+          }
+          sec.appendChild(grid);
+          secBox.appendChild(sec);
+        }
+        renderCart();
       }
 
-      function roundHalfEuro(val) {
-        const num = Number(String(val ?? "").replace(",", ".").replace(/[^\d.]/g, ""));
-        return Number.isFinite(num) && num > 0 ? Math.round(num * 2) / 2 : 0;
+      document.getElementById("langSelect").onchange = function () {
+        state.lang = this.value;
+        try { localStorage.setItem("mesopotamia_lang", state.lang); } catch (_) {}
+        render();
+      };
+      document.getElementById("topBtn").onclick = function () { scrollToId("", "ALL"); };
+      document.getElementById("closeDetailBtn").onclick = function () { document.getElementById("detailModal").className = "modal-backdrop"; };
+      document.getElementById("closeCartBtn").onclick = function () { document.getElementById("cartModal").className = "modal-backdrop"; };
+      document.getElementById("clearCartBtn").onclick = function () { state.cart = {}; renderCart(); openCartModal(); };
+      function openCartModal() {
+        var u = tr(), box = document.getElementById("cartItems"), html = "";
+        for (var i = 0; i < state.items.length; i++) {
+          var it = state.items[i], id = field(it, ["ID", "Name_DE", "Name"]) || ("item-" + i), q = state.cart[id] || 0;
+          if (q > 0) html += '<div class="row"><span><span class="ltr-num">' + q + '×</span> ' + esc(pick(it, "Name")) + '</span><span>' + eur(roundHalf(field(it, ["Price", "Preis"])) * q) + '</span></div>';
+        }
+        box.innerHTML = html || '<p class="desc">—</p>';
+        document.getElementById("cartTotal").innerHTML = esc(u.total) + ": " + eur(totals().total);
+        document.getElementById("cartModal").className = "modal-backdrop open";
       }
+      document.getElementById("openCartBtn").onclick = openCartModal;
+      document.getElementById("checkoutBtn").onclick = openCartModal;
+      document.getElementById("sendWhatsappBtn").onclick = function () {
+        var t = totals(), lines = ["Bestellung — Mesopotamia Küche Sehnde:"];
+        for (var i = 0; i < state.items.length; i++) {
+          var it = state.items[i], id = field(it, ["ID", "Name_DE", "Name"]) || ("item-" + i), q = state.cart[id] || 0;
+          if (q > 0) lines.push("- " + q + "x " + pick(it, "Name"));
+        }
+        lines.push("Gesamt: " + t.total.toFixed(2).replace(".", ",") + " €");
+        window.open("https://wa.me/?text=" + encodeURIComponent(lines.join("\n")), "_blank", "noopener,noreferrer");
+      };
 
-      function formatEurHtml(val) {
-        return `<span class="ltr-num">${roundHalfEuro(val).toFixed(2).replace(".", ",")} €</span>`;
-      }
+      render();
 
-      function isTruthy(val) {
-        return ["true", "1", "yes", "ja", "y", "aktiv"].includes(String(val ?? "").trim().toLowerCase());
-      }
+      try {
+        var raw = localStorage.getItem(CACHE_KEY);
+        if (raw) {
+          var cached = JSON.parse(raw);
+          state.items = cached.items || []; state.categories = cached.categories || []; state.source = "cache";
+          render();
+        }
+      } catch (_) {}
 
-      function isDateActive(row) {
-        const now = new Date();
-        const start = new Date(getField(row, "Available_From", "From") || "");
-        const end = new Date(getField(row, "Available_Until", "Until") || "");
-        if (!Number.isNaN(start.getTime()) && now < start) return false;
-        if (!Number.isNaN(end.getTime()) && now > end) return false;
-        return true;
-      }
-
-      function pickLang(row, prefix) {
-        for (const l of [state.lang, ...FALLBACK_CHAIN]) {
-          const v =
+      Promise.all([
+        fetchTab("Menu").catch(function () { return fetchTab("Items"); }),
+        fetchTab("Categories").catch(function () { return []; })
+      ]).then(function (res) {
+        state.items = res[0] || []; state.categories = res[1] || []; state.source = "live";
+        try { localStorage.setItem(CACHE_KEY, JSON.stringify({ items: state.items, categories: state.categories })); } catch (_) {}
+        render();
+      }).catch(function (e) {
+        state.source = state.items.length ? "offline" : "error";
+        state.err = (e && e.message) || "fetch failed";
+        render();
+      });
+    })();
+  </script>
+</body>
+</html>
