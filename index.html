@@ -35,9 +35,7 @@
       backdrop-filter: blur(8px);
       border-bottom: 1px solid var(--border);
     }
-    header {
-      padding: 0.8rem 1rem 0.55rem;
-    }
+    header { padding: 0.8rem 1rem 0.5rem; }
     .header-inner {
       max-width: 1040px;
       margin: 0 auto;
@@ -60,11 +58,6 @@
       cursor: pointer;
       white-space: nowrap;
     }
-    .lang-select {
-      font-size: 0.92rem;
-      line-height: 1.2;
-      padding: 0.42rem 0.65rem;
-    }
     button.primary {
       background: var(--accent);
       color: #14110d;
@@ -84,12 +77,9 @@
       overflow-y: hidden;
       -webkit-overflow-scrolling: touch;
       scrollbar-width: none;
-      padding-bottom: 2px;
     }
     .cats::-webkit-scrollbar { display: none; }
-    .cats button {
-      flex: 0 0 auto;
-    }
+    .cats button { flex: 0 0 auto; }
     .cats button.active {
       background: var(--accent);
       color: #14110d;
@@ -98,9 +88,7 @@
     }
     main { max-width: 1040px; margin: 1rem auto 5.5rem; padding: 0 1rem; }
     .status { font-size: 0.85rem; color: var(--muted); margin-bottom: 1rem; }
-    .menu-section {
-      margin-bottom: 2rem;
-    }
+    .menu-section { margin-bottom: 2rem; }
     .section-header {
       display: flex;
       align-items: baseline;
@@ -110,11 +98,7 @@
       margin-bottom: 0.9rem;
       border-bottom: 1px solid var(--border);
     }
-    .section-header h2 {
-      margin: 0;
-      font-size: 1.15rem;
-      color: var(--accent);
-    }
+    .section-header h2 { margin: 0; font-size: 1.15rem; color: var(--accent); }
     .section-count { font-size: 0.82rem; color: var(--muted); }
     .grid {
       display: grid;
@@ -192,7 +176,7 @@
           <div class="sub">Breite Str. 35, 31319 Sehnde</div>
         </div>
         <div class="controls">
-          <select id="langSelect" class="lang-select" aria-label="Language">
+          <select id="langSelect" aria-label="Language">
             <option value="de">🇩🇪 Deutsch</option>
             <option value="en">🇬🇧 English</option>
             <option value="tr">🇹🇷 Türkçe</option>
@@ -241,7 +225,7 @@
 
   <script>
     const SHEET_ID = "1wFG8QbyTU3FbbpjSoPQS5zI1LC61aLTNDKVOEe6ho40";
-    const CACHE_KEY = "mesopotamia_menu_cache_v6";
+    const CACHE_KEY = "mesopotamia_menu_cache_v7";
     const FALLBACK_CHAIN = ["de", "en", "tr", "ar"];
     const RTL_LANGS = new Set(["ar"]);
 
@@ -254,92 +238,40 @@
 
     const UI = {
       de: {
-        all: "Alle",
-        loading: "Lade Speisekarte…",
-        cartBtn: n => `Warenkorb (${n})`,
-        itemsUnit: "Artikel",
-        checkout: "Bestellung senden",
-        allergensBtn: "Allergene",
-        allergensLabel: "Zutaten / Allergene:",
-        noAllergens: "Keine Angabe",
-        close: "Schließen",
-        cartTitle: "Bestellung",
-        clear: "Leeren",
-        whatsapp: "Per WhatsApp senden",
-        total: "Gesamt",
-        sourceLive: "Live Google Sheet",
-        sourceCache: "Cache (wird aktualisiert)",
-        sourceOffline: "Offline/Fallback: Lokaler Cache aktiv",
-        sourceError: "Sheet nicht erreichbar (Freigabe/Netzwerk prüfen)",
-        available: n => `${n} Artikel verfügbar`,
-        noPhoto: "Kein Foto",
-        empty: "Keine Gerichte in dieser Kategorie."
+        all: "Alle", loading: "Lade Speisekarte…", cartBtn: n => `Warenkorb (${n})`,
+        itemsUnit: "Artikel", checkout: "Bestellung senden", allergensBtn: "Allergene",
+        allergensLabel: "Zutaten / Allergene:", noAllergens: "Keine Angabe", close: "Schließen",
+        cartTitle: "Bestellung", clear: "Leeren", whatsapp: "Per WhatsApp senden", total: "Gesamt",
+        sourceLive: "Live Google Sheet", sourceCache: "Cache (wird aktualisiert)",
+        sourceOffline: "Offline/Fallback: Lokaler Cache aktiv", available: n => `${n} Artikel verfügbar`,
+        noPhoto: "Kein Foto", empty: "Keine Gerichte in dieser Kategorie."
       },
       en: {
-        all: "All",
-        loading: "Loading menu…",
-        cartBtn: n => `Cart (${n})`,
-        itemsUnit: "items",
-        checkout: "Send order",
-        allergensBtn: "Allergens",
-        allergensLabel: "Ingredients / Allergens:",
-        noAllergens: "Not specified",
-        close: "Close",
-        cartTitle: "Order",
-        clear: "Clear",
-        whatsapp: "Send via WhatsApp",
-        total: "Total",
-        sourceLive: "Live Google Sheet",
-        sourceCache: "Cache (updating)",
-        sourceOffline: "Offline fallback: Local cache active",
-        sourceError: "Sheet unreachable (check sharing/network)",
-        available: n => `${n} items available`,
-        noPhoto: "No photo",
-        empty: "No dishes in this category."
+        all: "All", loading: "Loading menu…", cartBtn: n => `Cart (${n})`,
+        itemsUnit: "items", checkout: "Send order", allergensBtn: "Allergens",
+        allergensLabel: "Ingredients / Allergens:", noAllergens: "Not specified", close: "Close",
+        cartTitle: "Order", clear: "Clear", whatsapp: "Send via WhatsApp", total: "Total",
+        sourceLive: "Live Google Sheet", sourceCache: "Cache (updating)",
+        sourceOffline: "Offline fallback: Local cache active", available: n => `${n} items available`,
+        noPhoto: "No photo", empty: "No dishes in this category."
       },
       tr: {
-        all: "Tümü",
-        loading: "Menü yükleniyor…",
-        cartBtn: n => `Sepet (${n})`,
-        itemsUnit: "ürün",
-        checkout: "Sipariş gönder",
-        allergensBtn: "Alerjenler",
-        allergensLabel: "İçindekiler / Alerjenler:",
-        noAllergens: "Belirtilmemiş",
-        close: "Kapat",
-        cartTitle: "Sipariş",
-        clear: "Temizle",
-        whatsapp: "WhatsApp ile gönder",
-        total: "Toplam",
-        sourceLive: "Canlı Google Sheet",
-        sourceCache: "Önbellek (güncelleniyor)",
-        sourceOffline: "Çevrimdışı yedek: Yerel önbellek aktif",
-        sourceError: "Tabloya erişilemiyor (paylaşım/ağ kontrol edin)",
-        available: n => `${n} ürün mevcut`,
-        noPhoto: "Fotoğraf yok",
-        empty: "Bu kategoride yemek yok."
+        all: "Tümü", loading: "Menü yükleniyor…", cartBtn: n => `Sepet (${n})`,
+        itemsUnit: "ürün", checkout: "Sipariş gönder", allergensBtn: "Alerjenler",
+        allergensLabel: "İçindekiler / Alerjenler:", noAllergens: "Belirtilmemiş", close: "Kapat",
+        cartTitle: "Sipariş", clear: "Temizle", whatsapp: "WhatsApp ile gönder", total: "Toplam",
+        sourceLive: "Canlı Google Sheet", sourceCache: "Önbellek (güncelleniyor)",
+        sourceOffline: "Çevrimdışı yedek: Yerel önbellek aktif", available: n => `${n} ürün mevcut`,
+        noPhoto: "Fotoğraf yok", empty: "Bu kategoride yemek yok."
       },
       ar: {
-        all: "الكل",
-        loading: "جاري تحميل القائمة…",
-        cartBtn: n => `السلة (${n})`,
-        itemsUnit: "أصناف",
-        checkout: "إرسال الطلب",
-        allergensBtn: "مسببات الحساسية",
-        allergensLabel: "المكونات / مسببات الحساسية:",
-        noAllergens: "غير محدد",
-        close: "إغلاق",
-        cartTitle: "الطلب",
-        clear: "إفراغ",
-        whatsapp: "إرسال عبر واتساب",
-        total: "المجموع",
-        sourceLive: "جدول بيانات مباشر",
-        sourceCache: "ذاكرة التخزين (جاري التحديث)",
-        sourceOffline: "وضع عدم الاتصال: التخزين المحلي نشط",
-        sourceError: "تعذر الوصول إلى الجدول",
-        available: n => `${n} أصناف متاحة`,
-        noPhoto: "لا توجد صورة",
-        empty: "لا توجد أطباق في هذا القسم."
+        all: "الكل", loading: "جاري تحميل القائمة…", cartBtn: n => `السلة (${n})`,
+        itemsUnit: "أصناف", checkout: "إرسال الطلب", allergensBtn: "مسببات الحساسية",
+        allergensLabel: "المكونات / مسببات الحساسية:", noAllergens: "غير محدد", close: "إغلاق",
+        cartTitle: "الطلب", clear: "إفراغ", whatsapp: "إرسال عبر واتساب", total: "المجموع",
+        sourceLive: "جدول بيانات مباشر", sourceCache: "ذاكرة التخزين (جاري التحديث)",
+        sourceOffline: "وضع عدم الاتصال: التخزين المحلي نشط", available: n => `${n} أصناف متاحة`,
+        noPhoto: "لا توجد صورة", empty: "لا توجد أطباق في هذا القسم."
       }
     };
 
@@ -350,6 +282,7 @@
       categories: [],
       settings: {},
       sourceKey: "loading",
+      errorDetail: "",
       cart: new Map()
     };
 
@@ -358,10 +291,8 @@
 
     function escapeHtml(str) {
       return String(str ?? "")
-        .replace(/&/g, "&amp;")
-        .replace(/</g, "&lt;")
-        .replace(/>/g, "&gt;")
-        .replace(/"/g, "&quot;");
+        .replace(/&/g, "&amp;").replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;").replace(/"/g, "&quot;");
     }
 
     function getField(row, ...names) {
@@ -369,9 +300,7 @@
       for (const name of names) {
         if (row[name] !== undefined && row[name] !== "") return String(row[name]);
       }
-      const lowerMap = new Map(
-        Object.entries(row).map(([k, v]) => [String(k).trim().toLowerCase(), v])
-      );
+      const lowerMap = new Map(Object.entries(row).map(([k, v]) => [String(k).trim().toLowerCase(), v]));
       for (const name of names) {
         const val = lowerMap.get(String(name).trim().toLowerCase());
         if (val !== undefined && val !== "") return String(val);
@@ -380,6 +309,7 @@
     }
 
     function parseCSV(text) {
+      if (/<!doctype html>|<html/i.test(text)) throw new Error("Sheet returned HTML (not public)");
       const rows = [];
       let row = [], field = "", inQuotes = false;
       for (let i = 0; i < text.length; i++) {
@@ -408,15 +338,31 @@
         });
     }
 
+    async function fetchSheetTab(sheetName) {
+      const urls = [
+        `https://docs.google.com/spreadsheets/d/${SHEET_ID}/gviz/tq?tqx=out:csv&sheet=${encodeURIComponent(sheetName)}`,
+        `https://docs.google.com/spreadsheets/d/${SHEET_ID}/export?format=csv&sheet=${encodeURIComponent(sheetName)}`
+      ];
+      let lastErr = new Error("Fetch failed");
+      for (const url of urls) {
+        try {
+          const res = await fetch(url, { cache: "no-store" });
+          if (!res.ok) throw new Error(`HTTP ${res.status}`);
+          return parseCSV(await res.text());
+        } catch (err) {
+          lastErr = err;
+        }
+      }
+      throw lastErr;
+    }
+
     function roundHalfEuro(val) {
       const num = Number(String(val ?? "").replace(",", ".").replace(/[^\d.]/g, ""));
-      if (!Number.isFinite(num) || num <= 0) return 0;
-      return Math.round(num * 2) / 2;
+      return Number.isFinite(num) && num > 0 ? Math.round(num * 2) / 2 : 0;
     }
 
     function formatEurHtml(val) {
-      const formatted = `${roundHalfEuro(val).toFixed(2).replace(".", ",")} €`;
-      return `<span class="ltr-num">${formatted}</span>`;
+      return `<span class="ltr-num">${roundHalfEuro(val).toFixed(2).replace(".", ",")} €</span>`;
     }
 
     function isTruthy(val) {
@@ -435,8 +381,7 @@
     }
 
     function pickLang(row, prefix) {
-      const order = [state.lang, ...FALLBACK_CHAIN];
-      for (const l of order) {
+      for (const l of [state.lang, ...FALLBACK_CHAIN]) {
         const v = getField(row, `${prefix}_${l.toUpperCase()}`, `${prefix}_${l}`);
         if (v) return v;
       }
@@ -451,165 +396,4 @@
       return getField(cat, "Category_ID", "Category", "Name_DE", "Name");
     }
 
-    function sortCategoriesLogically(cats) {
-      return [...cats].sort((a, b) => {
-        const rawA = getField(a, "Sort_Order", "Order", "Sort");
-        const rawB = getField(b, "Sort_Order", "Order", "Sort");
-        const orderA = Number(rawA), orderB = Number(rawB);
-        const hasA = rawA !== "" && Number.isFinite(orderA);
-        const hasB = rawB !== "" && Number.isFinite(orderB);
-        if (hasA && hasB && orderA !== orderB) return orderA - orderB;
-        if (hasA !== hasB) return hasA ? -1 : 1;
-
-        const labelA = (getField(a, "Name_DE", "Name") || getCategoryKey(a)).toLowerCase();
-        const labelB = (getField(b, "Name_DE", "Name") || getCategoryKey(b)).toLowerCase();
-        const idxA = LOGICAL_CATEGORY_PRIORITY.findIndex(k => labelA.includes(k));
-        const idxB = LOGICAL_CATEGORY_PRIORITY.findIndex(k => labelB.includes(k));
-        const rankA = idxA === -1 ? 999 : idxA;
-        const rankB = idxB === -1 ? 999 : idxB;
-        if (rankA !== rankB) return rankA - rankB;
-        return labelA.localeCompare(labelB, "de");
-      });
-    }
-
-    async function fetchSheetTab(sheetName) {
-      const url = `https://docs.google.com/spreadsheets/d/${SHEET_ID}/gviz/tq?tqx=out:csv&sheet=${encodeURIComponent(sheetName)}`;
-      const res = await fetch(url, { cache: "no-store" });
-      if (!res.ok) throw new Error(`HTTP ${res.status}`);
-      return parseCSV(await res.text());
-    }
-
-    function applyData(payload, sourceKey) {
-      const rawCats = Array.isArray(payload.categories) ? payload.categories : [];
-      const activeCats = sortCategoriesLogically(
-        rawCats.filter(c => {
-          const raw = getField(c, "Active", "Available");
-          return raw === "" ? true : isTruthy(raw);
-        })
-      );
-      const activeCatKeys = new Set(activeCats.map(getCategoryKey).filter(Boolean));
-      state.categories = activeCats;
-
-      const settingsMap = {};
-      for (const s of (Array.isArray(payload.settings) ? payload.settings : [])) {
-        const k = getField(s, "Key", "Setting");
-        const v = getField(s, "Value");
-        if (k) settingsMap[k] = v;
-      }
-      state.settings = settingsMap;
-      state.sourceKey = sourceKey;
-
-      state.items = (Array.isArray(payload.items) ? payload.items : []).filter(item => {
-        const availRaw = getField(item, "Available", "Active");
-        const avail = availRaw === "" ? true : isTruthy(availRaw);
-        const catKey = getCategoryKey(item);
-        const catOk = !activeCatKeys.size || !catKey || activeCatKeys.has(catKey);
-        return avail && catOk && isDateActive(item);
-      });
-
-      const validIds = new Set(state.items.map(getItemId));
-      for (const id of [...state.cart.keys()]) {
-        if (!validIds.has(id)) state.cart.delete(id);
-      }
-      render();
-    }
-
-    function resolveImageUrl(filename, base) {
-      const clean = String(filename || "").trim().replace(/^\/+/, "");
-      if (!clean) return "";
-      if (/^https?:\/\//i.test(clean)) return clean;
-      const normalizedBase = (!base || base.includes("raw.githubusercontent.com"))
-        ? "images/"
-        : base.replace(/\/?$/, "/");
-      return normalizedBase + clean.replace(/^images\//i, "");
-    }
-
-    function scrollToSection(domId, key) {
-      state.activeNav = key;
-      updateActiveNavButtons();
-      const stickyH = (document.getElementById("stickyTop")?.offsetHeight || 110) + 8;
-      if (!domId) {
-        programmaticScrollUntil = Date.now() + 700;
-        window.scrollTo({ top: 0, behavior: "smooth" });
-        return;
-      }
-      const target = document.getElementById(domId);
-      if (!target) return;
-      const y = target.getBoundingClientRect().top + window.scrollY - stickyH;
-      programmaticScrollUntil = Date.now() + 700;
-      window.scrollTo({ top: Math.max(0, y), behavior: "smooth" });
-    }
-
-    function updateActiveNavButtons() {
-      const buttons = document.querySelectorAll("#categories button");
-      buttons.forEach(btn => {
-        btn.classList.toggle("active", btn.dataset.key === state.activeNav);
-      });
-      const activeBtn = document.querySelector(`#categories button.active`);
-      if (activeBtn) {
-        activeBtn.scrollIntoView({ behavior: "smooth", inline: "nearest", block: "nearest" });
-      }
-    }
-
-    function buildCard(item, imgBase, strings) {
-      const id = getItemId(item);
-      const title = pickLang(item, "Name") || id || "Dish";
-      const photoFilename = getField(item, "Photo_Filename", "Photo", "Image");
-      const priceVal = getField(item, "Price", "Preis");
-      const card = document.createElement("article");
-      card.className = "card";
-
-      const imgUrl = resolveImageUrl(photoFilename, imgBase);
-      if (imgUrl) {
-        const img = document.createElement("img");
-        img.className = "thumb";
-        img.src = imgUrl;
-        img.alt = title;
-        img.loading = "lazy";
-        img.onerror = () => {
-          const ph = document.createElement("div");
-          ph.className = "img-placeholder";
-          ph.textContent = strings.noPhoto;
-          img.replaceWith(ph);
-        };
-        card.appendChild(img);
-      } else {
-        const ph = document.createElement("div");
-        ph.className = "img-placeholder";
-        ph.textContent = strings.noPhoto;
-        card.appendChild(ph);
-      }
-
-      const row = document.createElement("div");
-      row.className = "row";
-      row.innerHTML = `<strong>${escapeHtml(title)}</strong><span class="price">${formatEurHtml(priceVal)}</span>`;
-      card.appendChild(row);
-
-      const desc = document.createElement("p");
-      desc.className = "desc";
-      desc.textContent = pickLang(item, "Description");
-      card.appendChild(desc);
-
-      const actions = document.createElement("div");
-      actions.className = "actions";
-      const infoBtn = document.createElement("button");
-      infoBtn.textContent = strings.allergensBtn;
-      infoBtn.onclick = () => openDetail(item);
-
-      const addBtn = document.createElement("button");
-      addBtn.className = "primary";
-      addBtn.textContent = "+";
-      addBtn.onclick = () => {
-        state.cart.set(id, (state.cart.get(id) || 0) + 1);
-        renderCartBar();
-      };
-      actions.append(infoBtn, addBtn);
-      card.appendChild(actions);
-      return card;
-    }
-
-    function render() {
-      const strings = t();
-      const isRtl = RTL_LANGS.has(state.lang);
-      document.documentElement.lang = state.lang;
-      document.documentElement.dir = isRtl ? "
+    function sortCategoriesLogically
