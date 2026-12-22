@@ -108,10 +108,7 @@
       font-size: 1.15rem;
       color: var(--accent);
     }
-    .section-count {
-      font-size: 0.82rem;
-      color: var(--muted);
-    }
+    .section-count { font-size: 0.82rem; color: var(--muted); }
     .grid {
       display: grid;
       grid-template-columns: repeat(auto-fill, minmax(270px, 1fr));
@@ -233,35 +230,21 @@
 
   <script>
     const SHEET_ID = "1wFG8QbyTU3FbbpjSoPQS5zI1LC61aLTNDKVOEe6ho40";
-    const CACHE_KEY = "mesopotamia_menu_cache_v4";
+    const CACHE_KEY = "mesopotamia_menu_cache_v5";
     const FALLBACK_CHAIN = ["de", "en", "tr", "ar"];
     const RTL_LANGS = new Set(["ar"]);
 
     const LOGICAL_CATEGORY_PRIORITY = [
-      "vorspeisen",
-      "kalte vorspeisen",
-      "warme vorspeisen",
-      "suppen",
-      "tagesgericht",
-      "mittagstisch",
-      "hauptgerichte",
-      "grillgerichte",
-      "platten",
-      "vegetarisch",
-      "beilagen",
-      "für kinder",
-      "fur kinder",
-      "saisonales",
-      "desserts",
-      "getränke",
-      "getranke",
-      "heißgetränke",
-      "heissgetranke"
+      "vorspeisen", "kalte vorspeisen", "warme vorspeisen", "suppen",
+      "tagesgericht", "mittagstisch", "hauptgerichte", "grillgerichte",
+      "platten", "vegetarisch", "beilagen", "für kinder", "fur kinder",
+      "saisonales", "desserts", "getränke", "getranke", "heißgetränke", "heissgetranke"
     ];
 
     const UI = {
       de: {
         all: "Alle",
+        loading: "Lade Speisekarte…",
         cartBtn: n => `Warenkorb (${n})`,
         itemsUnit: "Artikel",
         checkout: "Bestellung senden",
@@ -276,12 +259,14 @@
         sourceLive: "Live Google Sheet",
         sourceCache: "Cache (wird aktualisiert)",
         sourceOffline: "Offline/Fallback: Lokaler Cache aktiv",
+        sourceError: "Sheet nicht erreichbar (Freigabe/Netzwerk prüfen)",
         available: n => `${n} Artikel verfügbar`,
         noPhoto: "Kein Foto",
         empty: "Keine Gerichte in dieser Kategorie."
       },
       en: {
         all: "All",
+        loading: "Loading menu…",
         cartBtn: n => `Cart (${n})`,
         itemsUnit: "items",
         checkout: "Send order",
@@ -296,12 +281,14 @@
         sourceLive: "Live Google Sheet",
         sourceCache: "Cache (updating)",
         sourceOffline: "Offline fallback: Local cache active",
+        sourceError: "Sheet unreachable (check sharing/network)",
         available: n => `${n} items available`,
         noPhoto: "No photo",
         empty: "No dishes in this category."
       },
       tr: {
         all: "Tümü",
+        loading: "Menü yükleniyor…",
         cartBtn: n => `Sepet (${n})`,
         itemsUnit: "ürün",
         checkout: "Sipariş gönder",
@@ -316,12 +303,14 @@
         sourceLive: "Canlı Google Sheet",
         sourceCache: "Önbellek (güncelleniyor)",
         sourceOffline: "Çevrimdışı yedek: Yerel önbellek aktif",
+        sourceError: "Tabloya erişilemiyor (paylaşım/ağ kontrol edin)",
         available: n => `${n} ürün mevcut`,
         noPhoto: "Fotoğraf yok",
         empty: "Bu kategoride yemek yok."
       },
       ar: {
         all: "الكل",
+        loading: "جاري تحميل القائمة…",
         cartBtn: n => `السلة (${n})`,
         itemsUnit: "أصناف",
         checkout: "إرسال الطلب",
@@ -336,6 +325,7 @@
         sourceLive: "جدول بيانات مباشر",
         sourceCache: "ذاكرة التخزين (جاري التحديث)",
         sourceOffline: "وضع عدم الاتصال: التخزين المحلي نشط",
+        sourceError: "تعذر الوصول إلى الجدول",
         available: n => `${n} أصناف متاحة`,
         noPhoto: "لا توجد صورة",
         empty: "لا توجد أطباق في هذا القسم."
@@ -348,7 +338,7 @@
       items: [],
       categories: [],
       settings: {},
-      sourceKey: "sourceCache",
+      sourceKey: "loading",
       cart: new Map()
     };
 
@@ -451,13 +441,13 @@
 
     function sortCategoriesLogically(cats) {
       return [...cats].sort((a, b) => {
-        const orderA = Number(getField(a, "Sort_Order", "Order", "Sort"));
-        const orderB = Number(getField(b, "Sort_Order", "Order", "Sort"));
-        const hasOrderA = Number.isFinite(orderA) && getField(a, "Sort_Order", "Order", "Sort") !== "";
-        const hasOrderB = Number.isFinite(orderB) && getField(b, "Sort_Order", "Order", "Sort") !== "";
-        if (hasOrderA && hasOrderB && orderA !== orderB) return orderA - orderB;
-        if (hasOrderA && !hasOrderB) return -1;
-        if (!hasOrderA && hasOrderB) return 1;
+        const rawA = getField(a, "Sort_Order", "Order", "Sort");
+        const rawB = getField(b, "Sort_Order", "Order", "Sort");
+        const orderA = Number(rawA), orderB = Number(rawB);
+        const hasA = rawA !== "" && Number.isFinite(orderA);
+        const hasB = rawB !== "" && Number.isFinite(orderB);
+        if (hasA && hasB && orderA !== orderB) return orderA - orderB;
+        if (hasA !== hasB) return hasA ? -1 : 1;
 
         const labelA = (getField(a, "Name_DE", "Name") || getCategoryKey(a)).toLowerCase();
         const labelB = (getField(b, "Name_DE", "Name") || getCategoryKey(b)).toLowerCase();
@@ -580,44 +570,211 @@
     }
 
     function render() {
-      try {
-        const strings = t();
-        const isRtl = RTL_LANGS.has(state.lang);
-        document.documentElement.lang = state.lang;
-        document.documentElement.dir = isRtl ? "rtl" : "ltr";
-        document.getElementById("langSelect").value = state.lang;
+      const strings = t();
+      const isRtl = RTL_LANGS.has(state.lang);
+      document.documentElement.lang = state.lang;
+      document.documentElement.dir = isRtl ? "rtl" : "ltr";
+      document.getElementById("langSelect").value = state.lang;
 
-        document.getElementById("checkoutBtn").textContent = strings.checkout;
-        document.getElementById("detailAllergenLabel").textContent = strings.allergensLabel;
-        document.getElementById("closeDetailBtn").textContent = strings.close;
-        document.getElementById("cartHeading").textContent = strings.cartTitle;
-        document.getElementById("clearCartBtn").textContent = strings.clear;
-        document.getElementById("sendWhatsappBtn").textContent = strings.whatsapp;
-        document.getElementById("closeCartBtn").textContent = strings.close;
+      document.getElementById("checkoutBtn").textContent = strings.checkout;
+      document.getElementById("detailAllergenLabel").textContent = strings.allergensLabel;
+      document.getElementById("closeDetailBtn").textContent = strings.close;
+      document.getElementById("cartHeading").textContent = strings.cartTitle;
+      document.getElementById("clearCartBtn").textContent = strings.clear;
+      document.getElementById("sendWhatsappBtn").textContent = strings.whatsapp;
+      document.getElementById("closeCartBtn").textContent = strings.close;
 
-        const sourceLabel = strings[state.sourceKey] || strings.sourceCache;
-        document.getElementById("status").textContent =
-          `${sourceLabel} · ${strings.available(state.items.length)}`;
+      const statusEl = document.getElementById("status");
+      if (state.sourceKey === "loading") {
+        statusEl.textContent = strings.loading;
+      } else if (state.sourceKey === "sourceError") {
+        statusEl.textContent = strings.sourceError;
+      } else {
+        const label = strings[state.sourceKey] || strings.sourceCache;
+        statusEl.textContent = `${label} · ${strings.available(state.items.length)}`;
+      }
 
-        const catEl = document.getElementById("categories");
-        catEl.innerHTML = "";
-        const allBtn = document.createElement("button");
-        allBtn.textContent = strings.all;
-        allBtn.className = state.category === "ALL" ? "active" : "";
-        allBtn.onclick = () => {
-          state.category = "ALL";
+      const catEl = document.getElementById("categories");
+      catEl.innerHTML = "";
+      const allBtn = document.createElement("button");
+      allBtn.textContent = strings.all;
+      allBtn.className = state.category === "ALL" ? "active" : "";
+      allBtn.onclick = () => {
+        state.category = "ALL";
+        render();
+        window.scrollTo({ top: 0, behavior: "smooth" });
+      };
+      catEl.appendChild(allBtn);
+
+      const sections = [];
+      const seenKeys = new Set();
+      let secIndex = 0;
+
+      for (const c of state.categories) {
+        const key = getCategoryKey(c);
+        if (!key || seenKeys.has(key)) continue;
+        seenKeys.add(key);
+        const label = pickLang(c, "Name") || key;
+        const items = state.items.filter(i => getCategoryKey(i) === key);
+        const domId = `sec-${secIndex++}`;
+        sections.push({ key, domId, label, items });
+
+        const btn = document.createElement("button");
+        btn.textContent = label;
+        btn.className = state.category === key ? "active" : "";
+        btn.onclick = () => {
+          state.category = key;
           render();
-          window.scrollTo({ top: 0, behavior: "smooth" });
+          const target = document.getElementById(domId);
+          if (target) target.scrollIntoView({ behavior: "smooth", block: "start" });
         };
-        catEl.appendChild(allBtn);
+        catEl.appendChild(btn);
+      }
 
-        const sections = [];
-        const seenKeys = new Set();
+      const uncategorized = state.items.filter(i => !seenKeys.has(getCategoryKey(i)));
+      if (uncategorized.length) {
+        sections.push({ key: "__other", domId: "sec-other", label: strings.all, items: uncategorized });
+      }
 
-        for (const c of state.categories) {
-          const key = getCategoryKey(c);
-          if (!key || seenKeys.has(key)) continue;
-          seenKeys.add(key);
-          const label = pickLang(c, "Name") || key;
-          const items = state.items.filter(i => getCategoryKey(i) === key);
-          sections
+      const imgBase = getField(state.settings, "GitHub_Images_Base_URL") || "images/";
+      const container = document.getElementById("menuSections");
+      container.innerHTML = "";
+
+      const visibleSections = state.category === "ALL"
+        ? sections.filter(s => s.items.length > 0)
+        : sections.filter(s => s.key === state.category);
+
+      if (visibleSections.length) {
+        for (const sec of visibleSections) {
+          const secEl = document.createElement("section");
+          secEl.className = "menu-section";
+          secEl.id = sec.domId;
+
+          const head = document.createElement("div");
+          head.className = "section-header";
+          head.innerHTML = `<h2>${escapeHtml(sec.label)}</h2><span class="section-count ltr-num">${sec.items.length}</span>`;
+          secEl.appendChild(head);
+
+          const grid = document.createElement("div");
+          grid.className = "grid";
+          for (const item of sec.items) {
+            grid.appendChild(buildCard(item, imgBase, strings));
+          }
+          secEl.appendChild(grid);
+          container.appendChild(secEl);
+        }
+      } else if (state.sourceKey !== "loading") {
+        const empty = document.createElement("p");
+        empty.className = "desc";
+        empty.textContent = strings.empty;
+        container.appendChild(empty);
+      }
+      renderCartBar();
+    }
+
+    function openDetail(item) {
+      const strings = t();
+      document.getElementById("detailTitle").textContent = pickLang(item, "Name");
+      document.getElementById("detailDesc").textContent = pickLang(item, "Description");
+      const ingredients = getField(item, "Ingredients", "Zutaten");
+      const allergens = getField(item, "Allergens", "Allergene");
+      document.getElementById("detailAllergens").textContent =
+        [ingredients, allergens].filter(Boolean).join(" · ") || strings.noAllergens;
+      document.getElementById("detailDialog").showModal();
+    }
+
+    function getCartTotals() {
+      let count = 0, total = 0;
+      for (const [id, qty] of state.cart.entries()) {
+        const item = state.items.find(i => getItemId(i) === id);
+        if (!item) continue;
+        count += qty;
+        total += roundHalfEuro(getField(item, "Price", "Preis")) * qty;
+      }
+      return { count, total: roundHalfEuro(total) };
+    }
+
+    function renderCartBar() {
+      const strings = t();
+      const { count, total } = getCartTotals();
+      document.getElementById("openCartBtn").textContent = strings.cartBtn(count);
+      document.getElementById("cartSummary").innerHTML =
+        `<span class="ltr-num">${count}</span> ${escapeHtml(strings.itemsUnit)} · ${formatEurHtml(total)}`;
+    }
+
+    function openCart() {
+      const strings = t();
+      const box = document.getElementById("cartItems");
+      box.innerHTML = "";
+      for (const [id, qty] of state.cart.entries()) {
+        const item = state.items.find(i => getItemId(i) === id);
+        if (!item) continue;
+        const unit = roundHalfEuro(getField(item, "Price", "Preis"));
+        const line = document.createElement("div");
+        line.className = "row";
+        line.style.margin = "0.4rem 0";
+        line.innerHTML = `<span><span class="ltr-num">${qty}×</span> ${escapeHtml(pickLang(item, "Name"))}</span><span>${formatEurHtml(unit * qty)}</span>`;
+        box.appendChild(line);
+      }
+      const { total } = getCartTotals();
+      document.getElementById("cartTotal").innerHTML = `${escapeHtml(strings.total)}: ${formatEurHtml(total)}`;
+      document.getElementById("cartDialog").showModal();
+    }
+
+    function sendWhatsapp() {
+      const phone = getField(state.settings, "WhatsApp_Phone").replace(/[^\d]/g, "");
+      const lines = ["Bestellung — Mesopotamia Küche Sehnde:"];
+      for (const [id, qty] of state.cart.entries()) {
+        const item = state.items.find(i => getItemId(i) === id);
+        if (!item) continue;
+        const price = roundHalfEuro(getField(item, "Price", "Preis")).toFixed(2).replace(".", ",");
+        lines.push(`- ${qty}x ${pickLang(item, "Name")} (${price} €)`);
+      }
+      const { total } = getCartTotals();
+      lines.push(`Gesamt: ${total.toFixed(2).replace(".", ",")} €`);
+      const text = encodeURIComponent(lines.join("\n"));
+      const url = phone ? `https://wa.me/${phone}?text=${text}` : `https://wa.me/?text=${text}`;
+      window.open(url, "_blank", "noopener,noreferrer");
+    }
+
+    document.getElementById("langSelect").addEventListener("change", e => {
+      state.lang = e.target.value;
+      localStorage.setItem("mesopotamia_lang", state.lang);
+      render();
+    });
+    document.getElementById("openCartBtn").addEventListener("click", openCart);
+    document.getElementById("checkoutBtn").addEventListener("click", openCart);
+    document.getElementById("closeDetailBtn").addEventListener("click", () => document.getElementById("detailDialog").close());
+    document.getElementById("closeCartBtn").addEventListener("click", () => document.getElementById("cartDialog").close());
+    document.getElementById("clearCartBtn").addEventListener("click", () => { state.cart.clear(); renderCartBar(); openCart(); });
+    document.getElementById("sendWhatsappBtn").addEventListener("click", sendWhatsapp);
+
+    render();
+
+    (async function init() {
+      let hadCache = false;
+      try {
+        const cachedRaw = localStorage.getItem(CACHE_KEY);
+        if (cachedRaw) {
+          applyData(JSON.parse(cachedRaw), "sourceCache");
+          hadCache = true;
+        }
+      } catch (_) {}
+
+      try {
+        const [items, categories, settings] = await Promise.all([
+          fetchSheetTab("Menu").catch(() => fetchSheetTab("Items")),
+          fetchSheetTab("Categories").catch(() => []),
+          fetchSheetTab("Settings").catch(() => [])
+        ]);
+        const payload = { items, categories, settings, ts: Date.now() };
+        try { localStorage.setItem(CACHE_KEY, JSON.stringify(payload)); } catch (_) {}
+        applyData(payload, "sourceLive");
+      } catch (_) {
+        state.sourceKey = hadCache ? "sourceOffline" : "sourceError";
+        render();
+      }
+    })();
+  </script>
+</body>
+</html>
