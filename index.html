@@ -224,176 +224,163 @@
   </dialog>
 
   <script>
-    const SHEET_ID = "1wFG8QbyTU3FbbpjSoPQS5zI1LC61aLTNDKVOEe6ho40";
-    const CACHE_KEY = "mesopotamia_menu_cache_v7";
-    const FALLBACK_CHAIN = ["de", "en", "tr", "ar"];
-    const RTL_LANGS = new Set(["ar"]);
+    (function () {
+      const SHEET_ID = "1wFG8QbyTU3FbbpjSoPQS5zI1LC61aLTNDKVOEe6ho40";
+      const CACHE_KEY = "mesopotamia_menu_cache_v8";
+      const FALLBACK_CHAIN = ["de", "en", "tr", "ar"];
+      const RTL_LANGS = new Set(["ar"]);
 
-    const LOGICAL_CATEGORY_PRIORITY = [
-      "vorspeisen", "kalte vorspeisen", "warme vorspeisen", "suppen",
-      "tagesgericht", "mittagstisch", "hauptgerichte", "grillgerichte",
-      "platten", "vegetarisch", "beilagen", "für kinder", "fur kinder",
-      "saisonales", "desserts", "getränke", "getranke", "heißgetränke", "heissgetranke"
-    ];
-
-    const UI = {
-      de: {
-        all: "Alle", loading: "Lade Speisekarte…", cartBtn: n => `Warenkorb (${n})`,
-        itemsUnit: "Artikel", checkout: "Bestellung senden", allergensBtn: "Allergene",
-        allergensLabel: "Zutaten / Allergene:", noAllergens: "Keine Angabe", close: "Schließen",
-        cartTitle: "Bestellung", clear: "Leeren", whatsapp: "Per WhatsApp senden", total: "Gesamt",
-        sourceLive: "Live Google Sheet", sourceCache: "Cache (wird aktualisiert)",
-        sourceOffline: "Offline/Fallback: Lokaler Cache aktiv", available: n => `${n} Artikel verfügbar`,
-        noPhoto: "Kein Foto", empty: "Keine Gerichte in dieser Kategorie."
-      },
-      en: {
-        all: "All", loading: "Loading menu…", cartBtn: n => `Cart (${n})`,
-        itemsUnit: "items", checkout: "Send order", allergensBtn: "Allergens",
-        allergensLabel: "Ingredients / Allergens:", noAllergens: "Not specified", close: "Close",
-        cartTitle: "Order", clear: "Clear", whatsapp: "Send via WhatsApp", total: "Total",
-        sourceLive: "Live Google Sheet", sourceCache: "Cache (updating)",
-        sourceOffline: "Offline fallback: Local cache active", available: n => `${n} items available`,
-        noPhoto: "No photo", empty: "No dishes in this category."
-      },
-      tr: {
-        all: "Tümü", loading: "Menü yükleniyor…", cartBtn: n => `Sepet (${n})`,
-        itemsUnit: "ürün", checkout: "Sipariş gönder", allergensBtn: "Alerjenler",
-        allergensLabel: "İçindekiler / Alerjenler:", noAllergens: "Belirtilmemiş", close: "Kapat",
-        cartTitle: "Sipariş", clear: "Temizle", whatsapp: "WhatsApp ile gönder", total: "Toplam",
-        sourceLive: "Canlı Google Sheet", sourceCache: "Önbellek (güncelleniyor)",
-        sourceOffline: "Çevrimdışı yedek: Yerel önbellek aktif", available: n => `${n} ürün mevcut`,
-        noPhoto: "Fotoğraf yok", empty: "Bu kategoride yemek yok."
-      },
-      ar: {
-        all: "الكل", loading: "جاري تحميل القائمة…", cartBtn: n => `السلة (${n})`,
-        itemsUnit: "أصناف", checkout: "إرسال الطلب", allergensBtn: "مسببات الحساسية",
-        allergensLabel: "المكونات / مسببات الحساسية:", noAllergens: "غير محدد", close: "إغلاق",
-        cartTitle: "الطلب", clear: "إفراغ", whatsapp: "إرسال عبر واتساب", total: "المجموع",
-        sourceLive: "جدول بيانات مباشر", sourceCache: "ذاكرة التخزين (جاري التحديث)",
-        sourceOffline: "وضع عدم الاتصال: التخزين المحلي نشط", available: n => `${n} أصناف متاحة`,
-        noPhoto: "لا توجد صورة", empty: "لا توجد أطباق في هذا القسم."
-      }
-    };
-
-    const state = {
-      lang: localStorage.getItem("mesopotamia_lang") || "de",
-      activeNav: "ALL",
-      items: [],
-      categories: [],
-      settings: {},
-      sourceKey: "loading",
-      errorDetail: "",
-      cart: new Map()
-    };
-
-    let programmaticScrollUntil = 0;
-    const t = () => UI[state.lang] || UI.de;
-
-    function escapeHtml(str) {
-      return String(str ?? "")
-        .replace(/&/g, "&amp;").replace(/</g, "&lt;")
-        .replace(/>/g, "&gt;").replace(/"/g, "&quot;");
-    }
-
-    function getField(row, ...names) {
-      if (!row || typeof row !== "object") return "";
-      for (const name of names) {
-        if (row[name] !== undefined && row[name] !== "") return String(row[name]);
-      }
-      const lowerMap = new Map(Object.entries(row).map(([k, v]) => [String(k).trim().toLowerCase(), v]));
-      for (const name of names) {
-        const val = lowerMap.get(String(name).trim().toLowerCase());
-        if (val !== undefined && val !== "") return String(val);
-      }
-      return "";
-    }
-
-    function parseCSV(text) {
-      if (/<!doctype html>|<html/i.test(text)) throw new Error("Sheet returned HTML (not public)");
-      const rows = [];
-      let row = [], field = "", inQuotes = false;
-      for (let i = 0; i < text.length; i++) {
-        const ch = text[i], next = text[i + 1];
-        if (inQuotes) {
-          if (ch === '"' && next === '"') { field += '"'; i++; }
-          else if (ch === '"') { inQuotes = false; }
-          else { field += ch; }
-        } else {
-          if (ch === '"') inQuotes = true;
-          else if (ch === ",") { row.push(field); field = ""; }
-          else if (ch === "\r" && next === "\n") { row.push(field); rows.push(row); row = []; field = ""; i++; }
-          else if (ch === "\n") { row.push(field); rows.push(row); row = []; field = ""; }
-          else { field += ch; }
-        }
-      }
-      if (field.length || row.length) { row.push(field); rows.push(row); }
-      if (!rows.length) return [];
-      const headers = rows[0].map(h => String(h || "").replace(/^\uFEFF/, "").trim());
-      return rows.slice(1)
-        .filter(r => r.some(c => String(c || "").trim() !== ""))
-        .map(r => {
-          const obj = {};
-          headers.forEach((h, idx) => { obj[h] = String(r[idx] ?? "").trim(); });
-          return obj;
-        });
-    }
-
-    async function fetchSheetTab(sheetName) {
-      const urls = [
-        `https://docs.google.com/spreadsheets/d/${SHEET_ID}/gviz/tq?tqx=out:csv&sheet=${encodeURIComponent(sheetName)}`,
-        `https://docs.google.com/spreadsheets/d/${SHEET_ID}/export?format=csv&sheet=${encodeURIComponent(sheetName)}`
+      const CATEGORY_ORDER = [
+        "vorspeisen", "kalte vorspeisen", "warme vorspeisen", "suppen",
+        "tagesgericht", "mittagstisch", "hauptgerichte", "grillgerichte",
+        "platten", "vegetarisch", "beilagen", "für kinder", "fur kinder",
+        "saisonales", "desserts", "getränke", "getranke", "heißgetränke", "heissgetranke"
       ];
-      let lastErr = new Error("Fetch failed");
-      for (const url of urls) {
-        try {
-          const res = await fetch(url, { cache: "no-store" });
-          if (!res.ok) throw new Error(`HTTP ${res.status}`);
-          return parseCSV(await res.text());
-        } catch (err) {
-          lastErr = err;
+
+      const UI = {
+        de: {
+          all: "Alle", loading: "Lade Speisekarte…", cartBtn: n => `Warenkorb (${n})`,
+          itemsUnit: "Artikel", checkout: "Bestellung senden", allergensBtn: "Allergene",
+          allergensLabel: "Zutaten / Allergene:", noAllergens: "Keine Angabe", close: "Schließen",
+          cartTitle: "Bestellung", clear: "Leeren", whatsapp: "Per WhatsApp senden", total: "Gesamt",
+          sourceLive: "Live Google Sheet", sourceCache: "Cache (wird aktualisiert)",
+          sourceOffline: "Offline/Fallback: Lokaler Cache aktiv", available: n => `${n} Artikel verfügbar`,
+          noPhoto: "Kein Foto", empty: "Keine Gerichte in dieser Kategorie."
+        },
+        en: {
+          all: "All", loading: "Loading menu…", cartBtn: n => `Cart (${n})`,
+          itemsUnit: "items", checkout: "Send order", allergensBtn: "Allergens",
+          allergensLabel: "Ingredients / Allergens:", noAllergens: "Not specified", close: "Close",
+          cartTitle: "Order", clear: "Clear", whatsapp: "Send via WhatsApp", total: "Total",
+          sourceLive: "Live Google Sheet", sourceCache: "Cache (updating)",
+          sourceOffline: "Offline fallback: Local cache active", available: n => `${n} items available`,
+          noPhoto: "No photo", empty: "No dishes in this category."
+        },
+        tr: {
+          all: "Tümü", loading: "Menü yükleniyor…", cartBtn: n => `Sepet (${n})`,
+          itemsUnit: "ürün", checkout: "Sipariş gönder", allergensBtn: "Alerjenler",
+          allergensLabel: "İçindekiler / Alerjenler:", noAllergens: "Belirtilmemiş", close: "Kapat",
+          cartTitle: "Sipariş", clear: "Temizle", whatsapp: "WhatsApp ile gönder", total: "Toplam",
+          sourceLive: "Canlı Google Sheet", sourceCache: "Önbellek (güncelleniyor)",
+          sourceOffline: "Çevrimdışı yedek: Yerel önbellek aktif", available: n => `${n} ürün mevcut`,
+          noPhoto: "Fotoğraf yok", empty: "Bu kategoride yemek yok."
+        },
+        ar: {
+          all: "الكل", loading: "جاري تحميل القائمة…", cartBtn: n => `السلة (${n})`,
+          itemsUnit: "أصناف", checkout: "إرسال الطلب", allergensBtn: "مسببات الحساسية",
+          allergensLabel: "المكونات / مسببات الحساسية:", noAllergens: "غير محدد", close: "إغلاق",
+          cartTitle: "الطلب", clear: "إفراغ", whatsapp: "إرسال عبر واتساب", total: "المجموع",
+          sourceLive: "جدول بيانات مباشر", sourceCache: "ذاكرة التخزين (جاري التحديث)",
+          sourceOffline: "وضع عدم الاتصال: التخزين المحلي نشط", available: n => `${n} أصناف متاحة`,
+          noPhoto: "لا توجد صورة", empty: "لا توجد أطباق في هذا القسم."
         }
+      };
+
+      const state = {
+        lang: (function () {
+          try { return localStorage.getItem("mesopotamia_lang") || "de"; } catch (_) { return "de"; }
+        })(),
+        activeNav: "ALL",
+        items: [],
+        categories: [],
+        settings: {},
+        sourceKey: "loading",
+        errorDetail: "",
+        cart: new Map()
+      };
+
+      let programmaticScrollUntil = 0;
+      const t = () => UI[state.lang] || UI.de;
+
+      function escapeHtml(str) {
+        return String(str ?? "")
+          .replace(/&/g, "&amp;").replace(/</g, "&lt;")
+          .replace(/>/g, "&gt;").replace(/"/g, "&quot;");
       }
-      throw lastErr;
-    }
 
-    function roundHalfEuro(val) {
-      const num = Number(String(val ?? "").replace(",", ".").replace(/[^\d.]/g, ""));
-      return Number.isFinite(num) && num > 0 ? Math.round(num * 2) / 2 : 0;
-    }
-
-    function formatEurHtml(val) {
-      return `<span class="ltr-num">${roundHalfEuro(val).toFixed(2).replace(".", ",")} €</span>`;
-    }
-
-    function isTruthy(val) {
-      return ["true", "1", "yes", "ja", "y", "aktiv"].includes(String(val ?? "").trim().toLowerCase());
-    }
-
-    function isDateActive(row) {
-      const now = new Date();
-      const fromVal = getField(row, "Available_From", "From");
-      const untilVal = getField(row, "Available_Until", "Until");
-      const start = fromVal ? new Date(fromVal) : null;
-      const end = untilVal ? new Date(untilVal) : null;
-      if (start && !Number.isNaN(start.getTime()) && now < start) return false;
-      if (end && !Number.isNaN(end.getTime()) && now > end) return false;
-      return true;
-    }
-
-    function pickLang(row, prefix) {
-      for (const l of [state.lang, ...FALLBACK_CHAIN]) {
-        const v = getField(row, `${prefix}_${l.toUpperCase()}`, `${prefix}_${l}`);
-        if (v) return v;
+      function getField(row, ...names) {
+        if (!row || typeof row !== "object") return "";
+        for (const name of names) {
+          if (row[name] !== undefined && row[name] !== "") return String(row[name]);
+        }
+        const lower = new Map(Object.entries(row).map(([k, v]) => [String(k).trim().toLowerCase(), v]));
+        for (const name of names) {
+          const val = lower.get(String(name).trim().toLowerCase());
+          if (val !== undefined && val !== "") return String(val);
+        }
+        return "";
       }
-      return getField(row, prefix, "Name", "Title");
-    }
 
-    function getItemId(item) {
-      return getField(item, "ID", "Id", "Name_DE", "Name") || pickLang(item, "Name");
-    }
+      function parseCSV(text) {
+        if (/<!doctype html>|<html/i.test(text)) throw new Error("Sheet returned HTML");
+        const rows = [];
+        let row = [], field = "", inQuotes = false;
+        for (let i = 0; i < text.length; i++) {
+          const ch = text[i], next = text[i + 1];
+          if (inQuotes) {
+            if (ch === '"' && next === '"') { field += '"'; i++; }
+            else if (ch === '"') { inQuotes = false; }
+            else { field += ch; }
+          } else {
+            if (ch === '"') inQuotes = true;
+            else if (ch === ",") { row.push(field); field = ""; }
+            else if (ch === "\r" && next === "\n") { row.push(field); rows.push(row); row = []; field = ""; i++; }
+            else if (ch === "\n") { row.push(field); rows.push(row); row = []; field = ""; }
+            else { field += ch; }
+          }
+        }
+        if (field.length || row.length) { row.push(field); rows.push(row); }
+        if (!rows.length) return [];
+        const headers = rows[0].map(h => String(h || "").replace(/^\uFEFF/, "").trim());
+        return rows.slice(1)
+          .filter(r => r.some(c => String(c || "").trim() !== ""))
+          .map(r => {
+            const obj = {};
+            headers.forEach((h, idx) => { obj[h] = String(r[idx] ?? "").trim(); });
+            return obj;
+          });
+      }
 
-    function getCategoryKey(cat) {
-      return getField(cat, "Category_ID", "Category", "Name_DE", "Name");
-    }
+      async function fetchSheetTab(sheetName) {
+        const urls = [
+          `https://docs.google.com/spreadsheets/d/${SHEET_ID}/gviz/tq?tqx=out:csv&sheet=${encodeURIComponent(sheetName)}`,
+          `https://docs.google.com/spreadsheets/d/${SHEET_ID}/export?format=csv&sheet=${encodeURIComponent(sheetName)}`
+        ];
+        let lastErr = new Error("Fetch failed");
+        for (const url of urls) {
+          try {
+            const res = await fetch(url, { cache: "no-store" });
+            if (!res.ok) throw new Error(`HTTP ${res.status}`);
+            return parseCSV(await res.text());
+          } catch (err) {
+            lastErr = err;
+          }
+        }
+        throw lastErr;
+      }
 
-    function sortCategoriesLogically
+      function roundHalfEuro(val) {
+        const num = Number(String(val ?? "").replace(",", ".").replace(/[^\d.]/g, ""));
+        return Number.isFinite(num) && num > 0 ? Math.round(num * 2) / 2 : 0;
+      }
+
+      function formatEurHtml(val) {
+        return `<span class="ltr-num">${roundHalfEuro(val).toFixed(2).replace(".", ",")} €</span>`;
+      }
+
+      function isTruthy(val) {
+        return ["true", "1", "yes", "ja", "y", "aktiv"].includes(String(val ?? "").trim().toLowerCase());
+      }
+
+      function isDateActive(row) {
+        const now = new Date();
+        const start = new Date(getField(row, "Available_From", "From") || "");
+        const end = new Date(getField(row, "Available_Until", "Until") || "");
+        if (!Number.isNaN(start.getTime()) && now < start) return false;
+        if (!Number.isNaN(end.getTime()) && now > end) return false;
+        return true;
+      }
+
+      function pickLang(row, prefix) {
+        for (const l of [state.lang, ...FALLBACK_CHAIN]) {
+          const v =
