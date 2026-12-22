@@ -15,6 +15,7 @@
       --border: rgba(245, 239, 230, 0.14);
     }
     * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
     body {
       margin: 0;
       font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
@@ -30,11 +31,11 @@
     header {
       position: sticky;
       top: 0;
-      z-index: 10;
-      background: rgba(17, 16, 14, 0.94);
+      z-index: 20;
+      background: rgba(17, 16, 14, 0.96);
       backdrop-filter: blur(8px);
       border-bottom: 1px solid var(--border);
-      padding: 0.9rem 1rem;
+      padding: 0.85rem 1rem;
     }
     .header-inner {
       max-width: 1040px;
@@ -45,7 +46,7 @@
       align-items: center;
       justify-content: space-between;
     }
-    h1 { margin: 0; font-size: 1.2rem; letter-spacing: 0.02em; }
+    h1 { margin: 0; font-size: 1.15rem; letter-spacing: 0.02em; }
     .sub { font-size: 0.85rem; color: var(--muted); }
     .controls { display: flex; flex-wrap: wrap; gap: 0.5rem; align-items: center; }
     select, button {
@@ -56,11 +57,12 @@
       padding: 0.45rem 0.7rem;
       font-size: 0.95rem;
       cursor: pointer;
+      white-space: nowrap;
     }
     .lang-select {
-      font-size: 1.25rem;
-      line-height: 1;
-      padding: 0.35rem 0.55rem;
+      font-size: 0.95rem;
+      line-height: 1.2;
+      padding: 0.42rem 0.65rem;
     }
     button.primary {
       background: var(--accent);
@@ -68,10 +70,48 @@
       border-color: transparent;
       font-weight: 600;
     }
-    main { max-width: 1040px; margin: 1.25rem auto 5.5rem; padding: 0 1rem; }
-    .status { font-size: 0.85rem; color: var(--muted); margin-bottom: 1rem; }
-    .cats { display: flex; flex-wrap: wrap; gap: 0.45rem; margin-bottom: 1.25rem; }
-    .cats button.active { background: var(--accent); color: #14110d; border-color: transparent; }
+    main { max-width: 1040px; margin: 1.1rem auto 5.5rem; padding: 0 1rem; }
+    .status { font-size: 0.85rem; color: var(--muted); margin-bottom: 0.9rem; }
+    .cats {
+      position: sticky;
+      top: 74px;
+      z-index: 15;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.45rem;
+      padding: 0.55rem 0;
+      margin-bottom: 1rem;
+      background: rgba(17, 16, 14, 0.94);
+      backdrop-filter: blur(6px);
+    }
+    .cats button.active {
+      background: var(--accent);
+      color: #14110d;
+      border-color: transparent;
+      font-weight: 600;
+    }
+    .menu-section {
+      margin-bottom: 2rem;
+      scroll-margin-top: 132px;
+    }
+    .section-header {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 0.75rem;
+      padding-bottom: 0.45rem;
+      margin-bottom: 0.9rem;
+      border-bottom: 1px solid var(--border);
+    }
+    .section-header h2 {
+      margin: 0;
+      font-size: 1.15rem;
+      color: var(--accent);
+    }
+    .section-count {
+      font-size: 0.82rem;
+      color: var(--muted);
+    }
     .grid {
       display: grid;
       grid-template-columns: repeat(auto-fill, minmax(270px, 1fr));
@@ -88,14 +128,14 @@
     }
     .card img.thumb {
       width: 100%;
-      height: 160px;
+      height: 155px;
       object-fit: cover;
       border-radius: 8px;
       background: var(--surface);
     }
     .img-placeholder {
       width: 100%;
-      height: 160px;
+      height: 155px;
       border-radius: 8px;
       background: var(--surface);
       border: 1px dashed var(--border);
@@ -120,10 +160,11 @@
       border-radius: 14px;
       padding: 1.2rem;
     }
-    dialog::backdrop { background: rgba(0, 0, 0, 0.7); }
+    dialog::backdrop { background: rgba(0, 0, 0, 0.72); }
     .cart-bar {
       position: fixed;
       left: 0; right: 0; bottom: 0;
+      z-index: 20;
       background: var(--surface);
       border-top: 1px solid var(--border);
       padding: 0.75rem 1rem;
@@ -147,26 +188,26 @@
       </div>
       <div class="controls">
         <select id="langSelect" class="lang-select" aria-label="Language">
-          <option value="de" aria-label="Deutsch">🇩🇪</option>
-          <option value="en" aria-label="English">🇬🇧</option>
-          <option value="tr" aria-label="Türkçe">🇹🇷</option>
-          <option value="ar" aria-label="العربية">🇸🇦</option>
+          <option value="de">🇩🇪 Deutsch</option>
+          <option value="en">🇬🇧 English</option>
+          <option value="tr">🇹🇷 Türkçe</option>
+          <option value="ar">🇸🇦 العربية</option>
         </select>
-        <button id="openCartBtn" class="primary"></button>
+        <button id="openCartBtn" class="primary">Warenkorb (0)</button>
       </div>
     </div>
   </header>
 
   <main>
-    <div id="status" class="status"></div>
-    <div id="categories" class="cats"></div>
-    <div id="menuGrid" class="grid"></div>
+    <div id="status" class="status">Lade Speisekarte…</div>
+    <nav id="categories" class="cats" aria-label="Kategorien"></nav>
+    <div id="menuSections"></div>
   </main>
 
   <div class="cart-bar">
     <div class="cart-inner">
-      <span id="cartSummary"></span>
-      <button id="checkoutBtn" class="primary"></button>
+      <span id="cartSummary">0 Artikel · 0,00 €</span>
+      <button id="checkoutBtn" class="primary">Bestellung senden</button>
     </div>
   </div>
 
@@ -175,26 +216,48 @@
     <p id="detailDesc"></p>
     <p><strong id="detailAllergenLabel"></strong> <span id="detailAllergens"></span></p>
     <div style="display:flex;gap:0.5rem;justify-content:flex-end;margin-top:1rem;">
-      <button id="closeDetailBtn"></button>
+      <button id="closeDetailBtn">Schließen</button>
     </div>
   </dialog>
 
   <dialog id="cartDialog">
-    <h2 id="cartHeading" style="margin-top:0"></h2>
+    <h2 id="cartHeading" style="margin-top:0">Bestellung</h2>
     <div id="cartItems"></div>
     <p id="cartTotal" style="font-weight:700;"></p>
     <div style="display:flex;gap:0.5rem;justify-content:flex-end;flex-wrap:wrap;margin-top:1rem;">
-      <button id="clearCartBtn"></button>
-      <button id="sendWhatsappBtn" class="primary"></button>
-      <button id="closeCartBtn"></button>
+      <button id="clearCartBtn">Leeren</button>
+      <button id="sendWhatsappBtn" class="primary">Per WhatsApp senden</button>
+      <button id="closeCartBtn">Schließen</button>
     </div>
   </dialog>
 
   <script>
     const SHEET_ID = "1wFG8QbyTU3FbbpjSoPQS5zI1LC61aLTNDKVOEe6ho40";
-    const CACHE_KEY = "mesopotamia_menu_cache_v3";
+    const CACHE_KEY = "mesopotamia_menu_cache_v4";
     const FALLBACK_CHAIN = ["de", "en", "tr", "ar"];
     const RTL_LANGS = new Set(["ar"]);
+
+    const LOGICAL_CATEGORY_PRIORITY = [
+      "vorspeisen",
+      "kalte vorspeisen",
+      "warme vorspeisen",
+      "suppen",
+      "tagesgericht",
+      "mittagstisch",
+      "hauptgerichte",
+      "grillgerichte",
+      "platten",
+      "vegetarisch",
+      "beilagen",
+      "für kinder",
+      "fur kinder",
+      "saisonales",
+      "desserts",
+      "getränke",
+      "getranke",
+      "heißgetränke",
+      "heissgetranke"
+    ];
 
     const UI = {
       de: {
@@ -214,7 +277,8 @@
         sourceCache: "Cache (wird aktualisiert)",
         sourceOffline: "Offline/Fallback: Lokaler Cache aktiv",
         available: n => `${n} Artikel verfügbar`,
-        noPhoto: "Kein Foto"
+        noPhoto: "Kein Foto",
+        empty: "Keine Gerichte in dieser Kategorie."
       },
       en: {
         all: "All",
@@ -233,7 +297,8 @@
         sourceCache: "Cache (updating)",
         sourceOffline: "Offline fallback: Local cache active",
         available: n => `${n} items available`,
-        noPhoto: "No photo"
+        noPhoto: "No photo",
+        empty: "No dishes in this category."
       },
       tr: {
         all: "Tümü",
@@ -252,7 +317,8 @@
         sourceCache: "Önbellek (güncelleniyor)",
         sourceOffline: "Çevrimdışı yedek: Yerel önbellek aktif",
         available: n => `${n} ürün mevcut`,
-        noPhoto: "Fotoğraf yok"
+        noPhoto: "Fotoğraf yok",
+        empty: "Bu kategoride yemek yok."
       },
       ar: {
         all: "الكل",
@@ -271,7 +337,8 @@
         sourceCache: "ذاكرة التخزين (جاري التحديث)",
         sourceOffline: "وضع عدم الاتصال: التخزين المحلي نشط",
         available: n => `${n} أصناف متاحة`,
-        noPhoto: "لا توجد صورة"
+        noPhoto: "لا توجد صورة",
+        empty: "لا توجد أطباق في هذا القسم."
       }
     };
 
@@ -296,12 +363,261 @@
     }
 
     function getField(row, ...names) {
-      if (!row) return "";
+      if (!row || typeof row !== "object") return "";
       for (const name of names) {
-        if (row[name] !== undefined && row[name] !== "") return row[name];
+        if (row[name] !== undefined && row[name] !== "") return String(row[name]);
       }
       const lowerMap = new Map(
-        Object.entries(row).map(([k, v]) => [k.trim().toLowerCase(), v])
+        Object.entries(row).map(([k, v]) => [String(k).trim().toLowerCase(), v])
       );
       for (const name of names) {
-        const val = lowerMap.get(name.trim().toLowerCase());
+        const val = lowerMap.get(String(name).trim().toLowerCase());
+        if (val !== undefined && val !== "") return String(val);
+      }
+      return "";
+    }
+
+    function parseCSV(text) {
+      const rows = [];
+      let row = [], field = "", inQuotes = false;
+      for (let i = 0; i < text.length; i++) {
+        const ch = text[i], next = text[i + 1];
+        if (inQuotes) {
+          if (ch === '"' && next === '"') { field += '"'; i++; }
+          else if (ch === '"') { inQuotes = false; }
+          else { field += ch; }
+        } else {
+          if (ch === '"') inQuotes = true;
+          else if (ch === ",") { row.push(field); field = ""; }
+          else if (ch === "\r" && next === "\n") { row.push(field); rows.push(row); row = []; field = ""; i++; }
+          else if (ch === "\n") { row.push(field); rows.push(row); row = []; field = ""; }
+          else { field += ch; }
+        }
+      }
+      if (field.length || row.length) { row.push(field); rows.push(row); }
+      if (!rows.length) return [];
+      const headers = rows[0].map(h => String(h || "").replace(/^\uFEFF/, "").trim());
+      return rows.slice(1)
+        .filter(r => r.some(c => String(c || "").trim() !== ""))
+        .map(r => {
+          const obj = {};
+          headers.forEach((h, idx) => { obj[h] = String(r[idx] ?? "").trim(); });
+          return obj;
+        });
+    }
+
+    function roundHalfEuro(val) {
+      const num = Number(String(val ?? "").replace(",", ".").replace(/[^\d.]/g, ""));
+      if (!Number.isFinite(num) || num <= 0) return 0;
+      return Math.round(num * 2) / 2;
+    }
+
+    function formatEurHtml(val) {
+      const formatted = `${roundHalfEuro(val).toFixed(2).replace(".", ",")} €`;
+      return `<span class="ltr-num">${formatted}</span>`;
+    }
+
+    function isTruthy(val) {
+      return ["true", "1", "yes", "ja", "y", "aktiv"].includes(String(val ?? "").trim().toLowerCase());
+    }
+
+    function isDateActive(row) {
+      const now = new Date();
+      const fromVal = getField(row, "Available_From", "From");
+      const untilVal = getField(row, "Available_Until", "Until");
+      const start = fromVal ? new Date(fromVal) : null;
+      const end = untilVal ? new Date(untilVal) : null;
+      if (start && !Number.isNaN(start.getTime()) && now < start) return false;
+      if (end && !Number.isNaN(end.getTime()) && now > end) return false;
+      return true;
+    }
+
+    function pickLang(row, prefix) {
+      const order = [state.lang, ...FALLBACK_CHAIN];
+      for (const l of order) {
+        const v = getField(row, `${prefix}_${l.toUpperCase()}`, `${prefix}_${l}`);
+        if (v) return v;
+      }
+      return getField(row, prefix, "Name", "Title");
+    }
+
+    function getItemId(item) {
+      return getField(item, "ID", "Id", "Name_DE", "Name") || pickLang(item, "Name");
+    }
+
+    function getCategoryKey(cat) {
+      return getField(cat, "Category_ID", "Category", "Name_DE", "Name");
+    }
+
+    function sortCategoriesLogically(cats) {
+      return [...cats].sort((a, b) => {
+        const orderA = Number(getField(a, "Sort_Order", "Order", "Sort"));
+        const orderB = Number(getField(b, "Sort_Order", "Order", "Sort"));
+        const hasOrderA = Number.isFinite(orderA) && getField(a, "Sort_Order", "Order", "Sort") !== "";
+        const hasOrderB = Number.isFinite(orderB) && getField(b, "Sort_Order", "Order", "Sort") !== "";
+        if (hasOrderA && hasOrderB && orderA !== orderB) return orderA - orderB;
+        if (hasOrderA && !hasOrderB) return -1;
+        if (!hasOrderA && hasOrderB) return 1;
+
+        const labelA = (getField(a, "Name_DE", "Name") || getCategoryKey(a)).toLowerCase();
+        const labelB = (getField(b, "Name_DE", "Name") || getCategoryKey(b)).toLowerCase();
+        const idxA = LOGICAL_CATEGORY_PRIORITY.findIndex(k => labelA.includes(k));
+        const idxB = LOGICAL_CATEGORY_PRIORITY.findIndex(k => labelB.includes(k));
+        const rankA = idxA === -1 ? 999 : idxA;
+        const rankB = idxB === -1 ? 999 : idxB;
+        if (rankA !== rankB) return rankA - rankB;
+        return labelA.localeCompare(labelB, "de");
+      });
+    }
+
+    async function fetchSheetTab(sheetName) {
+      const url = `https://docs.google.com/spreadsheets/d/${SHEET_ID}/gviz/tq?tqx=out:csv&sheet=${encodeURIComponent(sheetName)}`;
+      const res = await fetch(url, { cache: "no-store" });
+      if (!res.ok) throw new Error(`HTTP ${res.status}`);
+      return parseCSV(await res.text());
+    }
+
+    function applyData(payload, sourceKey) {
+      const rawCats = Array.isArray(payload.categories) ? payload.categories : [];
+      const activeCats = sortCategoriesLogically(
+        rawCats.filter(c => {
+          const raw = getField(c, "Active", "Available");
+          return raw === "" ? true : isTruthy(raw);
+        })
+      );
+      const activeCatKeys = new Set(activeCats.map(getCategoryKey).filter(Boolean));
+      state.categories = activeCats;
+
+      const settingsMap = {};
+      for (const s of (Array.isArray(payload.settings) ? payload.settings : [])) {
+        const k = getField(s, "Key", "Setting");
+        const v = getField(s, "Value");
+        if (k) settingsMap[k] = v;
+      }
+      state.settings = settingsMap;
+      state.sourceKey = sourceKey;
+
+      state.items = (Array.isArray(payload.items) ? payload.items : []).filter(item => {
+        const availRaw = getField(item, "Available", "Active");
+        const avail = availRaw === "" ? true : isTruthy(availRaw);
+        const catKey = getCategoryKey(item);
+        const catOk = !activeCatKeys.size || !catKey || activeCatKeys.has(catKey);
+        return avail && catOk && isDateActive(item);
+      });
+
+      const validIds = new Set(state.items.map(getItemId));
+      for (const id of [...state.cart.keys()]) {
+        if (!validIds.has(id)) state.cart.delete(id);
+      }
+      render();
+    }
+
+    function resolveImageUrl(filename, base) {
+      const clean = String(filename || "").trim().replace(/^\/+/, "");
+      if (!clean) return "";
+      if (/^https?:\/\//i.test(clean)) return clean;
+      const normalizedBase = (!base || base.includes("raw.githubusercontent.com"))
+        ? "images/"
+        : base.replace(/\/?$/, "/");
+      return normalizedBase + clean.replace(/^images\//i, "");
+    }
+
+    function buildCard(item, imgBase, strings) {
+      const id = getItemId(item);
+      const title = pickLang(item, "Name") || id || "Dish";
+      const photoFilename = getField(item, "Photo_Filename", "Photo", "Image");
+      const priceVal = getField(item, "Price", "Preis");
+      const card = document.createElement("article");
+      card.className = "card";
+
+      const imgUrl = resolveImageUrl(photoFilename, imgBase);
+      if (imgUrl) {
+        const img = document.createElement("img");
+        img.className = "thumb";
+        img.src = imgUrl;
+        img.alt = title;
+        img.loading = "lazy";
+        img.onerror = () => {
+          const ph = document.createElement("div");
+          ph.className = "img-placeholder";
+          ph.textContent = strings.noPhoto;
+          img.replaceWith(ph);
+        };
+        card.appendChild(img);
+      } else {
+        const ph = document.createElement("div");
+        ph.className = "img-placeholder";
+        ph.textContent = strings.noPhoto;
+        card.appendChild(ph);
+      }
+
+      const row = document.createElement("div");
+      row.className = "row";
+      row.innerHTML = `<strong>${escapeHtml(title)}</strong><span class="price">${formatEurHtml(priceVal)}</span>`;
+      card.appendChild(row);
+
+      const desc = document.createElement("p");
+      desc.className = "desc";
+      desc.textContent = pickLang(item, "Description");
+      card.appendChild(desc);
+
+      const actions = document.createElement("div");
+      actions.className = "actions";
+      const infoBtn = document.createElement("button");
+      infoBtn.textContent = strings.allergensBtn;
+      infoBtn.onclick = () => openDetail(item);
+
+      const addBtn = document.createElement("button");
+      addBtn.className = "primary";
+      addBtn.textContent = "+";
+      addBtn.onclick = () => {
+        state.cart.set(id, (state.cart.get(id) || 0) + 1);
+        renderCartBar();
+      };
+      actions.append(infoBtn, addBtn);
+      card.appendChild(actions);
+      return card;
+    }
+
+    function render() {
+      try {
+        const strings = t();
+        const isRtl = RTL_LANGS.has(state.lang);
+        document.documentElement.lang = state.lang;
+        document.documentElement.dir = isRtl ? "rtl" : "ltr";
+        document.getElementById("langSelect").value = state.lang;
+
+        document.getElementById("checkoutBtn").textContent = strings.checkout;
+        document.getElementById("detailAllergenLabel").textContent = strings.allergensLabel;
+        document.getElementById("closeDetailBtn").textContent = strings.close;
+        document.getElementById("cartHeading").textContent = strings.cartTitle;
+        document.getElementById("clearCartBtn").textContent = strings.clear;
+        document.getElementById("sendWhatsappBtn").textContent = strings.whatsapp;
+        document.getElementById("closeCartBtn").textContent = strings.close;
+
+        const sourceLabel = strings[state.sourceKey] || strings.sourceCache;
+        document.getElementById("status").textContent =
+          `${sourceLabel} · ${strings.available(state.items.length)}`;
+
+        const catEl = document.getElementById("categories");
+        catEl.innerHTML = "";
+        const allBtn = document.createElement("button");
+        allBtn.textContent = strings.all;
+        allBtn.className = state.category === "ALL" ? "active" : "";
+        allBtn.onclick = () => {
+          state.category = "ALL";
+          render();
+          window.scrollTo({ top: 0, behavior: "smooth" });
+        };
+        catEl.appendChild(allBtn);
+
+        const sections = [];
+        const seenKeys = new Set();
+
+        for (const c of state.categories) {
+          const key = getCategoryKey(c);
+          if (!key || seenKeys.has(key)) continue;
+          seenKeys.add(key);
+          const label = pickLang(c, "Name") || key;
+          const items = state.items.filter(i => getCategoryKey(i) === key);
+          sections
