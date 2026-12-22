@@ -1,1 +1,438 @@
+<!DOCTYPE html>
+<html lang="de" dir="ltr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Mesopotamia Küche Sehnde — Speisekarte</title>
+  <style>
+    :root {
+      --bg: #11100e;
+      --surface: #1b1916;
+      --card: #24211c;
+      --text: #f5efe6;
+      --muted: #b8aea0;
+      --accent: #d49b4b;
+      --border: rgba(245, 239, 230, 0.14);
+      --danger: #c95b4b;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.5;
+    }
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 10;
+      background: rgba(17, 16, 14, 0.94);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid var(--border);
+      padding: 0.9rem 1rem;
+    }
+    .header-inner {
+      max-width: 1040px;
+      margin: 0 auto;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+      align-items: center;
+      justify-content: space-between;
+    }
+    h1 { margin: 0; font-size: 1.2rem; letter-spacing: 0.02em; }
+    .sub { font-size: 0.85rem; color: var(--muted); }
+    .controls { display: flex; flex-wrap: wrap; gap: 0.5rem; align-items: center; }
+    select, button {
+      background: var(--card);
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 0.45rem 0.7rem;
+      font-size: 0.9rem;
+      cursor: pointer;
+    }
+    button.primary {
+      background: var(--accent);
+      color: #14110d;
+      border-color: transparent;
+      font-weight: 600;
+    }
+    main { max-width: 1040px; margin: 1.25rem auto 5rem; padding: 0 1rem; }
+    .status { font-size: 0.85rem; color: var(--muted); margin-bottom: 1rem; }
+    .cats { display: flex; flex-wrap: wrap; gap: 0.45rem; margin-bottom: 1.25rem; }
+    .cats button.active { background: var(--accent); color: #14110d; border-color: transparent; }
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(270px, 1fr));
+      gap: 1rem;
+    }
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 0.9rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.5rem;
+    }
+    .card img {
+      width: 100%;
+      height: 160px;
+      object-fit: cover;
+      border-radius: 8px;
+      background: var(--surface);
+    }
+    .row { display: flex; justify-content: space-between; align-items: baseline; gap: 0.5rem; }
+    .price { font-weight: 700; color: var(--accent); white-space: nowrap; }
+    .desc { font-size: 0.9rem; color: var(--muted); margin: 0; }
+    .actions { display: flex; gap: 0.5rem; margin-top: auto; padding-top: 0.4rem; }
+    dialog {
+      max-width: 520px;
+      width: calc(100% - 2rem);
+      background: var(--surface);
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 1.2rem;
+    }
+    dialog::backdrop { background: rgba(0, 0, 0, 0.7); }
+    .cart-bar {
+      position: fixed;
+      left: 0; right: 0; bottom: 0;
+      background: var(--surface);
+      border-top: 1px solid var(--border);
+      padding: 0.75rem 1rem;
+    }
+    .cart-inner {
+      max-width: 1040px;
+      margin: 0 auto;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 1rem;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="header-inner">
+      <div>
+        <h1 id="brandTitle">MESOPOTAMİA KÜCHE SEHNDE</h1>
+        <div class="sub">Breite Str. 35, 31319 Sehnde</div>
+      </div>
+      <div class="controls">
+        <select id="langSelect" aria-label="Language">
+          <option value="de">Deutsch</option>
+          <option value="en">English</option>
+          <option value="tr">Türkçe</option>
+          <option value="ar">العربية</option>
+        </select>
+        <button id="openCartBtn" class="primary">Warenkorb (0)</button>
+      </div>
+    </div>
+  </header>
 
+  <main>
+    <div id="status" class="status">Lade Speisekarte…</div>
+    <div id="categories" class="cats"></div>
+    <div id="menuGrid" class="grid"></div>
+  </main>
+
+  <div class="cart-bar">
+    <div class="cart-inner">
+      <span id="cartSummary">0 Artikel · 0,00 €</span>
+      <button id="checkoutBtn" class="primary">Bestellung senden</button>
+    </div>
+  </div>
+
+  <dialog id="detailDialog">
+    <h2 id="detailTitle" style="margin-top:0"></h2>
+    <p id="detailDesc"></p>
+    <p><strong>Zutaten / Allergene:</strong> <span id="detailAllergens"></span></p>
+    <div style="display:flex;gap:0.5rem;justify-content:flex-end;margin-top:1rem;">
+      <button id="closeDetailBtn">Schließen</button>
+    </div>
+  </dialog>
+
+  <dialog id="cartDialog">
+    <h2 style="margin-top:0">Bestellung</h2>
+    <div id="cartItems"></div>
+    <p id="cartTotal" style="font-weight:700;"></p>
+    <div style="display:flex;gap:0.5rem;justify-content:flex-end;flex-wrap:wrap;margin-top:1rem;">
+      <button id="clearCartBtn">Leeren</button>
+      <button id="sendWhatsappBtn" class="primary">Per WhatsApp senden</button>
+      <button id="closeCartBtn">Schließen</button>
+    </div>
+  </dialog>
+
+  <script>
+    const SHEET_ID = "1wFG8QbyTU3FbbpjSoPQS5zI1LC61aLTNDKVOEe6ho40";
+    const CACHE_KEY = "mesopotamia_menu_cache_v1";
+    const FALLBACK_CHAIN = ["de", "en", "tr", "ar"];
+    const RTL_LANGS = new Set(["ar"]);
+
+    const state = {
+      lang: localStorage.getItem("mesopotamia_lang") || "de",
+      category: "ALL",
+      items: [],
+      categories: [],
+      settings: {},
+      cart: new Map()
+    };
+
+    function parseCSV(text) {
+      const rows = [];
+      let row = [], field = "", inQuotes = false;
+      for (let i = 0; i < text.length; i++) {
+        const ch = text[i], next = text[i + 1];
+        if (inQuotes) {
+          if (ch === '"' && next === '"') { field += '"'; i++; }
+          else if (ch === '"') { inQuotes = false; }
+          else { field += ch; }
+        } else {
+          if (ch === '"') inQuotes = true;
+          else if (ch === ",") { row.push(field); field = ""; }
+          else if (ch === "\r" && next === "\n") { row.push(field); rows.push(row); row = []; field = ""; i++; }
+          else if (ch === "\n") { row.push(field); rows.push(row); row = []; field = ""; }
+          else { field += ch; }
+        }
+      }
+      if (field.length || row.length) { row.push(field); rows.push(row); }
+      if (!rows.length) return [];
+      const headers = rows[0].map(h => h.trim());
+      return rows.slice(1).filter(r => r.some(c => c.trim() !== "")).map(r => {
+        const obj = {};
+        headers.forEach((h, idx) => { obj[h] = (r[idx] ?? "").trim(); });
+        return obj;
+      });
+    }
+
+    function roundHalfEuro(val) {
+      const num = Number(String(val).replace(",", ".").replace(/[^\d.]/g, ""));
+      if (!Number.isFinite(num) || num <= 0) return 0;
+      return Math.round(num * 2) / 2;
+    }
+
+    function formatEur(val) {
+      return `${roundHalfEuro(val).toFixed(2).replace(".", ",")} €`;
+    }
+
+    function isTruthy(val) {
+      return ["true", "1", "yes", "ja", "y", "aktiv"].includes(String(val ?? "").trim().toLowerCase());
+    }
+
+    function isDateActive(row) {
+      const now = new Date();
+      const start = row.Available_From ? new Date(row.Available_From) : null;
+      const end = row.Available_Until ? new Date(row.Available_Until) : null;
+      if (start && !Number.isNaN(start.getTime()) && now < start) return false;
+      if (end && !Number.isNaN(end.getTime()) && now > end) return false;
+      return true;
+    }
+
+    function pickLang(row, prefix) {
+      const order = [state.lang, ...FALLBACK_CHAIN];
+      for (const l of order) {
+        const v = row[`${prefix}_${l.toUpperCase()}`] || row[`${prefix}_${l}`];
+        if (v) return v;
+      }
+      return row[prefix] || "";
+    }
+
+    async function fetchSheetTab(sheetName) {
+      const url = `https://docs.google.com/spreadsheets/d/${SHEET_ID}/gviz/tq?tqx=out:csv&sheet=${encodeURIComponent(sheetName)}`;
+      const res = await fetch(url, { cache: "no-store" });
+      if (!res.ok) throw new Error(`HTTP ${res.status}`);
+      return parseCSV(await res.text());
+    }
+
+    function applyData(payload, sourceLabel) {
+      const activeCats = new Set(
+        (payload.categories || [])
+          .filter(c => isTruthy(c.Active ?? c.Available ?? "true"))
+          .map(c => c.Category_ID || c.Name_DE || c.Category)
+      );
+      state.categories = (payload.categories || []).filter(c => isTruthy(c.Active ?? c.Available ?? "true"));
+      state.settings = Object.fromEntries((payload.settings || []).map(s => [s.Key, s.Value]));
+      state.items = (payload.items || []).filter(item => {
+        const avail = isTruthy(item.Available ?? "true");
+        const catKey = item.Category_ID || item.Category;
+        const catOk = !activeCats.size || activeCats.has(catKey);
+        return avail && catOk && isDateActive(item);
+      });
+
+      for (const id of [...state.cart.keys()]) {
+        if (!state.items.some(i => (i.ID || i.Name_DE) === id)) state.cart.delete(id);
+      }
+
+      document.getElementById("status").textContent = `${sourceLabel} · ${state.items.length} Artikel verfügbar`;
+      render();
+    }
+
+    function render() {
+      const isRtl = RTL_LANGS.has(state.lang);
+      document.documentElement.lang = state.lang;
+      document.documentElement.dir = isRtl ? "rtl" : "ltr";
+      document.getElementById("langSelect").value = state.lang;
+
+      const catEl = document.getElementById("categories");
+      catEl.innerHTML = "";
+      const allBtn = document.createElement("button");
+      allBtn.textContent = "Alle";
+      allBtn.className = state.category === "ALL" ? "active" : "";
+      allBtn.onclick = () => { state.category = "ALL"; render(); };
+      catEl.appendChild(allBtn);
+
+      for (const c of state.categories) {
+        const key = c.Category_ID || c.Name_DE || c.Category;
+        const btn = document.createElement("button");
+        btn.textContent = pickLang(c, "Name") || key;
+        btn.className = state.category === key ? "active" : "";
+        btn.onclick = () => { state.category = key; render(); };
+        catEl.appendChild(btn);
+      }
+
+      const imgBase = (state.settings.GitHub_Images_Base_URL || "images/").replace(/\/?$/, "/");
+      const grid = document.getElementById("menuGrid");
+      grid.innerHTML = "";
+
+      const visible = state.items.filter(i =>
+        state.category === "ALL" || (i.Category_ID || i.Category) === state.category
+      );
+
+      for (const item of visible) {
+        const id = item.ID || item.Name_DE;
+        const card = document.createElement("article");
+        card.className = "card";
+        if (item.Photo_Filename) {
+          const img = document.createElement("img");
+          img.src = /^https?:\/\//i.test(item.Photo_Filename) ? item.Photo_Filename : imgBase + item.Photo_Filename;
+          img.alt = pickLang(item, "Name");
+          img.loading = "lazy";
+          card.appendChild(img);
+        }
+        const row = document.createElement("div");
+        row.className = "row";
+        row.innerHTML = `<strong>${pickLang(item, "Name")}</strong><span class="price">${formatEur(item.Price)}</span>`;
+        card.appendChild(row);
+
+        const desc = document.createElement("p");
+        desc.className = "desc";
+        desc.textContent = pickLang(item, "Description");
+        card.appendChild(desc);
+
+        const actions = document.createElement("div");
+        actions.className = "actions";
+        const infoBtn = document.createElement("button");
+        infoBtn.textContent = "Allergene";
+        infoBtn.onclick = () => openDetail(item);
+
+        const addBtn = document.createElement("button");
+        addBtn.className = "primary";
+        addBtn.textContent = "+";
+        addBtn.onclick = () => {
+          state.cart.set(id, (state.cart.get(id) || 0) + 1);
+          renderCartBar();
+        };
+        actions.append(infoBtn, addBtn);
+        card.appendChild(actions);
+        grid.appendChild(card);
+      }
+      renderCartBar();
+    }
+
+    function openDetail(item) {
+      document.getElementById("detailTitle").textContent = pickLang(item, "Name");
+      document.getElementById("detailDesc").textContent = pickLang(item, "Description");
+      document.getElementById("detailAllergens").textContent =
+        [item.Ingredients, item.Allergens].filter(Boolean).join(" · ") || "Keine Angabe";
+      document.getElementById("detailDialog").showModal();
+    }
+
+    function getCartTotals() {
+      let count = 0, total = 0;
+      for (const [id, qty] of state.cart.entries()) {
+        const item = state.items.find(i => (i.ID || i.Name_DE) === id);
+        if (!item) continue;
+        count += qty;
+        total += roundHalfEuro(item.Price) * qty;
+      }
+      return { count, total: roundHalfEuro(total) };
+    }
+
+    function renderCartBar() {
+      const { count, total } = getCartTotals();
+      document.getElementById("openCartBtn").textContent = `Warenkorb (${count})`;
+      document.getElementById("cartSummary").textContent = `${count} Artikel · ${formatEur(total)}`;
+    }
+
+    function openCart() {
+      const box = document.getElementById("cartItems");
+      box.innerHTML = "";
+      for (const [id, qty] of state.cart.entries()) {
+        const item = state.items.find(i => (i.ID || i.Name_DE) === id);
+        if (!item) continue;
+        const line = document.createElement("div");
+        line.className = "row";
+        line.style.margin = "0.4rem 0";
+        line.innerHTML = `<span>${qty}× ${pickLang(item, "Name")}</span><span>${formatEur(roundHalfEuro(item.Price) * qty)}</span>`;
+        box.appendChild(line);
+      }
+      const { total } = getCartTotals();
+      document.getElementById("cartTotal").textContent = `Gesamt: ${formatEur(total)}`;
+      document.getElementById("cartDialog").showModal();
+    }
+
+    function sendWhatsapp() {
+      const phone = (state.settings.WhatsApp_Phone || "").replace(/[^\d]/g, "");
+      const lines = ["Bestellung — Mesopotamia Küche Sehnde:"];
+      for (const [id, qty] of state.cart.entries()) {
+        const item = state.items.find(i => (i.ID || i.Name_DE) === id);
+        if (item) lines.push(`- ${qty}x ${pickLang(item, "Name")} (${formatEur(item.Price)})`);
+      }
+      const { total } = getCartTotals();
+      lines.push(`Gesamt: ${formatEur(total)}`);
+      const text = encodeURIComponent(lines.join("\n"));
+      const url = phone ? `https://wa.me/${phone}?text=${text}` : `https://wa.me/?text=${text}`;
+      window.open(url, "_blank", "noopener,noreferrer");
+    }
+
+    document.getElementById("langSelect").onchange = e => {
+      state.lang = e.target.value;
+      localStorage.setItem("mesopotamia_lang", state.lang);
+      render();
+    };
+    document.getElementById("openCartBtn").onclick = openCart;
+    document.getElementById("checkoutBtn").onclick = openCart;
+    document.getElementById("closeDetailBtn").onclick = () => document.getElementById("detailDialog").close();
+    document.getElementById("closeCartBtn").onclick = () => document.getElementById("cartDialog").close();
+    document.getElementById("clearCartBtn").onclick = () => { state.cart.clear(); renderCartBar(); openCart(); };
+    document.getElementById("sendWhatsappBtn").onclick = sendWhatsapp;
+
+    (async function init() {
+      const cachedRaw = localStorage.getItem(CACHE_KEY);
+      if (cachedRaw) {
+        try { applyData(JSON.parse(cachedRaw), "Cache (wird aktualisiert)"); } catch (_) {}
+      }
+      try {
+        const [items, categories, settings] = await Promise.all([
+          fetchSheetTab("Menu").catch(() => fetchSheetTab("Items")),
+          fetchSheetTab("Categories").catch(() => []),
+          fetchSheetTab("Settings").catch(() => [])
+        ]);
+        const payload = { items, categories, settings, ts: Date.now() };
+        localStorage.setItem(CACHE_KEY, JSON.stringify(payload));
+        applyData(payload, "Live Google Sheet");
+      } catch (err) {
+        if (!cachedRaw) {
+          document.getElementById("status").textContent = `Fehler beim Laden (${err.message}). Sheet-Freigabe prüfen.`;
+        } else {
+          document.getElementById("status").textContent = "Offline/Fallback: Lokaler Cache aktiv";
+        }
+      }
+    })();
+  </script>
+</body>
+</html>
