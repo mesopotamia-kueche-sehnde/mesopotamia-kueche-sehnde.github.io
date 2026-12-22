@@ -1,15 +1,149 @@
 <!doctype html>
 <html lang="de">
+
+<!-- ================================================================== -->
+<!-- FILE MAP  (index.html of Matyar Mesopotamische Küche)              -->
+<!--                                                                    -->
+<!-- PART 1  <head>    page settings, fonts, ALL STYLES (CSS)           -->
+<!-- PART 2  <body>    visible page, top to bottom:                     -->
+<!--           header (logo, languages, menu bar) -> banner -> hero ->  -->
+<!--           quick facts -> ORDER cards -> DIRECT ORDER (shop + cart) -> -->
+<!--           MENU (from Google Sheet) -> ABOUT -> REVIEWS -> RESERVATION -> -->
+<!--           CONTACT/MAP -> QR code -> [hidden pages: STORY, IMPRESSUM, -->
+<!--           DATENSCHUTZ] -> footer -> call toast -> bottom action bar -->
+<!-- PART 3  <script>  all behaviour (JavaScript):                      -->
+<!--           3.1 constants (phone, links)      3.2 UI texts in 5 languages (T) -->
+<!--           3.3 language switch + helpers     3.4 reservation form   -->
+<!--           3.5 Google Sheet menu + prices    3.6 direct order (cart, send) -->
+<!--           3.7 page views (story/legal)      3.8 small extras (nav, QR) -->
+<!--                                                                    -->
+<!-- TIP: search this file for  TODO-FILL  to find the yellow placeholders -->
+<!--      (owner name, e-mail, VAT ID ...) in Impressum and Datenschutz. -->
+<!-- TIP: search for  ====  to jump from block to block.                -->
+<!-- ================================================================== -->
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Matyar Mesopotamische Küche – Sehnde</title>
-<meta name="description" content="Matyar Mesopotamische Küche in Sehnde: Speisekarte, Bestellung, Reservierung, Öffnungszeiten und Anfahrt.">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700&family=Marcellus&family=Noto+Naskh+Arabic:wght@400;600&display=swap">
+<!-- ================================================================== -->
+<!-- 1  PAGE TITLE, SEO, SOCIAL PREVIEW                                  -->
+<!-- TODO-FILL: if you ever use your own domain, search this file for   -->
+<!-- mesopotamia-kueche-sehnde.github.io and replace it everywhere (also robots.txt, sitemap.xml). -->
+<!-- ================================================================== -->
+<title>Matyar Mesopotamische Küche – Orientalisches Restaurant in Sehnde</title>
+<meta name="description" content="Matyar Mesopotamische Küche in Sehnde: orientalische Gerichte, vegane Optionen, Abholung und Tischreservierung. Breite Straße 35. Jetzt Speisekarte ansehen.">
+<meta name="robots" content="index, follow">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<link rel="canonical" href="https://mesopotamia-kueche-sehnde.github.io/">
+
+<!-- Open Graph: preview card for WhatsApp, Facebook, Instagram -->
+<meta property="og:type" content="restaurant">
+<meta property="og:site_name" content="Matyar Mesopotamische Küche">
+<meta property="og:title" content="Matyar Mesopotamische Küche – Orientalisch essen in Sehnde">
+<meta property="og:description" content="Orientalische Küche mitten in Sehnde: Speisekarte, Abholung, Reservierung und Anfahrt.">
+<meta property="og:url" content="https://mesopotamia-kueche-sehnde.github.io/">
+<meta property="og:image" content="https://mesopotamia-kueche-sehnde.github.io/images/og-image.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Matyar Mesopotamische Küche, Breite Straße 35, Sehnde">
+<meta property="og:locale" content="de_DE">
+
+<!-- Twitter / X card -->
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Matyar Mesopotamische Küche – Orientalisch essen in Sehnde">
+<meta name="twitter:description" content="Orientalische Küche mitten in Sehnde: Speisekarte, Abholung, Reservierung und Anfahrt.">
+<meta name="twitter:image" content="https://mesopotamia-kueche-sehnde.github.io/images/og-image.jpg">
+
+<!-- ================================================================== -->
+<!-- 2  STRUCTURED DATA (Schema.org Restaurant) for Google search       -->
+<!-- TODO-FILL: add your social profiles to "sameAs", e.g.              -->
+<!-- "[INSTAGRAM_URL]", "[FACEBOOK_URL]" (real links only, comma-separated). -->
+<!-- priceRange: "€" cheap, "€€" medium, "€€€" upscale - please check.  -->
+<!-- ================================================================== -->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Restaurant",
+  "name": "Matyar Mesopotamische Küche",
+  "url": "https://mesopotamia-kueche-sehnde.github.io/",
+  "image": "https://mesopotamia-kueche-sehnde.github.io/images/og-image.jpg",
+  "telephone": "+49 176 31500934",
+  "address": {
+    "@type": "PostalAddress",
+    "streetAddress": "Breite Straße 35",
+    "postalCode": "31319",
+    "addressLocality": "Sehnde",
+    "addressRegion": "Niedersachsen",
+    "addressCountry": "DE"
+  },
+  "servesCuisine": [
+    "Mesopotamisch",
+    "Orientalisch"
+  ],
+  "priceRange": "€€",
+  "acceptsReservations": true,
+  "hasMenu": "https://mesopotamia-kueche-sehnde.github.io/#menu",
+  "openingHoursSpecification": [
+    {
+      "@type": "OpeningHoursSpecification",
+      "dayOfWeek": [
+        "Monday",
+        "Tuesday",
+        "Wednesday",
+        "Thursday",
+        "Friday",
+        "Saturday",
+        "Sunday"
+      ],
+      "opens": "11:30",
+      "closes": "22:00"
+    }
+  ],
+  "sameAs": [
+    "https://www.google.com/maps/search/?api=1&query=Mesopotamia%20K%C3%BCche%20Sehnde%2C%20Breite%20Stra%C3%9Fe%2035%2C%2031319%20Sehnde&query_place_id=ChIJszYC8jEHsEcR97eXkSGQYMA"
+  ]
+}
+</script>
+
+<!-- ================================================================== -->
+<!-- 3  ANALYTICS (cookieless, no consent banner needed)                -->
+<!-- OFF by default. Choose ONE tool, create an account, then remove    -->
+<!-- the comment marks of that block and replace the placeholders.      -->
+<!-- The conversion events (click_phone, click_maps, click_menu,        -->
+<!-- click_reservation) are already wired in the script at the bottom;  -->
+<!-- until a tool is switched on they do nothing.                       -->
+<!-- ================================================================== -->
+<!-- OPTION A: Plausible
+<script>window.plausible = window.plausible || function () { (window.plausible.q = window.plausible.q || []).push(arguments); };</script>
+<script defer data-domain="[ANALYTICS_DOMAIN_ID]" src="https://[ANALYTICS_HOST]/js/script.js"></script>
+-->
+<!-- OPTION B: Umami
+<script defer src="https://[ANALYTICS_HOST]/script.js" data-website-id="[ANALYTICS_WEBSITE_ID]"></script>
+-->
+
+<!-- 4  No external fonts: system font stacks are set in the CSS below.  -->
+
+<!-- ================================================================== -->
+<!-- PART 1 / CSS  -  ALL STYLES OF THE PAGE                            -->
+<!-- Colours and fonts are defined once in :root (variables).           -->
+<!-- Change a colour there and it changes everywhere.                   -->
+<!-- ================================================================== -->
 <style>
+/* OPTIONAL self-hosted fonts (no request to Google):
+   1. Download the .woff2 files, upload them to the folder assets/fonts/ in GitHub.
+   2. Remove the comment marks around the block below.
+@font-face { font-family: "Figtree"; src: url("/assets/fonts/Figtree-Regular.woff2") format("woff2"); font-weight: 400; font-display: swap; }
+@font-face { font-family: "Figtree"; src: url("/assets/fonts/Figtree-SemiBold.woff2") format("woff2"); font-weight: 600; font-display: swap; }
+@font-face { font-family: "Marcellus"; src: url("/assets/fonts/Marcellus-Regular.woff2") format("woff2"); font-weight: 400; font-display: swap; }
+*/
 html{scroll-padding-top:env(safe-area-inset-top,0px)}
 [hidden]:not([hidden=until-found i]){display:none!important}
 img{max-width:100%}
+
+/* ================================================================== */
+/* CSS 1  LAYOUT NOTE + COLOUR VARIABLES                              */
+/* --bg page background, --hero header colour, --accent gold,         */
+/* --lapis blue. Dark mode overrides follow below.                    */
+/* ================================================================== */
 /* Layout: sticky lapis header with section nav, photo hero of the real storefront, then order, menu, about, reservation, contact and QR sections; fixed action bar on phones. */
 :root {
   --bg: #eef2f3;
@@ -24,9 +158,9 @@ img{max-width:100%}
   --accent: #e0a020;
   --on-accent: #1c1405;
   --danger: #b3261e;
-  --font-display: "Marcellus", "Times New Roman", serif;
-  --font-body: "Figtree", system-ui, -apple-system, "Segoe UI", sans-serif;
-  --font-ar: "Noto Naskh Arabic", "Segoe UI", Tahoma, serif;
+  --font-display: "Marcellus", "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, "Times New Roman", serif;
+  --font-body: "Figtree", system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  --font-ar: "Noto Naskh Arabic", "Geeza Pro", "Segoe UI", Tahoma, serif;
 }
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme="light"]) {
@@ -64,6 +198,12 @@ bdi, .ltr { unicode-bidi: isolate; direction: ltr; }
   padding-right: max(16px, env(safe-area-inset-right, 0px));
 }
 
+
+
+/* ================================================================== */
+/* CSS 2  HEADER + NAVIGATION                                         */
+/* Sticky top bar: logo, language buttons DE/EN/TR/AR/ZH, menu pills. */
+/* ================================================================== */
 /* header + nav */
 .site-head { position: sticky; top: env(safe-area-inset-top, 0px); z-index: 30; background: var(--hero); color: var(--hero-fg); border-bottom: 1px solid rgba(255,255,255,0.12); }
 .head-row { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding-block: 10px 6px; }
@@ -85,6 +225,12 @@ html[lang="ar"] .brand { font-family: var(--font-ar); font-weight: 600; }
 .nav button:hover { color: var(--hero-fg); }
 .nav button[aria-current="true"] { color: var(--hero-fg); border-color: rgba(255,255,255,0.4); background: rgba(255,255,255,0.08); }
 
+
+
+/* ================================================================== */
+/* CSS 3  HERO                                                        */
+/* Big top picture (hero.jpg) with title and two buttons.             */
+/* ================================================================== */
 /* hero with photo */
 .hero { position: relative; color: #fff; background: var(--hero); overflow: hidden; }
 .hero-img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 40%; }
@@ -109,6 +255,12 @@ html[lang="ar"] .brand { font-family: var(--font-ar); font-weight: 600; }
 .btn-line { background: var(--surface); color: var(--fg); border-color: var(--line); }
 .frieze { display: block; width: 100%; height: 30px; background: var(--hero); }
 
+
+
+/* ================================================================== */
+/* CSS 4  QUICK FACTS                                                 */
+/* Three boxes: address, opening hours, phone.                        */
+/* ================================================================== */
 /* quick facts */
 .facts { display: grid; gap: 12px; grid-template-columns: 1fr; padding-block: 28px 0; }
 @media (min-width: 620px) { .facts { grid-template-columns: repeat(3, 1fr); } }
@@ -120,12 +272,24 @@ html[lang="ar"] .label { letter-spacing: 0; }
 .copy { min-height: 36px; padding: 0 12px; border-radius: 6px; border: 1px solid var(--line); background: transparent; color: var(--fg); font: 500 13px var(--font-body); cursor: pointer; }
 .small { font-size: 14px; color: var(--muted); }
 
+
+
+/* ================================================================== */
+/* CSS 5  SECTION BASICS                                              */
+/* Spacing and headings used by every section.                        */
+/* ================================================================== */
 /* sections */
 section { padding-block: 44px; scroll-margin-top: 118px; }
 section + section { border-top: 1px solid var(--line); }
 h2 { font-size: clamp(1.7rem, 6vw, 2.4rem); margin-bottom: 8px; }
 .sec-intro { color: var(--muted); max-width: 56ch; margin-bottom: 24px; }
 
+
+
+/* ================================================================== */
+/* CSS 6  ORDER CARDS                                                 */
+/* Delivery / pickup cards and buttons.                               */
+/* ================================================================== */
 /* order */
 .cards { display: grid; gap: 14px; grid-template-columns: 1fr; }
 @media (min-width: 720px) { .cards { grid-template-columns: 1fr 1fr; } }
@@ -137,17 +301,35 @@ h2 { font-size: clamp(1.7rem, 6vw, 2.4rem); margin-bottom: 8px; }
 .arrow { font-size: 18px; }
 html[dir="rtl"] .arrow { transform: scaleX(-1); display: inline-block; }
 
+
+
+/* ================================================================== */
+/* CSS 7  MENU BOX                                                    */
+/* Old placeholder box (menu now comes from the Sheet).               */
+/* ================================================================== */
 /* menu placeholder */
 .menu-box { border: 1.5px dashed var(--line); border-radius: 12px; padding: 28px 20px; display: flex; flex-direction: column; gap: 14px; align-items: flex-start; background: var(--surface); }
 .tags { display: flex; flex-wrap: wrap; gap: 8px; }
 .tag { padding: 6px 12px; border-radius: 999px; border: 1px solid var(--line); background: var(--surface); font-size: 14px; font-weight: 600; }
 
+
+
+/* ================================================================== */
+/* CSS 8  ABOUT US                                                    */
+/* Photo and text next to each other, tag pills.                      */
+/* ================================================================== */
 /* about */
 .about { display: grid; gap: 24px; grid-template-columns: 1fr; align-items: start; }
 @media (min-width: 820px) { .about { grid-template-columns: 1fr 1fr; } }
 .about-img { width: 100%; height: auto; border-radius: 12px; display: block; aspect-ratio: 4 / 3; object-fit: cover; }
 .about-text { display: flex; flex-direction: column; gap: 16px; min-width: 0; }
 
+
+
+/* ================================================================== */
+/* CSS 9  MAP CARD                                                    */
+/* Drawn map sketch with the Google Maps buttons.                     */
+/* ================================================================== */
 /* map */
 .contact { display: grid; gap: 16px; grid-template-columns: 1fr; }
 @media (min-width: 820px) { .contact { grid-template-columns: 1.2fr 1fr; } }
@@ -157,6 +339,12 @@ html[dir="rtl"] .arrow { transform: scaleX(-1); display: inline-block; }
 .btnrow { display: flex; flex-wrap: wrap; gap: 10px; }
 .infocard { background: var(--surface); border: 1px solid var(--line); border-radius: 12px; padding: 20px; display: flex; flex-direction: column; gap: 16px; min-width: 0; }
 
+
+
+/* ================================================================== */
+/* CSS 10  FORMS                                                      */
+/* Input fields, error texts, summary box (reservation + order).      */
+/* ================================================================== */
 /* form */
 .res-wrap { max-width: 620px; }
 form { display: grid; gap: 16px; background: var(--surface); border: 1px solid var(--line); border-radius: 12px; padding: 18px; }
@@ -178,6 +366,12 @@ input[aria-invalid="true"], select[aria-invalid="true"] { border-color: var(--da
 .summary dd { margin: 0; font-weight: 600; overflow-wrap: anywhere; }
 .summary .actions { display: flex; flex-wrap: wrap; gap: 10px; }
 
+
+
+/* ================================================================== */
+/* CSS 11  DIRECT ORDER                                               */
+/* Dish rows with + / - buttons, cart box, total.                     */
+/* ================================================================== */
 /* direct order */
 .notice { background: color-mix(in srgb, var(--accent) 22%, transparent); border: 1px solid var(--accent); border-radius: 8px; padding: 10px 14px; font-size: 14px; margin-bottom: 20px; }
 .shop { display: grid; gap: 24px; grid-template-columns: 1fr; align-items: start; }
@@ -203,6 +397,12 @@ input[aria-invalid="true"], select[aria-invalid="true"] { border-color: var(--da
 .check input { width: 22px; min-height: 22px; height: 22px; flex: none; margin-top: 2px; }
 .check label { font-weight: 400; font-size: 14px; }
 
+
+
+/* ================================================================== */
+/* CSS 12  STORY PAGE                                                 */
+/* Hidden page "Unsere Küche".                                        */
+/* ================================================================== */
 /* story page */
 .tablet { margin: 0; display: flex; flex-direction: column; gap: 8px; width: 100%; max-width: 340px; }
 .tablet svg { width: 100%; height: auto; display: block; }
@@ -210,6 +410,12 @@ input[aria-invalid="true"], select[aria-invalid="true"] { border-color: var(--da
 .srclist { margin: 0; padding-inline-start: 20px; display: flex; flex-direction: column; gap: 6px; max-width: 68ch; }
 .srclist a { overflow-wrap: anywhere; }
 
+
+
+/* ================================================================== */
+/* CSS 13  REVIEWS                                                    */
+/* Review cards.                                                      */
+/* ================================================================== */
 /* reviews */
 .rev { display: grid; grid-template-columns: 1fr; gap: 28px; align-items: center; background: var(--surface); border: 1px solid var(--line); border-radius: 12px; padding: 22px; }
 @media (max-width: 520px) { .rev { grid-template-columns: 1fr; gap: 18px; } }
@@ -218,6 +424,12 @@ input[aria-invalid="true"], select[aria-invalid="true"] { border-color: var(--da
 .stars { font-size: 1.5rem; letter-spacing: 2px; line-height: 1.2; background: linear-gradient(90deg, var(--accent) 96%, var(--line) 96%); -webkit-background-clip: text; background-clip: text; color: transparent; width: fit-content; }
 .rev-body { display: flex; flex-direction: column; gap: 16px; min-width: 0; }
 
+
+
+/* ================================================================== */
+/* CSS 14  QR CODE                                                    */
+/* QR tile and text.                                                  */
+/* ================================================================== */
 /* qr */
 .qrbox { display: flex; flex-wrap: wrap; gap: 20px; align-items: center; }
 .qrtile { background: #fff; padding: 12px; border-radius: 10px; border: 1px solid var(--line); line-height: 0; }
@@ -235,6 +447,12 @@ footer a { color: var(--hero-fg); }
 .legal p { max-width: 68ch; }
 .todo { background: #fff3a0; color: #000; outline: 2px dashed #d08a00; padding: 0 4px; border-radius: 4px; }
 
+
+
+/* ================================================================== */
+/* CSS 15  DIGITAL MENU (from Google Sheet)                           */
+/* Banner, dish cards, photos, badges, allergen letters, legend.      */
+/* ================================================================== */
 /* digital menu */
 .banner { background: var(--accent); color: var(--on-accent); font-weight: 600; text-align: center; padding: 8px 0; }
 .dishes { display: grid; gap: 14px; grid-template-columns: 1fr; }
@@ -258,6 +476,22 @@ html[lang="ar"] .dish-head h4 { font-family: var(--font-ar); font-weight: 600; }
 .codes { font-weight: 700; }
 html[lang="zh"] body, html[lang="zh"] input, html[lang="zh"] select, html[lang="zh"] textarea, html[lang="zh"] button { font-family: var(--font-body), "PingFang SC", "Microsoft YaHei", "Noto Sans SC", sans-serif; }
 
+
+
+/* ================================================================== */
+/* CSS 16  BOTTOM ACTION BAR + CALL TOAST                             */
+/* Call / Order / Reserve buttons on phones, number pop-up.           */
+/* ================================================================== */
+/* quick actions: big thumb-friendly buttons directly under the hero */
+.quick { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; padding-top: 18px; }
+@media (min-width: 760px) { .quick { grid-template-columns: repeat(6, 1fr); } }
+.quick .btn { min-height: 56px; width: 100%; flex-direction: column; gap: 4px; padding: 8px 6px; font-size: 14px; text-align: center; line-height: 1.2; }
+.quick .btn svg { flex: none; }
+.quick .wide { grid-column: span 2; }
+@media (min-width: 760px) { .quick .wide { grid-column: auto; } }
+.qrtile svg { width: 184px; max-width: 100%; height: auto; display: block; }
+.mail-link { word-break: break-all; }
+
 /* action bar */
 .bar {
   position: fixed; inset: auto 0 0 0; z-index: 30; background: var(--surface); border-top: 1px solid var(--line);
@@ -278,7 +512,20 @@ html[lang="zh"] body, html[lang="zh"] input, html[lang="zh"] select, html[lang="
 @media (prefers-reduced-motion: no-preference) { html { scroll-behavior: smooth; } }
 </style>
 </head>
+
+<!-- ================================================================== -->
+<!-- PART 2 / BODY  -  WHAT THE VISITOR SEES                            -->
+<!-- Order on the page = order in this file (top to bottom).            -->
+<!-- ================================================================== -->
 <body>
+
+
+<!-- ================================================================== -->
+<!-- HEADER                                                             -->
+<!-- Logo, language buttons (data-lang) and menu pills (data-go).       -->
+<!-- data-go="x" scrolls to the section with id="x".                    -->
+<!-- data-i18n="key" = text is replaced from the T table in the script. -->
+<!-- ================================================================== -->
 <header class="site-head">
   <div class="wrap">
     <div class="head-row">
@@ -307,8 +554,21 @@ html[lang="zh"] body, html[lang="zh"] input, html[lang="zh"] select, html[lang="
     </nav>
   </div>
 </header>
+
+
+<!-- ================================================================== -->
+<!-- ANNOUNCEMENT BANNER                                                -->
+<!-- Text comes from the Sheet, tab Settings, row Announcement_Banner.  -->
+<!-- Empty in the Sheet = banner stays hidden.                          -->
+<!-- ================================================================== -->
 <div class="banner" id="banner" hidden><div class="wrap" id="bannerText"></div></div>
 
+
+
+<!-- ================================================================== -->
+<!-- HERO                                                               -->
+<!-- Top picture hero.jpg, title, two buttons (reserve / order).        -->
+<!-- ================================================================== -->
 <div id="top" class="hero view-main">
   <img class="hero-img" onerror="this.style.display='none'" src="hero.jpg" alt="Außenansicht des Restaurants an der Breiten Straße in Sehnde" width="1024" height="744">
   <div class="wrap">
@@ -321,6 +581,8 @@ html[lang="zh"] body, html[lang="zh"] input, html[lang="zh"] select, html[lang="
     </div>
   </div>
 </div>
+
+<!-- DECORATIVE BORDER -->
 <svg class="frieze view-main" viewBox="0 0 600 30" preserveAspectRatio="xMidYMax slice" aria-hidden="true" focusable="false">
   <defs>
     <pattern id="wedges" width="60" height="30" patternUnits="userSpaceOnUse">
@@ -333,8 +595,28 @@ html[lang="zh"] body, html[lang="zh"] input, html[lang="zh"] select, html[lang="
   <rect x="0" y="0" width="600" height="30" fill="url(#wedges)"/>
 </svg>
 
+
+<!-- MAIN PAGE  (class view-main = hidden while story/legal pages are open) -->
 <main class="view-main">
   <div class="wrap">
+
+    <!-- ============================================================ -->
+    <!-- QUICK ACTIONS (thumb-friendly, directly visible on phones)   -->
+    <!-- data-track / ids are used by the click tracking in the script -->
+    <!-- ============================================================ -->
+    <div class="quick" role="group" aria-label="Schnellaktionen">
+      <a class="btn btn-primary" href="tel:+4917631500934" data-ev="click_phone"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.5 2.1L8 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2z"/></svg><span data-i18n="qaCall">Anrufen</span></a>
+      <a class="btn btn-line" id="qaRoute" href="#" target="_blank" rel="noopener noreferrer" data-ev="click_maps"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 22s7-6.2 7-12a7 7 0 1 0-14 0c0 5.8 7 12 7 12z"/><circle cx="12" cy="10" r="2.5"/></svg><span data-i18n="qaRoute">Route</span></a>
+      <button type="button" class="btn btn-line" data-go="menu" data-ev="click_menu"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 4h12a3 3 0 0 1 3 3v13H7a3 3 0 0 1-3-3V4z"/><path d="M8 9h7M8 13h7"/></svg><span data-i18n="qaMenu">Speisekarte</span></button>
+      <button type="button" class="btn btn-line" data-go="reserve" data-ev="click_reservation"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M16 3v4M8 3v4M3 11h18"/></svg><span data-i18n="qaReserve">Reservieren</span></button>
+      <a class="btn btn-line wide" id="qaWhatsApp" href="#" target="_blank" rel="noopener noreferrer" data-ev="click_reservation"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M21 11.5a8.5 8.5 0 0 1-12.6 7.4L3 20.5l1.7-5.2A8.5 8.5 0 1 1 21 11.5z"/></svg><span data-i18n="qaWhatsApp">WhatsApp</span></a>
+      <button type="button" class="btn btn-line wide" id="shareBtn" data-ev="click_share"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="M8.6 13.5l6.8 4M15.4 6.5l-6.8 4"/></svg><span data-i18n="share">Teilen</span></button>
+    </div>
+  </div>
+
+  <div class="wrap">
+
+    <!-- QUICK FACTS: address, opening hours, phone (copy button) -->
     <div class="facts">
       <div class="fact">
         <div class="label" data-i18n="addrLabel">Adresse</div>
@@ -355,6 +637,14 @@ html[lang="zh"] body, html[lang="zh"] input, html[lang="zh"] select, html[lang="
     </div>
   </div>
 
+
+
+  <!-- ================================================================== -->
+  <!-- SECTION ORDER                                                      -->
+  <!-- Two cards: delivery (Lieferando link) and pickup                   -->
+  <!-- (button leads to DIRECT ORDER below, plus Lieferando pickup link). -->
+  <!-- Link addresses are set in the script (LINKS).                      -->
+  <!-- ================================================================== -->
   <section id="order">
     <div class="wrap">
       <h2 data-i18n="orderTitle">Bestellen</h2>
@@ -367,7 +657,7 @@ html[lang="zh"] body, html[lang="zh"] input, html[lang="zh"] select, html[lang="
           <h3 data-i18n="deliveryTitle">Lieferung</h3>
           <p class="small" data-i18n="deliveryText">Das Essen kommt zu Ihnen nach Hause. Liefergebühren richten sich nach dem Anbieter.</p>
           <div class="links">
-            <a class="btn btn-primary" id="lnkLieferando" href="#" target="_blank" rel="noopener"><span>Lieferando</span><span class="arrow" aria-hidden="true">→</span></a>
+            <a class="btn btn-primary" id="lnkLieferando" href="#" target="_blank" rel="noopener noreferrer"><span>Lieferando</span><span class="arrow" aria-hidden="true">→</span></a>
           </div>
         </div>
         <div class="card">
@@ -378,13 +668,22 @@ html[lang="zh"] body, html[lang="zh"] input, html[lang="zh"] select, html[lang="
           <p class="small" data-i18n="pickupText">Online bestellen und im Restaurant abholen, Breite Straße 35.</p>
           <div class="links">
             <button type='button' class='btn btn-primary' data-go='shop'><span data-i18n='directOrder'>Direkt bestellen</span><span class='arrow' aria-hidden='true'>→</span></button>
-            <a class='btn btn-line' id='lnkLieferandoPickup' href="#" target="_blank" rel="noopener"><span>Lieferando</span><span class="arrow" aria-hidden="true">→</span></a>
+            <a class='btn btn-line' id='lnkLieferandoPickup' href="#" target="_blank" rel="noopener noreferrer"><span>Lieferando</span><span class="arrow" aria-hidden="true">→</span></a>
           </div>
         </div>
       </div>
     </div>
   </section>
 
+
+
+  <!-- ================================================================== -->
+  <!-- SECTION DIRECT ORDER  (id=shop)                                    -->
+  <!-- menuList  = dish rows with + / - (filled by script from the Sheet) -->
+  <!-- cartLines = cart,  orderForm = name, phone, pickup time, terms     -->
+  <!-- orderSummary = review screen with WhatsApp / SMS / copy buttons    -->
+  <!-- Prices and discounts are calculated in the script, block 3.5/3.6.  -->
+  <!-- ================================================================== -->
   <section id='shop'>
     <div class='wrap'>
       <h2 data-i18n='shopTitle'>Direkt bestellen</h2>
@@ -430,7 +729,7 @@ html[lang="zh"] body, html[lang="zh"] input, html[lang="zh"] select, html[lang="
             <dl id='osList'></dl>
             <p class='small' data-i18n='osWarn'>Die Bestellung ist noch nicht gesendet. Tippen Sie auf WhatsApp oder SMS. Sie gilt, sobald das Restaurant sie bestätigt hat.</p>
             <div class='actions'>
-              <a class='btn btn-primary' id='osWa' href='#' target='_blank' rel='noopener' data-i18n='sendWa'>Per WhatsApp senden</a>
+              <a class='btn btn-primary' id='osWa' href='#' target='_blank' rel='noopener noreferrer' data-i18n='sendWa'>Per WhatsApp senden</a>
               <a class='btn btn-solid' id='osSms' href='#' data-i18n='sendSms'>Per SMS senden</a>
               <button type='button' class='btn btn-line' id='osCopy' data-i18n='sumCopy'>Text kopieren</button>
               <button type='button' class='btn btn-line' id='osEdit' data-i18n='sumEdit'>Ändern</button>
@@ -441,6 +740,14 @@ html[lang="zh"] body, html[lang="zh"] input, html[lang="zh"] select, html[lang="
     </div>
   </section>
 
+
+
+  <!-- ================================================================== -->
+  <!-- SECTION MENU  (id=menu)                                            -->
+  <!-- Empty on purpose: the script fills menuDetail (dish cards)         -->
+  <!-- and allergLegend (A-N explanation) from the Google Sheet.          -->
+  <!-- menuStale shows the "menu not live" notice if needed.              -->
+  <!-- ================================================================== -->
   <section id="menu">
     <div class="wrap">
       <h2 data-i18n="menuTitle">Speisekarte</h2>
@@ -451,6 +758,12 @@ html[lang="zh"] body, html[lang="zh"] input, html[lang="zh"] select, html[lang="
     </div>
   </section>
 
+
+
+  <!-- ================================================================== -->
+  <!-- SECTION ABOUT US                                                   -->
+  <!-- Photo hero.jpg, text, tags, button to the story page + Google reviews. -->
+  <!-- ================================================================== -->
   <section id="about">
     <div class="wrap">
       <div class="about">
@@ -467,13 +780,19 @@ html[lang="zh"] body, html[lang="zh"] input, html[lang="zh"] select, html[lang="
           </div>
           <div class="btnrow">
             <button type='button' class='btn btn-primary' data-story='1' data-i18n='storyMore'>Mehr über unsere Küche</button>
-            <a class="btn btn-line" id="lnkReviews" href="#" target="_blank" rel="noopener" data-i18n="reviews">Bewertungen auf Google</a>
+            <a class="btn btn-line" id="lnkReviews" href="#" target="_blank" rel="noopener noreferrer" data-i18n="reviews">Bewertungen auf Google</a>
           </div>
         </div>
       </div>
     </div>
   </section>
 
+
+
+  <!-- ================================================================== -->
+  <!-- SECTION REVIEWS                                                    -->
+  <!-- Review cards and links to read / write Google reviews.             -->
+  <!-- ================================================================== -->
   <section id="reviews">
     <div class="wrap">
       <h2 data-i18n="revTitle">Bewertungen</h2>
@@ -490,14 +809,21 @@ html[lang="zh"] body, html[lang="zh"] input, html[lang="zh"] select, html[lang="
             </div>
           </div>
           <div class="btnrow">
-            <a class="btn btn-primary" id="lnkReviewsRead" href="#" target="_blank" rel="noopener" data-i18n="revRead">Alle Bewertungen lesen</a>
-            <a class="btn btn-line" id="lnkReviewsWrite" href="#" target="_blank" rel="noopener" data-i18n="revWrite">Bewertung schreiben</a>
+            <a class="btn btn-primary" id="lnkReviewsRead" href="#" target="_blank" rel="noopener noreferrer" data-i18n="revRead">Alle Bewertungen lesen</a>
+            <a class="btn btn-line" id="lnkReviewsWrite" href="#" target="_blank" rel="noopener noreferrer" data-i18n="revWrite">Bewertung schreiben</a>
           </div>
         </div>
       </div>
     </div>
   </section>
 
+
+
+  <!-- ================================================================== -->
+  <!-- SECTION RESERVATION  (id=reserve)                                  -->
+  <!-- Form resForm. Nothing is sent to a server:                         -->
+  <!-- the script builds a message and offers WhatsApp / SMS buttons.     -->
+  <!-- ================================================================== -->
   <section id="reserve">
     <div class="wrap">
       <div class="res-wrap">
@@ -544,7 +870,7 @@ html[lang="zh"] body, html[lang="zh"] input, html[lang="zh"] select, html[lang="
           <dl id="sumList"></dl>
           <p class="small" data-i18n="sumWarn">Die Anfrage ist noch nicht gesendet. Tippen Sie auf WhatsApp oder SMS, damit sie beim Restaurant ankommt. Erst die Bestätigung des Restaurants gilt als Reservierung.</p>
           <div class="actions">
-            <a class="btn btn-primary" id="sendWa" href="#" target="_blank" rel="noopener" data-i18n="sendWa">Per WhatsApp senden</a>
+            <a class="btn btn-primary" id="sendWa" href="#" target="_blank" rel="noopener noreferrer" data-i18n="sendWa">Per WhatsApp senden</a>
             <a class="btn btn-solid" id="sendSms" href="#" data-i18n="sendSms">Per SMS senden</a>
             <button type="button" class="btn btn-line" id="sumCopy" data-i18n="sumCopy">Text kopieren</button>
             <button type="button" class="btn btn-line" id="sumEdit" data-i18n="sumEdit">Ändern</button>
@@ -555,6 +881,12 @@ html[lang="zh"] body, html[lang="zh"] input, html[lang="zh"] select, html[lang="
     </div>
   </section>
 
+
+
+  <!-- ================================================================== -->
+  <!-- SECTION CONTACT + MAP                                              -->
+  <!-- Drawn map, opening hours, phone, Google Maps buttons.              -->
+  <!-- ================================================================== -->
   <section id="contact">
     <div class="wrap">
       <h2 data-i18n="contactTitle">Kontakt und Anfahrt</h2>
@@ -581,8 +913,8 @@ html[lang="zh"] body, html[lang="zh"] input, html[lang="zh"] select, html[lang="
           <div class="mapbody">
             <div><strong>Matyar Mesopotamische Küche</strong><br>Breite Straße 35, 31319 Sehnde</div>
             <div class="btnrow">
-              <a class="btn btn-solid" id="mapOpen" href="#" target="_blank" rel="noopener" data-i18n="mapOpen">In Google Maps ansehen</a>
-              <a class="btn btn-line" id="mapRoute" href="#" target="_blank" rel="noopener" data-i18n="mapRoute">Route planen</a>
+              <a class="btn btn-solid" id="mapOpen" href="#" target="_blank" rel="noopener noreferrer" data-i18n="mapOpen">In Google Maps ansehen</a>
+              <a class="btn btn-line" id="mapRoute" href="#" target="_blank" rel="noopener noreferrer" data-i18n="mapRoute">Route planen</a>
             </div>
             <p class="small" data-i18n="mapNote">Google Maps öffnet sich in einem neuen Tab oder in Ihrer Karten-App.</p>
           </div>
@@ -606,11 +938,20 @@ html[lang="zh"] body, html[lang="zh"] input, html[lang="zh"] select, html[lang="
     </div>
   </section>
 
+
+
+  <!-- ================================================================== -->
+  <!-- SECTION QR CODE                                                    -->
+  <!-- Static QR code (inline SVG), target address shown below it.          -->
+  <!-- ================================================================== -->
   <section id="qr">
     <div class="wrap">
       <h2 data-i18n="qrTitle">QR-Code</h2>
       <div class="qrbox">
-        <div class="qrtile" id="qr-code"></div>
+        <div class="qrtile" id="qr-code">
+          <!-- Static QR code (no library, no external request). Target: https://mesopotamia-kueche-sehnde.github.io/?utm_source=website_qr&utm_medium=print -->
+          <svg role="img" aria-label="QR-Code zur Website" width="156" height="156" class="segno"><title>QR-Code zur Website</title><desc>https://mesopotamia-kueche-sehnde.github.io/?utm_source=website_qr&amp;utm_medium=print</desc><g transform="scale(4)"><path fill="#fff" d="M0 0h39v39h-39z"/><path class="qrline" stroke="#0b1b27" d="M1 1.5h7m3 0h4m3 0h3m1 0h1m1 0h1m2 0h2m2 0h7m-37 1h1m5 0h1m3 0h1m1 0h1m3 0h1m1 0h1m1 0h4m3 0h1m2 0h1m5 0h1m-37 1h1m1 0h3m1 0h1m2 0h4m1 0h1m2 0h2m1 0h1m1 0h1m3 0h1m3 0h1m1 0h3m1 0h1m-37 1h1m1 0h3m1 0h1m6 0h3m2 0h2m2 0h2m2 0h2m2 0h1m1 0h3m1 0h1m-37 1h1m1 0h3m1 0h1m3 0h1m1 0h1m2 0h1m1 0h2m1 0h1m2 0h1m1 0h4m1 0h1m1 0h3m1 0h1m-37 1h1m5 0h1m1 0h1m4 0h1m2 0h1m1 0h2m1 0h2m1 0h1m1 0h2m2 0h1m5 0h1m-37 1h7m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h7m-27 1h1m1 0h1m3 0h3m1 0h2m5 0h1m-28 1h1m2 0h1m1 0h2m1 0h1m1 0h3m1 0h1m1 0h1m1 0h1m1 0h2m1 0h4m1 0h2m1 0h1m-29 1h1m1 0h1m1 0h3m2 0h4m1 0h2m1 0h3m3 0h1m1 0h1m1 0h1m3 0h1m1 0h1m-37 1h2m1 0h2m1 0h2m1 0h1m2 0h1m1 0h1m2 0h1m1 0h1m2 0h1m1 0h2m2 0h2m3 0h4m-36 1h1m1 0h1m1 0h1m6 0h2m1 0h1m2 0h6m1 0h1m2 0h2m-28 1h1m2 0h2m1 0h3m2 0h1m2 0h2m1 0h4m1 0h2m3 0h2m2 0h1m1 0h2m-34 1h1m1 0h1m1 0h4m8 0h4m1 0h1m4 0h3m2 0h1m1 0h1m-37 1h5m1 0h1m1 0h3m2 0h1m2 0h2m5 0h1m1 0h1m4 0h3m1 0h3m-37 1h1m2 0h2m7 0h2m2 0h6m1 0h4m1 0h1m3 0h1m3 0h1m-33 1h4m2 0h6m1 0h1m1 0h4m4 0h5m1 0h3m-36 1h2m3 0h1m3 0h2m1 0h2m1 0h1m1 0h2m4 0h2m1 0h1m1 0h3m1 0h1m2 0h2m-36 1h1m1 0h1m2 0h1m3 0h1m2 0h2m1 0h1m1 0h1m1 0h1m5 0h1m2 0h3m1 0h4m-37 1h3m4 0h1m2 0h3m1 0h2m1 0h2m1 0h2m1 0h1m2 0h2m6 0h2m-36 1h3m1 0h4m3 0h1m2 0h1m1 0h1m4 0h1m1 0h6m1 0h1m1 0h2m1 0h1m-36 1h4m3 0h2m3 0h1m1 0h1m2 0h2m1 0h1m1 0h1m1 0h1m3 0h1m1 0h2m1 0h1m1 0h2m-37 1h1m2 0h1m2 0h1m2 0h2m1 0h2m4 0h3m1 0h1m2 0h2m3 0h1m5 0h1m-36 1h1m1 0h3m1 0h2m2 0h1m1 0h1m7 0h2m1 0h2m1 0h1m2 0h1m4 0h2m-36 1h1m1 0h4m2 0h2m1 0h2m3 0h1m1 0h2m4 0h1m3 0h3m1 0h1m1 0h1m-34 1h1m2 0h1m4 0h1m1 0h1m4 0h5m2 0h1m1 0h1m1 0h4m2 0h3m-37 1h1m1 0h1m1 0h1m1 0h1m1 0h1m2 0h1m2 0h1m1 0h2m2 0h4m5 0h4m1 0h1m1 0h1m-36 1h3m1 0h1m1 0h1m1 0h1m1 0h1m4 0h2m1 0h4m1 0h5m1 0h1m1 0h1m3 0h1m-37 1h3m2 0h3m1 0h1m2 0h1m1 0h2m1 0h1m1 0h5m2 0h1m1 0h5m1 0h1m1 0h1m-29 1h4m4 0h1m6 0h4m1 0h1m3 0h2m2 0h1m-37 1h7m2 0h2m1 0h1m4 0h2m1 0h2m5 0h2m1 0h1m1 0h2m1 0h2m-37 1h1m5 0h1m1 0h2m1 0h2m1 0h2m1 0h1m3 0h1m6 0h1m3 0h3m-35 1h1m1 0h3m1 0h1m5 0h2m2 0h1m2 0h1m1 0h1m3 0h2m1 0h6m1 0h1m-36 1h1m1 0h3m1 0h1m1 0h1m1 0h2m1 0h1m2 0h1m3 0h2m1 0h2m3 0h1m2 0h2m1 0h1m-35 1h1m1 0h3m1 0h1m3 0h3m3 0h1m1 0h2m2 0h1m2 0h1m1 0h2m2 0h3m1 0h2m-37 1h1m5 0h1m4 0h5m3 0h1m1 0h2m1 0h2m1 0h2m2 0h1m-32 1h7m1 0h1m2 0h3m1 0h1m1 0h1m1 0h3m2 0h2m1 0h3m3 0h4"/></g></svg>
+        </div>
         <div class="qrtext">
           <p data-i18n="qrText">Scannen Sie den Code mit der Handykamera, um diese Seite mit Adresse, Karte und Reservierung zu öffnen.</p>
           <p class="qrurl ltr" id="qrUrl"></p>
@@ -620,6 +961,12 @@ html[lang="zh"] body, html[lang="zh"] input, html[lang="zh"] select, html[lang="
   </section>
 </main>
 
+
+
+<!-- ================================================================== -->
+<!-- HIDDEN PAGE 1: STORY  "Unsere Küche"  (shown via #kueche)          -->
+<!-- Texts come from the T table (keys s1t, s1p ...).                   -->
+<!-- ================================================================== -->
 <section id='story' hidden>
   <div class='wrap legal'>
     <button type='button' class='btn btn-line' id='storyBack' data-i18n='storyBack'>Zurück zur Startseite</button>
@@ -650,9 +997,9 @@ html[lang="zh"] body, html[lang="zh"] input, html[lang="zh"] select, html[lang="
     <p data-i18n='s4p'>Viele dieser Grundzutaten gehören bis heute zur Küche der Region, etwa Gerste, Linsen, Kichererbsen, Datteln, Zwiebeln und Knoblauch. Der Name unseres Restaurants erinnert an diese lange Tradition.</p>
     <h3 data-i18n='storySrc'>Quellen</h3>
     <ul class='srclist'>
-      <li><a href='https://en.wikipedia.org/wiki/Yale_culinary_tablets' target='_blank' rel='noopener'>Yale culinary tablets (Wikipedia)</a></li>
-      <li><a href='https://en.wikipedia.org/wiki/Sumerian_cuisine' target='_blank' rel='noopener'>Sumerian cuisine (Wikipedia)</a></li>
-      <li><a href='https://www.historyofinformation.com/detail.php?id=2212' target='_blank' rel='noopener'>Cuneiform Cuisine: The Earliest Surviving Recipes (historyofinformation.com)</a></li>
+      <li><a href='https://en.wikipedia.org/wiki/Yale_culinary_tablets' target='_blank' rel='noopener noreferrer'>Yale culinary tablets (Wikipedia)</a></li>
+      <li><a href='https://en.wikipedia.org/wiki/Sumerian_cuisine' target='_blank' rel='noopener noreferrer'>Sumerian cuisine (Wikipedia)</a></li>
+      <li><a href='https://www.historyofinformation.com/detail.php?id=2212' target='_blank' rel='noopener noreferrer'>Cuneiform Cuisine: The Earliest Surviving Recipes (historyofinformation.com)</a></li>
       <li>Jean Bottéro, The Oldest Cuisine in the World: Cooking in Mesopotamia, University of Chicago Press, 2004</li>
     </ul>
   </div>
@@ -672,7 +1019,7 @@ html[lang="zh"] body, html[lang="zh"] input, html[lang="zh"] select, html[lang="
     <p><span class="todo">[TODO-FILL: Vor- und Nachname des Inhabers bzw. Geschäftsführers]</span></p>
     <h3>Kontakt</h3>
     <!-- TODO-FILL: E-Mail-Adresse -->
-    <p>Telefon: <span class="ltr"><bdi>+49 176 31500934</bdi></span><br>E-Mail: <span class="todo">[TODO-FILL: E-Mail-Adresse]</span></p>
+    <p>Telefon: <span class="ltr"><bdi>+49 176 31500934</bdi></span><br>E-Mail: <a href="#" class="mail-link" data-user="[TODO-FILL-NAME]" data-domain="[TODO-FILL-DOMAIN.de]"><span class="todo">[TODO-FILL: E-Mail-Adresse eintragen (data-user und data-domain)]</span></a></p>
     <h3>Registereintrag</h3>
     <!-- TODO-FILL: Registergericht und Nummer, nur falls eingetragen, sonst Abschnitt löschen -->
     <p>Registergericht: <span class="todo">[TODO-FILL: Amtsgericht, falls eingetragen]</span><br>Registernummer: <span class="todo">[TODO-FILL: HRB-Nummer, falls vorhanden]</span></p>
@@ -703,34 +1050,48 @@ html[lang="zh"] body, html[lang="zh"] input, html[lang="zh"] select, html[lang="
     <h2>Datenschutzerklärung</h2>
     <p>Stand: Dezember 2026. Diese Erklärung informiert Sie darüber, wie wir personenbezogene Daten beim Besuch dieser Website verarbeiten.</p>
     <h3>1. Verantwortlicher</h3>
-    <!-- TODO-FILL: Name, E-Mail -->
-    <p>Verantwortlich im Sinne der DSGVO ist:<br><span class="todo">[TODO-FILL: Vor- und Nachname des Inhabers bzw. Firma]</span><br>Matyar Mesopotamische Küche<br>Breite Straße 35, 31319 Sehnde<br>Telefon: <span class="ltr"><bdi>+49 176 31500934</bdi></span><br>E-Mail: <span class="todo">[TODO-FILL: E-Mail-Adresse]</span></p>
+    <!-- TODO-FILL: Name des Inhabers, E-Mail (siehe data-user / data-domain) -->
+    <p>Verantwortlich im Sinne der DSGVO ist:<br><span class="todo">[TODO-FILL: Vor- und Nachname des Inhabers bzw. Firma]</span><br>Matyar Mesopotamische Küche<br>Breite Straße 35, 31319 Sehnde<br>Telefon: <span class="ltr"><bdi>+49 176 31500934</bdi></span><br>E-Mail: <a href="#" class="mail-link" data-user="[TODO-FILL-NAME]" data-domain="[TODO-FILL-DOMAIN.de]"><span class="todo">[TODO-FILL: E-Mail-Adresse eintragen (data-user und data-domain)]</span></a></p>
+
     <h3>2. Hosting über GitHub Pages</h3>
-    <p>Diese Website wird über GitHub Pages bereitgestellt (GitHub, Inc., 88 Colin P. Kelly Jr. Street, San Francisco, CA 94107, USA, ein Unternehmen der Microsoft-Gruppe). Beim Aufruf verarbeitet der Hosting-Anbieter technisch notwendige Daten, insbesondere Ihre IP-Adresse, Datum und Uhrzeit, aufgerufene Seite, Browsertyp und Betriebssystem, in Server-Logfiles. Rechtsgrundlage ist Art. 6 Abs. 1 lit. f DSGVO (Interesse an einer sicheren und stabilen Bereitstellung der Website). Eine Übermittlung in die USA kann stattfinden; GitHub bzw. Microsoft stützen sich dafür auf die Standardvertragsklauseln der EU-Kommission und das EU-US Data Privacy Framework.</p>
-    <h3>3. Schriftarten (Google Fonts)</h3>
-    <p>Zur einheitlichen Darstellung laden wir Schriftarten von Google Fonts (Google Ireland Limited, Gordon House, Barrow Street, Dublin 4, Irland). Dabei wird Ihre IP-Adresse an Google-Server übertragen, die sich auch in den USA befinden können. Rechtsgrundlage ist Art. 6 Abs. 1 lit. f DSGVO.</p>
-    <!-- TODO-FILL: Besser Google Fonts lokal einbinden (Schriftdateien ins Repository legen), dann diesen Abschnitt löschen. -->
-    <h3>4. Externe Programmbibliothek (QR-Code)</h3>
-    <p>Für die Darstellung des QR-Codes wird eine Programmbibliothek vom Content Delivery Network cdnjs (Cloudflare, Inc., 101 Townsend St., San Francisco, CA 94107, USA) geladen. Dabei wird Ihre IP-Adresse an den Anbieter übertragen. Rechtsgrundlage ist Art. 6 Abs. 1 lit. f DSGVO.</p>
-    <h3>4a. Speisekarte aus Google Sheets</h3>
-    <p>Die Speisekarte (Gerichte, Preise, Zutaten, Allergene) wird beim Aufruf der Seite aus einer Google-Tabelle geladen (Google Ireland Limited, Gordon House, Barrow Street, Dublin 4, Irland). Dabei wird Ihre IP-Adresse an Google übertragen, die Server können sich auch in den USA befinden. Rechtsgrundlage ist Art. 6 Abs. 1 lit. f DSGVO (Interesse an einer stets aktuellen Speisekarte). Ihre Bestellangaben werden dabei nicht übertragen. Falls Google nicht erreichbar ist, wird eine gespeicherte Kopie der Speisekarte von dieser Website selbst (menu.json) und, falls vorhanden, aus dem lokalen Speicher Ihres Browsers geladen.</p>
-    <h3>5. Spracheinstellung im Browser</h3>
-    <p>Wenn Sie die Sprache wechseln, speichert Ihr Browser diese Auswahl lokal auf Ihrem Gerät (localStorage). Die Information verlässt Ihr Gerät nicht und dient nur dazu, die Seite beim nächsten Besuch in Ihrer Sprache anzuzeigen. Dies ist für den von Ihnen gewünschten Dienst erforderlich (§ 25 Abs. 2 Nr. 2 TDDDG).</p>
+    <p>Diese Website wird über GitHub Pages bereitgestellt (GitHub, Inc., 88 Colin P. Kelly Jr. Street, San Francisco, CA 94107, USA, ein Unternehmen der Microsoft-Gruppe). Beim Aufruf der Seite verarbeitet der Hosting-Anbieter technisch notwendige Daten in Server-Logfiles, insbesondere Ihre IP-Adresse, Datum und Uhrzeit, die aufgerufene Seite, die zuvor besuchte Seite (Referrer), Browsertyp und Betriebssystem. Die Verarbeitung dient der Auslieferung der Seite sowie der technischen Sicherheit und Stabilität. Rechtsgrundlage ist Art. 6 Abs. 1 lit. f DSGVO. Eine Übermittlung in die USA kann stattfinden; GitHub bzw. Microsoft stützen sich dafür auf die Standardvertragsklauseln der EU-Kommission und das EU-US Data Privacy Framework.</p>
+
+    <h3>3. Keine externen Schriftarten oder Skripte</h3>
+    <p>Schriftarten, Symbole, der QR-Code und die Speisekarte werden von dieser Website selbst ausgeliefert. Beim Aufruf werden keine Schriftarten, Skripte oder Karten von Google, Facebook oder anderen Drittanbietern nachgeladen. Es werden keine Werbe- oder Tracking-Pixel eingesetzt.</p>
+
+    <h3>4. Reichweitenmessung ohne Cookies</h3>
+    <!-- TODO-FILL: Nur ausfüllen/behalten, wenn Sie die Analyse im <head> aktivieren. Sonst diesen Abschnitt löschen. -->
+    <p>Wir nutzen <span class="todo">[TODO-FILL: Plausible Analytics / Umami]</span> (Anbieter: <span class="todo">[TODO-FILL: Anbieter, Anschrift, Serverstandort]</span>), um zu verstehen, wie unsere Website genutzt wird. Der Dienst arbeitet ohne Cookies, speichert keine Informationen auf Ihrem Endgerät und erstellt keine Profile über mehrere Websites hinweg. Es findet kein seitenübergreifendes Tracking und keine Werbenutzung statt. Erfasst werden nur anonymisierte Messwerte, zum Beispiel aufgerufene Seiten, ungefähre Herkunft (Land), Gerätetyp, Referrer und Klicks auf Telefon, Anfahrt, Speisekarte oder Reservierung. IP-Adressen werden nicht im Klartext gespeichert. Wenn Sie über einen QR-Code oder Link mit den Parametern „utm_source“ und „utm_medium“ kommen, wird auch diese Herkunft gezählt. Rechtsgrundlage ist Art. 6 Abs. 1 lit. f DSGVO (Interesse an der Verbesserung unseres Angebots).</p>
+
+    <h3>5. Spracheinstellung und Speisekarte im Browser</h3>
+    <p>Wenn Sie die Sprache wechseln, speichert Ihr Browser diese Auswahl lokal auf Ihrem Gerät (localStorage). Außerdem kann der Browser eine Kopie der Speisekarte lokal speichern, damit sie auch bei schlechter Verbindung angezeigt wird. Diese Informationen verlassen Ihr Gerät nicht und enthalten keine personenbezogenen Daten. Sie sind für den von Ihnen gewünschten Dienst erforderlich (§ 25 Abs. 2 Nr. 2 TDDDG).</p>
+
     <h3>6. Reservierung und Bestellung</h3>
     <p>Die Formulare für Tischreservierung und Abholbestellung senden keine Daten an einen Server dieser Website. Ihre Angaben (Name, Telefonnummer, Datum, Uhrzeit, Personenzahl, bestellte Gerichte, Hinweise) werden im Browser zu einem Nachrichtentext zusammengestellt. Erst wenn Sie selbst auf „Per WhatsApp senden“ oder „Per SMS senden“ tippen, öffnet sich Ihre App, und Sie versenden die Nachricht an das Restaurant. Wir verwenden die Angaben ausschließlich, um Ihre Reservierung bzw. Bestellung zu bearbeiten. Rechtsgrundlage ist Art. 6 Abs. 1 lit. b DSGVO. Bei Versand über WhatsApp gelten zusätzlich die Datenschutzbestimmungen von WhatsApp (WhatsApp Ireland Limited, Dublin, Irland), bei SMS die Ihres Mobilfunkanbieters.</p>
+
     <h3>7. Externe Links</h3>
-    <p>Diese Website enthält Links zu Google Maps und Google-Bewertungen (Google Ireland Limited) sowie zu Lieferando (Just Eat Takeaway.com). Erst wenn Sie einen Link anklicken, werden Daten an den jeweiligen Anbieter übertragen. Auf die dortige Datenverarbeitung haben wir keinen Einfluss; es gelten die Datenschutzerklärungen der Anbieter. Die Kartenskizze auf dieser Seite ist eine eigene Grafik und lädt keine Daten von Google.</p>
+    <p>Diese Website enthält Links zu externen Diensten, zum Beispiel Google Maps und Google-Bewertungen (Google Ireland Limited), WhatsApp (WhatsApp Ireland Limited), Lieferando (Just Eat Takeaway.com) sowie gegebenenfalls Social-Media-Profile wie Instagram oder Facebook (Meta Platforms Ireland Limited). Mit dem Anklicken eines Links verlassen Sie diese Website. Erst dann werden Daten (zum Beispiel Ihre IP-Adresse) an den jeweiligen Anbieter übertragen. Auf die dortige Datenverarbeitung haben wir keinen Einfluss; es gelten die Datenschutzerklärungen der Anbieter. Karten werden nicht eingebettet. Die Kartenskizze auf dieser Seite ist eine eigene Grafik. Die Links zu externen Seiten werden mit „noopener noreferrer“ geöffnet, sodass keine Referrer-Information an die Zielseite übergeben wird.</p>
+
     <h3>8. Kontaktaufnahme</h3>
     <p>Wenn Sie uns per Telefon, E-Mail, WhatsApp oder SMS kontaktieren, verarbeiten wir Ihre Angaben zur Bearbeitung der Anfrage. Rechtsgrundlage ist Art. 6 Abs. 1 lit. b oder lit. f DSGVO. Wir löschen die Daten, sobald sie für den Zweck nicht mehr erforderlich sind und keine gesetzlichen Aufbewahrungspflichten bestehen.</p>
+
     <h3>9. Ihre Rechte</h3>
     <p>Sie haben das Recht auf Auskunft (Art. 15 DSGVO), Berichtigung (Art. 16), Löschung (Art. 17), Einschränkung der Verarbeitung (Art. 18), Datenübertragbarkeit (Art. 20) und Widerspruch (Art. 21 DSGVO). Eine erteilte Einwilligung können Sie jederzeit mit Wirkung für die Zukunft widerrufen. Wenden Sie sich dazu an die oben genannte Kontaktadresse.</p>
+
     <h3>10. Beschwerderecht</h3>
     <p>Sie haben das Recht, sich bei einer Datenschutz-Aufsichtsbehörde zu beschweren. Zuständig ist in Niedersachsen: Die Landesbeauftragte für den Datenschutz Niedersachsen, Prinzenstraße 5, 30159 Hannover.</p>
+
     <h3>11. Änderungen</h3>
     <p>Wir passen diese Erklärung an, wenn sich die Website oder die Rechtslage ändert. Es gilt die jeweils hier veröffentlichte Fassung.</p>
   </div>
 </section>
 
+
+
+<!-- ================================================================== -->
+<!-- FOOTER                                                             -->
+<!-- Address, phone and links to Impressum and Datenschutz.             -->
+<!-- ================================================================== -->
 <footer>
   <div class="wrap">
     <strong>Matyar Mesopotamische Küche</strong>
@@ -739,12 +1100,28 @@ html[lang="zh"] body, html[lang="zh"] input, html[lang="zh"] select, html[lang="
   </div>
 </footer>
 
+
+
+<!-- SHARE TOAST: "Link kopiert!" when the share menu is not available -->
+<div class="toast" id="shareToast" role="status" hidden><span id="shareToastText" data-i18n="shareDone">Link kopiert!</span></div>
+
+
+<!-- ================================================================== -->
+<!-- CALL TOAST                                                         -->
+<!-- Small pop-up that shows the phone number if the phone app does not open. -->
+<!-- ================================================================== -->
 <div class="toast" id="callToast" role="status" hidden>
   <span data-i18n="callToast">Anruf startet nicht? Nummer:</span>
   <span class="ltr"><bdi>+49 176 31500934</bdi></span>
   <button type="button" class="copy" id="toastCopy" data-i18n="copy">Kopieren</button>
 </div>
 
+
+
+<!-- ================================================================== -->
+<!-- BOTTOM ACTION BAR (phones only)                                    -->
+<!-- Call / Order / Reserve, always visible at the bottom.              -->
+<!-- ================================================================== -->
 <nav class="bar view-main" aria-label="Schnellaktionen">
   <div class="in">
     <a class="btn btn-line" href="tel:+4917631500934" data-i18n="barCall">Anrufen</a>
@@ -753,8 +1130,19 @@ html[lang="zh"] body, html[lang="zh"] input, html[lang="zh"] select, html[lang="
   </div>
 </nav>
 
-<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+
+
+<!-- ================================================================== -->
+<!-- PART 3 / SCRIPT  -  ALL BEHAVIOUR                                  -->
+<!-- No external scripts are loaded. Only our own code runs here.     -->
+<!-- ================================================================== -->
 <script>
+
+/* ================================================================== */
+/* 3.1  CONSTANTS  (edit phone numbers and links here)                */
+/* PHONE_*  = restaurant number (call link, SMS)                      */
+/* WA_NUMBER = WhatsApp number without + and spaces                   */
+/* ================================================================== */
 (function () {
   var PHONE_DISPLAY = "+49 176 31500934";
   var PHONE_E164 = "+4917631500934";
@@ -762,6 +1150,7 @@ html[lang="zh"] body, html[lang="zh"] input, html[lang="zh"] select, html[lang="
   var ADDRESS = "Mesopotamia Küche Sehnde, Breite Straße 35, 31319 Sehnde";
   var PLACE_ID = "ChIJszYC8jEHsEcR97eXkSGQYMA";
 
+  /* 3.1b OUTSIDE LINKS  (Lieferando, Google Maps, reviews) */
   /* All outside links in one place, easy to change later. */
   var LINKS = {
     mapsView: "https://www.google.com/maps/search/?api=1&query=" + encodeURIComponent(ADDRESS) + "&query_place_id=" + PLACE_ID,
@@ -772,7 +1161,16 @@ html[lang="zh"] body, html[lang="zh"] input, html[lang="zh"] select, html[lang="
     writeReview: "https://search.google.com/local/writereview?placeid=" + PLACE_ID
   };
 
+
+
+  /* ================================================================== */
+  /* 3.2  UI TEXTS IN 5 LANGUAGES                                       */
+  /* T.de / T.en / T.tr / T.ar (+ T.zh below). Key = name used in       */
+  /* data-i18n="key" in the HTML. To change a text: find the key,       */
+  /* change it in each language.                                        */
+  /* ================================================================== */
   var T = {
+    /* German (default) */
     de: {
       nHome: "Start", nOrder: "Bestellen", nMenu: "Speisekarte", nAbout: "Über uns", nReserve: "Reservieren", nContact: "Kontakt",
       
@@ -796,7 +1194,7 @@ html[lang="zh"] body, html[lang="zh"] input, html[lang="zh"] select, html[lang="
       sumWarn: "Die Anfrage ist noch nicht gesendet. Tippen Sie auf WhatsApp oder SMS, damit sie beim Restaurant ankommt. Erst die Bestätigung des Restaurants gilt als Reservierung.",
       sendWa: "Per WhatsApp senden", sendSms: "Per SMS senden", sumCopy: "Text kopieren", sumEdit: "Ändern", sumTo: "Nummer des Restaurants:",
       kName: "Name", kPhone: "Telefon", kDate: "Datum", kTime: "Uhrzeit", kGuests: "Personen", kNotes: "Hinweis",
-      contactTitle: "Kontakt und Anfahrt", mapOpen: "In Google Maps ansehen", mapRoute: "Route planen",
+      contactTitle: "Kontakt und Anfahrt", mapOpen: "In Google Maps ansehen", mapRoute: "Route auf Google Maps öffnen",
       mapNote: "Google Maps öffnet sich in einem neuen Tab oder in Ihrer Karten-App.",
       qrTitle: "QR-Code", qrText: "Scannen Sie den Code mit der Handykamera, um diese Seite mit Adresse, Karte und Reservierung zu öffnen.",
       legalPriv: "Datenschutz",
@@ -805,6 +1203,7 @@ html[lang="zh"] body, html[lang="zh"] input, html[lang="zh"] select, html[lang="
       nReviews: "Bewertungen", revTitle: "Bewertungen", revIntro: "Das sagen unsere Gäste auf Google.", revTopicsLabel: "Gäste loben", tpAuth: "authentisch", tpTasty: "lecker", tpVaried: "vielfältig", tpFriendly: "freundlich", revRead: "Alle Bewertungen lesen", revWrite: "Bewertung schreiben",
       callToast: "Anruf startet nicht? Nummer:", barCall: "Anrufen", barOrder: "Bestellen", barReserve: "Reservieren"
     },
+    /* English */
     en: {
       nHome: "Home", nOrder: "Order", nMenu: "Menu", nAbout: "About", nReserve: "Reserve", nContact: "Contact",
       
@@ -837,6 +1236,7 @@ html[lang="zh"] body, html[lang="zh"] input, html[lang="zh"] select, html[lang="
       nReviews: "Reviews", revTitle: "Reviews", revIntro: "What our guests say on Google.", revTopicsLabel: "Guests praise", tpAuth: "authentic", tpTasty: "tasty", tpVaried: "varied", tpFriendly: "friendly", revRead: "Read all reviews", revWrite: "Write a review",
       callToast: "Call did not start? Number:", barCall: "Call", barOrder: "Order", barReserve: "Reserve"
     },
+    /* Turkish */
     tr: {
       nHome: "Ana sayfa", nOrder: "Sipariş", nMenu: "Menü", nAbout: "Hakkımızda", nReserve: "Rezervasyon", nContact: "İletişim",
       
@@ -869,6 +1269,7 @@ html[lang="zh"] body, html[lang="zh"] input, html[lang="zh"] select, html[lang="
       nReviews: "Yorumlar", revTitle: "Yorumlar", revIntro: "Misafirlerimiz Google'da ne diyor?", revTopicsLabel: "Misafirler şunları övüyor", tpAuth: "otantik", tpTasty: "lezzetli", tpVaried: "çeşitli", tpFriendly: "güler yüzlü", revRead: "Tüm yorumları oku", revWrite: "Yorum yaz",
       callToast: "Arama başlamadı mı? Numara:", barCall: "Ara", barOrder: "Sipariş", barReserve: "Rezervasyon"
     },
+    /* Arabic (page switches to right-to-left) */
     ar: {
       nHome: "الرئيسية", nOrder: "اطلب", nMenu: "القائمة", nAbout: "من نحن", nReserve: "احجز", nContact: "اتصل بنا",
       
@@ -903,6 +1304,21 @@ html[lang="zh"] body, html[lang="zh"] input, html[lang="zh"] select, html[lang="
     }
   };
 
+
+
+  /* ================================================================== */
+  /* 3.2b  EXTRA TEXTS: quick actions, share button                      */
+  /* ================================================================== */
+  Object.assign(T.de, { qaCall: "Anrufen", qaRoute: "Route", qaMenu: "Speisekarte", qaReserve: "Reservieren", qaWhatsApp: "WhatsApp", share: "Teilen", shareDone: "Link kopiert!", shareText: "Matyar Mesopotamische Küche in Sehnde" });
+  Object.assign(T.en, { qaCall: "Call", qaRoute: "Directions", qaMenu: "Menu", qaReserve: "Reserve", qaWhatsApp: "WhatsApp", share: "Share", shareDone: "Link copied!", shareText: "Matyar Mesopotamian Cuisine in Sehnde", mapRoute: "Open route in Google Maps" });
+  Object.assign(T.tr, { qaCall: "Ara", qaRoute: "Yol tarifi", qaMenu: "Menü", qaReserve: "Rezervasyon", qaWhatsApp: "WhatsApp", share: "Paylaş", shareDone: "Bağlantı kopyalandı!", shareText: "Sehnde'deki Matyar Mezopotamya Mutfağı", mapRoute: "Rotayı Google Maps'te aç" });
+  Object.assign(T.ar, { qaCall: "اتصل", qaRoute: "الاتجاهات", qaMenu: "القائمة", qaReserve: "احجز", qaWhatsApp: "واتساب", share: "مشاركة", shareDone: "تم نسخ الرابط!", shareText: "مطعم Matyar للمطبخ الميزوبوتامي في Sehnde", mapRoute: "افتح الطريق في خرائط Google" });
+
+
+  /* ================================================================== */
+  /* Chinese: starts as a copy of English, then Chinese texts overwrite it. */
+  /* Keys without a Chinese text (e.g. story page) stay English.        */
+  /* ================================================================== */
   T.zh = Object.assign({}, T.en, {
     nHome: "首页", nOrder: "订餐", nMenu: "菜单", nAbout: "关于我们", nReserve: "订座", nContact: "联系我们", nShop: "自取下单", nReviews: "评价", nStory: "我们的美食",
     lead: "位于森德市中心的东方美食。可堂食、外带或外送。", reserve: "预订餐桌", orderNow: "在线订餐",
@@ -926,7 +1342,15 @@ html[lang="zh"] body, html[lang="zh"] input, html[lang="zh"] select, html[lang="
     revTitle: "评价", revIntro: "客人在谷歌上的评价。", revRead: "查看全部评价", revWrite: "写评价",
     callToast: "电话没有拨出？号码：", barCall: "致电", barOrder: "订餐", barReserve: "订座"
   });
+  Object.assign(T.zh, { qaCall: "致电", qaRoute: "路线", qaMenu: "菜单", qaReserve: "订座", qaWhatsApp: "WhatsApp", share: "分享", shareDone: "链接已复制！", shareText: "森德市 Matyar 美索不达米亚餐厅", mapRoute: "在谷歌地图中打开路线" });
 
+
+
+  /* ================================================================== */
+  /* 3.3  LANGUAGE SWITCH + SMALL HELPERS                               */
+  /* LANGS = allowed languages. detectLang() picks stored / browser language. */
+  /* setLang() swaps all data-i18n texts and rebuilds forms and menu.   */
+  /* ================================================================== */
   var LANGS = ["de", "en", "tr", "ar", "zh"];
   var lang = "de";
   var lastSummary = null;
@@ -971,6 +1395,7 @@ html[lang="zh"] body, html[lang="zh"] input, html[lang="zh"] select, html[lang="
     if (lastSummary && !$("summary").hidden) renderSummary();
   }
 
+  /* buildGuests(): 1-12 guests list */
   function buildGuests() {
     var sel = $("fGuests");
     var cur = sel.value || "2";
@@ -983,6 +1408,7 @@ html[lang="zh"] body, html[lang="zh"] input, html[lang="zh"] select, html[lang="
     sel.value = cur;
   }
 
+  /* buildTimes(): reservation times every 30 min */
   function buildTimes() {
     var sel = $("fTime");
     var cur = sel.value;
@@ -1012,6 +1438,7 @@ html[lang="zh"] body, html[lang="zh"] input, html[lang="zh"] select, html[lang="
   }
   function fail(k, msg) { $("e" + k).textContent = msg; $("f" + k).setAttribute("aria-invalid", "true"); }
 
+  /* messageText(): the reservation message (always German) */
   function messageText(s) {
     /* The restaurant reads German, so the request text is always German. */
     var lines = [
@@ -1023,6 +1450,7 @@ html[lang="zh"] body, html[lang="zh"] input, html[lang="zh"] select, html[lang="
     return lines.join("\n");
   }
 
+  /* renderSummary(): review screen of the reservation */
   function renderSummary() {
     var s = lastSummary, t = T[lang];
     var dl = $("sumList");
@@ -1039,6 +1467,7 @@ html[lang="zh"] body, html[lang="zh"] input, html[lang="zh"] select, html[lang="
     $("sendSms").href = "sms:" + PHONE_E164 + "?&body=" + encodeURIComponent(text);
   }
 
+  /* copyText(): copy to clipboard (with fallback for old phones) */
   function copyText(text, btn, okLabel, baseLabel) {
     function done() { btn.textContent = okLabel; setTimeout(function () { btn.textContent = baseLabel(); }, 1600); }
     function fallback() {
@@ -1053,6 +1482,7 @@ html[lang="zh"] body, html[lang="zh"] input, html[lang="zh"] select, html[lang="
     else fallback();
   }
 
+  /* go(): smooth scroll to a section */
   function go(id) {
     var el = $(id);
     if (!el) return;
@@ -1060,6 +1490,11 @@ html[lang="zh"] body, html[lang="zh"] input, html[lang="zh"] select, html[lang="
     else el.scrollIntoView({ behavior: "smooth", block: "start" });
   }
 
+
+
+  /* ================================================================== */
+  /* 3.4  START-UP + RESERVATION FORM  (see also resForm submit below)  */
+  /* ================================================================== */
   /* init */
   var d = $("fDate");
   d.min = todayIso();
@@ -1073,6 +1508,8 @@ html[lang="zh"] body, html[lang="zh"] input, html[lang="zh"] select, html[lang="
   $("lnkReviewsWrite").href = LINKS.writeReview;
   $("lnkLieferando").href = LINKS.lieferando;
   $("lnkLieferandoPickup").href = LINKS.lieferandoPickup;
+  $("qaRoute").href = LINKS.mapsRoute;
+  $("qaWhatsApp").href = "https://wa.me/" + WA_NUMBER + "?text=" + encodeURIComponent("Hallo Matyar, ich habe eine Frage.");
 
 
   var langBtns = document.querySelectorAll(".langs button");
@@ -1088,6 +1525,14 @@ html[lang="zh"] body, html[lang="zh"] input, html[lang="zh"] select, html[lang="
   $("copyPhone").addEventListener("click", function () {
     copyText(PHONE_DISPLAY, this, T[lang].copied, function () { return T[lang].copy; });
   });
+
+
+  /* ================================================================== */
+  /* 3.5  GOOGLE SHEET MENU  +  3.6 DIRECT ORDER                        */
+  /* Data flow: load sheet -> DATA -> shopModel() -> buildMenuViews() (screen) */
+  /*                                          -> cartItems() -> orderText() (message) */
+  /* DATA first holds a built-in copy of the menu (fallback).           */
+  /* ================================================================== */
   /* ---- digital menu from Google Sheet + direct pickup order ---- */
   /* Sheet must be shared as "Anyone with the link". Tabs: Menu, Settings, Allergens_Ref, Categories. */
   var SHEET_ID = '1wFG8QbyTU3FbbpjSoPQS5zI1LC61aLTNDKVOEe6ho40';
@@ -1115,12 +1560,17 @@ html[lang="zh"] body, html[lang="zh"] input, html[lang="zh"] select, html[lang="
     ar: { stale: "ملاحظة: تعذّر تحميل القائمة مباشرة (آخر تحديث: {date}). قد تختلف الأسعار والعروض. عند الشك يرجى الاتصال بنا.", ingr: 'المكونات', portion: 'الحصة', allerg: 'مسببات الحساسية', legendTitle: 'مسببات الحساسية والرموز', legendNote: 'إذا كانت لديك حساسية أو عدم تحمل، يرجى إخبارنا قبل الطلب.', menuIntro: 'جميع الأسعار باليورو. مسببات الحساسية مشار إليها بحروف، وشرحها في الأسفل.', vegan: 'نباتي صرف', vegetarisch: 'نباتي', daily: 'طبق اليوم', only: 'فقط ', midday: 'خصم الغداء', direct: 'الطلب المباشر', instead: 'بدلاً من', pickupPrice: 'سعر الاستلام', noMenu: 'تعذّر تحميل القائمة حالياً. يرجى الاتصال بنا.', unavailToday: 'غير متوفر اليوم', season: { christmas: 'عيد الميلاد', easter: 'عيد الفصح', ramadan: 'رمضان', summer: 'الصيف', winter: 'الشتاء', spring: 'الربيع', autumn: 'الخريف' } },
     zh: { stale: "提示：菜单无法实时加载（更新于 {date}），价格和优惠可能有出入，如有疑问请致电我们。", ingr: '配料', portion: '分量', allerg: '过敏原', legendTitle: '过敏原说明', legendNote: '如有过敏或不耐受，请在点餐前告知我们。', menuIntro: '价格均以欧元计。过敏原以字母标注，说明见下方。', vegan: '纯素', vegetarisch: '素食', daily: '今日特选', only: '仅限', midday: '午市优惠', direct: '直接下单', instead: '原价', pickupPrice: '自取价', noMenu: '暂时无法加载菜单，请致电我们。', unavailToday: '今日不供应', season: { christmas: '圣诞节', easter: '复活节', ramadan: '斋月', summer: '夏季', winter: '冬季', spring: '春季', autumn: '秋季' } }
   };
+  /* u(k): UI text of the menu part in the current language */
   function u(k) { return (U[lang] && U[lang][k] !== undefined) ? U[lang][k] : U.en[k]; }
 
+  /* esc(): makes text safe before it is put into HTML */
   function esc(s) { return String(s == null ? '' : s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;'); }
+  /* money(): 15.5 -> "15,50 €" */
   function money(n) { return n.toFixed(2).replace('.', ',') + ' €'; }
   function pad2(n) { return String(n).padStart(2, '0'); }
+  /* isYes(): Sheet cell is x / yes / ja / true / 1 */
   function isYes(v) { return /^\s*(x|yes|ja|y|true|1)\s*$/i.test(String(v == null ? '' : v)); }
+  /* num(): reads prices like "15,50 €" or "15.50" as a number */
   function num(v) {
     var s = String(v == null ? '' : v).replace(/[^\d.,-]/g, '');
     if (s.indexOf(',') > -1 && s.indexOf('.') > -1) {
@@ -1128,17 +1578,20 @@ html[lang="zh"] body, html[lang="zh"] input, html[lang="zh"] select, html[lang="
     } else if (s.indexOf(',') > -1) s = s.replace(',', '.');
     return parseFloat(s) || 0;
   }
+  /* isoDate(): reads a date from the Sheet as YYYY-MM-DD */
   function isoDate(v) {
     var s = String(v || ''), m;
     if ((m = s.match(/(\d{4})-(\d{1,2})-(\d{1,2})/))) return m[1] + '-' + pad2(m[2]) + '-' + pad2(m[3]);
     if ((m = s.match(/(\d{1,2})\.(\d{1,2})\.(\d{4})/))) return m[3] + '-' + pad2(m[2]) + '-' + pad2(m[1]);
     return '';
   }
+  /* loc(): picks the text in the current language (fallback EN, then DE) */
   function loc(row, map, l, noFallback) {
     var v = String(row[map[l]] || '').trim();
     if (v || noFallback) return v;
     return String(row[map.en] || row[map.de] || '').trim();
   }
+  /* parseCSV(): turns downloaded Sheet text (CSV) into rows */
   function parseCSV(text) {
     var rows = [], row = [], cur = '', q = false, i, c;
     for (i = 0; i < text.length; i++) {
@@ -1153,11 +1606,13 @@ html[lang="zh"] body, html[lang="zh"] input, html[lang="zh"] select, html[lang="
     if (cur !== '' || row.length) { row.push(cur); rows.push(row); }
     return rows;
   }
+  /* toObjects(): first row = column names -> one object per dish */
   function toObjects(rows) {
     if (!rows.length) return [];
     var head = rows[0].map(function (h) { return h.trim(); });
     return rows.slice(1).map(function (r) { var o = {}; head.forEach(function (h, i) { if (h) o[h] = (r[i] || '').trim(); }); return o; });
   }
+  /* fetchTab(): downloads ONE tab of the Google Sheet (8 s time limit) */
   function fetchTab(name) {
     var url = 'https://docs.google.com/spreadsheets/d/' + SHEET_ID + '/gviz/tq?tqx=out:csv&sheet=' + encodeURIComponent(name);
     var ctl = window.AbortController ? new AbortController() : null;
@@ -1170,12 +1625,38 @@ html[lang="zh"] body, html[lang="zh"] input, html[lang="zh"] select, html[lang="
   }
   /* Loading order: live Google Sheet -> menu.json in the repo (synced by GitHub Action) -> copy saved in this browser -> built-in snapshot. */
   var MENU_STAMP = { source: 'builtin', time: '2026-12-22T12:00:00Z' };
+  /* tolerate small spelling differences in column and setting names (case, spaces, underscores) */
+  var EXPECT = {
+    menu: ["ID", "Category", "Meal_DE", "Meal_EN", "Meal_TR", "Meal_AR", "Meal_ZH", "Price", "Midday_Discount", "Direct_Order_Discount", "Daily_Special", "Season", "Valid_From", "Valid_Until", "Dietary", "Allergen_Codes", "Zutaten_Allergene_DE", "Ingredients_Allergens_EN", "Ingredients_Allergens_TR", "Ingredients_Allergens_AR", "Ingredients_Allergens_ZH", "Portion_Size", "Prep_Note", "Prep_Note_TR", "Prep_Note_AR", "Prep_Note_ZH", "Photo_Filename", "Available"],
+    categories: ['Sort_Order', 'Category', 'Active', 'Category_EN', 'Category_TR', 'Category_AR', 'Category_ZH'],
+    allergens: ['Code', 'German Name', 'English Name', 'Turkish Name', 'Arabic Name', 'Chinese Name'],
+    settings: ["Midday_Percent", "Midday_Hours", "Midday_Days", "Direct_Order_Percent", "Direct_Order_Scope", "Allow_Stacking", "Round_Step", "Happy_Hour_Percent", "Happy_Hour_Hours", "Announcement_Banner", "GitHub_Images_Base_URL"]
+  };
+  function nk(k) { return String(k).toLowerCase().replace(/[^a-z0-9]/g, ''); }
+  function canonObj(o, list) {
+    var map = {}, out = {};
+    list.forEach(function (k) { map[nk(k)] = k; });
+    Object.keys(o).forEach(function (k) { out[map[nk(k)] || k] = o[k]; });
+    return out;
+  }
+  /* canonData(): fixes small spelling differences in column names */
+  function canonData(d) {
+    return {
+      menu: d.menu.map(function (r) { return canonObj(r, EXPECT.menu.concat(['Prep_Note_EN'])); }),
+      categories: d.categories.map(function (r) { return canonObj(r, EXPECT.categories); }),
+      allergens: d.allergens.map(function (r) { return canonObj(r, EXPECT.allergens); }),
+      settings: canonObj(d.settings, EXPECT.settings)
+    };
+  }
+  /* validData(): checks that loaded data is complete */
   function validData(d) { return d && d.menu && d.menu.length && d.settings && d.allergens && d.categories; }
+  /* applyData(): makes loaded data the current one and redraws menu + cart */
   function applyData(d, source, time) {
-    DATA = { menu: d.menu, settings: d.settings, allergens: d.allergens, categories: d.categories };
+    DATA = canonData(d);
     MENU_STAMP = { source: source, time: time || '' };
     buildMenuViews(); renderCart();
   }
+  /* fromRows(): builds DATA from the 4 downloaded tabs */
   function fromRows(r) {
     var menu = toObjects(r[0]).filter(function (m) { return m.ID && m.Meal_DE; });
     if (!menu.length) return null;
@@ -1186,37 +1667,53 @@ html[lang="zh"] body, html[lang="zh"] input, html[lang="zh"] select, html[lang="
     var d = { menu: menu, settings: st, allergens: al, categories: ct };
     return (Object.keys(st).length && al.length >= 14 && ct.length) ? d : null;
   }
+  /* loadSheet(): ORDER = browser copy (shown at once) -> menu.json from THIS site -> built-in copy.
+     The live Google Sheet is NOT contacted by default (GDPR: no unconsented third-party request).
+     The GitHub Action keeps menu.json in sync with the Sheet every 30 minutes.
+     To read the Sheet directly again, set LIVE_SHEET to true (then add it to the Datenschutz text). */
+  var LIVE_SHEET = false;
+  var loadDone = false;
+  function loadFromFile() {
+    return fetch('menu.json', { cache: 'no-cache' }).then(function (r) { if (!r.ok) throw new Error('no menu.json'); return r.json(); })
+      .then(function (d) {
+        if (!validData(d)) throw new Error('bad menu.json');
+        try { localStorage.setItem('mk-menu', JSON.stringify({ time: d.updated || '', data: d })); } catch (e) {}
+        applyData(d, 'file', d.updated);
+      });
+  }
   function loadSheet() {
     var cached = null;
     try { cached = JSON.parse(localStorage.getItem('mk-menu') || 'null'); } catch (e) {}
     if (cached && validData(cached.data)) applyData(cached.data, 'cache', cached.time);
-    if (!window.fetch) return;
-    Promise.all([fetchTab(SHEET_TABS.menu), fetchTab(SHEET_TABS.settings), fetchTab(SHEET_TABS.allergens), fetchTab(SHEET_TABS.categories)])
-      .then(function (r) {
-        var d = fromRows(r);
-        if (!d) throw new Error('sheet incomplete');
-        var now = new Date().toISOString();
-        try { localStorage.setItem('mk-menu', JSON.stringify({ time: now, data: d })); } catch (e) {}
-        applyData(d, 'live', now);
-      })
-      .catch(function () {
-        fetch('menu.json', { cache: 'no-cache' }).then(function (r) { if (!r.ok) throw new Error('no menu.json'); return r.json(); })
-          .then(function (d) { if (!validData(d)) throw new Error('bad menu.json'); applyData(d, 'file', d.updated); })
-          .catch(function () { buildMenuViews(); });
-      });
+    function done() { loadDone = true; buildMenuViews(); }
+    if (!window.fetch) { done(); return; }
+    var first = LIVE_SHEET
+      ? Promise.all([fetchTab(SHEET_TABS.menu), fetchTab(SHEET_TABS.settings), fetchTab(SHEET_TABS.allergens), fetchTab(SHEET_TABS.categories)])
+          .then(function (r) {
+            var d = fromRows(r);
+            if (!d) throw new Error('sheet incomplete');
+            var now = new Date().toISOString();
+            try { localStorage.setItem('mk-menu', JSON.stringify({ time: now, data: d })); } catch (e) {}
+            applyData(d, 'live', now);
+          })
+      : Promise.reject(new Error('live sheet off'));
+    first.catch(function () { return loadFromFile(); }).then(done, done);
   }
+  /* staleNotice(): "menu not live, status dd.mm.yyyy" notice text (only if menu.json could not be loaded) */
   function staleNotice() {
-    if (MENU_STAMP.source === 'live') return '';
+    if (!loadDone || MENU_STAMP.source === 'live' || MENU_STAMP.source === 'file') return '';
     var t = MENU_STAMP.time ? new Date(MENU_STAMP.time) : null;
     var when = t && !isNaN(t) ? pad2(t.getDate()) + '.' + pad2(t.getMonth() + 1) + '.' + t.getFullYear() + ' ' + pad2(t.getHours()) + ':' + pad2(t.getMinutes()) : '';
     return u('stale').replace('{date}', when);
   }
 
   /* ---- menu model ---- */
+  /* weekdaysOf(): weekdays written in Daily_Special */
   function weekdaysOf(it) {
     var m = String(it.special || '').toLowerCase().match(/\b(sun|mon|tue|wed|thu|fri|sat)/g);
     return m && m.length ? m : null;
   }
+  /* dayAllowed(): is today inside "Mon-Fri" / "Mon, Wed" ? */
   function dayAllowed(spec, dow) {
     var s = String(spec || '').toLowerCase().replace(/\s/g, ''), parts = s.split(/[,;]/), ok = false;
     parts.forEach(function (p) {
@@ -1229,12 +1726,14 @@ html[lang="zh"] body, html[lang="zh"] input, html[lang="zh"] select, html[lang="
     });
     return ok;
   }
+  /* inWindow(): is a time inside "11:30-15:00" ? */
   function inWindow(spec, hhmm) {
     var m = String(spec || '').match(/(\d{1,2}):(\d{2})\s*-\s*(\d{1,2}):(\d{2})/);
     if (!m || !hhmm) return false;
     var t = Number(hhmm.split(':')[0]) * 60 + Number(hhmm.split(':')[1]);
     return t >= Number(m[1]) * 60 + Number(m[2]) && t <= Number(m[3]) * 60 + Number(m[4]);
   }
+  /* shopModel(): filters dishes (Available, dates) and groups them by category */
   function shopModel() {
     var today = todayIso(), cats = [], byCat = {}, seen = [];
     DATA.categories.filter(function (c) { return c.Category && c.Category !== 'Total' && !/^(no|nein|false|0)$/i.test(c.Active || 'yes'); })
@@ -1254,12 +1753,16 @@ html[lang="zh"] body, html[lang="zh"] input, html[lang="zh"] select, html[lang="
     });
     return cats.map(function (c) { return { cat: c, items: byCat[c.Category] }; }).filter(function (g) { return g.items.length; });
   }
+  /* flatItems(): all visible dishes as one list */
   function flatItems() { var out = []; shopModel().forEach(function (g) { g.items.forEach(function (it) { out.push(it); }); }); return out; }
+  /* itemOpenToday(): can the dish be ordered today (weekday rule)? */
   function itemOpenToday(it) {
     var w = weekdaysOf(it);
-    return !w || w.indexOf(DOW[new Date().getDay()]) > -1;
+    return !w || dayAllowed(it.special, new Date().getDay());
   }
+  /* pickupTime(): chosen pickup time, otherwise the current time */
   function pickupTime() { var s = $('oTime'); if (s && s.value) return s.value; var n = new Date(); return pad2(n.getHours()) + ':' + pad2(n.getMinutes()); }
+  /* pricing(): PRICE RULES = midday discount, direct-order discount, stacking, rounding */
   function pricing(it, hhmm) {
     var S = DATA.settings, base = it.price;
     var scope = String(S.Direct_Order_Scope || 'off').toLowerCase();
@@ -1276,6 +1779,7 @@ html[lang="zh"] body, html[lang="zh"] input, html[lang="zh"] select, html[lang="
     r.label = discLabel(r, lang);
     return r;
   }
+  /* discLabel(): text such as "Lunch discount -15%" */
   function discLabel(r, l) {
     if (!r.kind) return '';
     var x = U[l] || U.en;
@@ -1283,19 +1787,30 @@ html[lang="zh"] body, html[lang="zh"] input, html[lang="zh"] select, html[lang="
     if (r.kind === 'mid') return x.midday + ' -' + r.m + '%';
     return x.direct + ' -' + r.d + '%';
   }
+  /* allergenName(): allergen letter -> name in current language */
   function allergenName(code) {
     for (var i = 0; i < DATA.allergens.length; i++) if (String(DATA.allergens[i].Code).toUpperCase() === code) return loc(DATA.allergens[i], ALG_F, lang);
     return '';
   }
+  /* dietLabel(): Vegan / Vegetarian label */
   function dietLabel(d) { var k = d.toLowerCase(); return k.indexOf('vegan') === 0 ? u('vegan') : (k.indexOf('veg') === 0 ? u('vegetarisch') : d); }
+  /* specialBadge(): badge for Daily_Special ("Only Monday", "Dish of the day") */
   function specialBadge(it) {
     var w = weekdaysOf(it);
-    if (w) return u('only') + w.map(function (x) { return DAYN[lang][DOW.indexOf(x)]; }).join(', ');
+    if (w) {
+      var rg = String(it.special).toLowerCase().match(/(sun|mon|tue|wed|thu|fri|sat)[a-z]*\s*-\s*(sun|mon|tue|wed|thu|fri|sat)/);
+      if (rg) return u('only') + DAYN[lang][DOW.indexOf(rg[1])] + '–' + DAYN[lang][DOW.indexOf(rg[2])];
+      return u('only') + w.map(function (x) { return DAYN[lang][DOW.indexOf(x)]; }).join(', ');
+    }
     if (/daily|täglich|tagesgericht/i.test(it.special)) return u('daily');
     return it.special;
   }
+  /* seasonBadge(): badge for Season (e.g. Christmas) */
   function seasonBadge(it) { return it.season ? (u('season')[it.season.toLowerCase()] || it.season) : ''; }
+  /* imgSrc(): photo path = Settings images folder + Photo_Filename */
+  function photoAlt(n) { return ({ de: 'Foto des Gerichts ', en: 'Photo of the dish ', tr: 'Yemek fotoğrafı: ', ar: 'صورة الطبق: ', zh: '菜品照片：' })[lang] + n; }
   function imgSrc(it) { var b = DATA.settings.GitHub_Images_Base_URL || './images/'; return it.photo ? b + (b.slice(-1) === '/' ? '' : '/') + encodeURI(it.photo) : ''; }
+  /* discountBadges(): small discount labels on the dish card */
   function discountBadges(it) {
     var S = DATA.settings, out = [];
     if (it.midday && num(S.Midday_Percent) > 0) out.push('-' + num(S.Midday_Percent) + '% ' + u('midday') + ' (' + S.Midday_Days + ' ' + S.Midday_Hours + ')');
@@ -1304,6 +1819,7 @@ html[lang="zh"] body, html[lang="zh"] input, html[lang="zh"] select, html[lang="
     return out;
   }
 
+  /* buildMenuViews(): DRAWS everything from the Sheet: order list, dish cards, legend, banner */
   function buildMenuViews() {
     var model = shopModel(), t = U[lang] ? lang : 'en';
     /* order list */
@@ -1341,7 +1857,7 @@ html[lang="zh"] body, html[lang="zh"] input, html[lang="zh"] select, html[lang="
         var prep = loc(it.row, PREP_F, lang, lang === 'en'), ingr = loc(it.row, INGR_F, lang);
         var al = it.codes.map(function (c) { return '<span class="chip" title="' + esc(allergenName(c)) + '">' + esc(c) + '</span>'; }).join('');
         var alNames = it.codes.map(function (c) { return c + ' ' + allergenName(c); }).join(', ');
-        d += '<article class="dish">' + (src ? '<img class="dish-img" src="' + esc(src) + '" alt="' + esc(name) + '" loading="lazy" decoding="async" onerror="this.style.display=\'none\'">' : '') +
+        d += '<article class="dish">' + (src ? '<img class="dish-img" src="' + esc(src) + '" alt="' + esc(photoAlt(name)) + '" width="1200" height="800" loading="lazy" decoding="async" onerror="this.style.display=\'none\'">' : '') +
           '<div class="dish-body"><div class="dish-head"><h4>' + esc(name) + '</h4><div class="dish-price">' + money(it.price) + '</div></div>' +
           (badges.length ? '<div class="badges">' + badges.join('') + '</div>' : '') +
           (ingr ? '<p class="small"><strong>' + esc(u('ingr')) + ':</strong> ' + esc(ingr) + '</p>' : '') +
@@ -1368,6 +1884,7 @@ html[lang="zh"] body, html[lang="zh"] input, html[lang="zh"] select, html[lang="
     $('bannerText').textContent = bn; $('banner').hidden = !bn || !$('legal').hidden || !$('privacy').hidden || !$('story').hidden;
   }
 
+  /* cartItems(): dishes in the cart with the price valid for the pickup time */
   function cartItems() {
     var out = [], hhmm = pickupTime();
     flatItems().forEach(function (it) {
@@ -1378,8 +1895,10 @@ html[lang="zh"] body, html[lang="zh"] input, html[lang="zh"] select, html[lang="
     });
     return out;
   }
+  /* cartTotal(): sum of the cart */
   function cartTotal() { return Math.round(cartItems().reduce(function (s, x) { return s + x.it.price * x.q; }, 0) * 100) / 100; }
 
+  /* renderCart(): redraws the cart box and the total */
   function renderCart() {
     flatItems().forEach(function (it) { var q = $('q-' + it.id); if (q) q.textContent = cart[it.id] || 0; });
     var ul = $('cartLines');
@@ -1397,6 +1916,7 @@ html[lang="zh"] body, html[lang="zh"] input, html[lang="zh"] select, html[lang="
     $('cartTotal').textContent = money(cartTotal());
   }
 
+    /* buildOrderTimes(): pickup times every 15 min, at least 30 min from now */
     function buildOrderTimes() {
     var sel = $('oTime'), cur = sel.value;
     sel.innerHTML = '';
@@ -1411,6 +1931,7 @@ html[lang="zh"] body, html[lang="zh"] input, html[lang="zh"] select, html[lang="
     $('slotNote').textContent = count ? '' : T[lang].eoNoSlot;
   }
 
+  /* clearOrderErrors() / failO(): remove / show form error messages */
   function clearOrderErrors() {
     ['Name', 'Phone', 'Time', 'Terms', 'Cart'].forEach(function (k) {
       $('eo' + k).textContent = '';
@@ -1419,12 +1940,14 @@ html[lang="zh"] body, html[lang="zh"] input, html[lang="zh"] select, html[lang="
   }
   function failO(k, msg) { $('eo' + k).textContent = msg; var f = $('o' + k); if (f) f.setAttribute('aria-invalid', 'true'); }
 
+  /* newOrderId(): random 4-character order number */
   function newOrderId() {
     var ch = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789', s = '';
     for (var i = 0; i < 4; i++) s += ch.charAt(Math.floor(Math.random() * ch.length));
     return s;
   }
 
+  /* orderText(): THE MESSAGE sent to the restaurant (always German) */
   function orderText(o) {
     /* The restaurant reads German, so the order text is always German. */
     var lines = [
@@ -1448,6 +1971,7 @@ html[lang="zh"] body, html[lang="zh"] input, html[lang="zh"] select, html[lang="
     return lines.join('\n');
   }
 
+  /* renderOrderSummary(): review screen + WhatsApp / SMS links */
   function renderOrderSummary() {
     var o = lastOrder, t = T[lang], dl = $('osList');
     dl.innerHTML = '';
@@ -1465,6 +1989,12 @@ html[lang="zh"] body, html[lang="zh"] input, html[lang="zh"] select, html[lang="
     $('osSms').href = 'sms:' + PHONE_E164 + '?&body=' + encodeURIComponent(text);
   }
 
+
+
+  /* ================================================================== */
+  /* 3.6  DIRECT ORDER: START + BUTTON HANDLERS                         */
+  /* loadSheet() starts the data load. Then + / - clicks, form check, review screen. */
+  /* ================================================================== */
   loadSheet();
   $('oTime').addEventListener('change', function () { buildMenuViews(); renderCart(); });
   $('menuList').addEventListener('click', function (ev) {
@@ -1475,6 +2005,7 @@ html[lang="zh"] body, html[lang="zh"] input, html[lang="zh"] select, html[lang="
     if (q) cart[id] = q; else delete cart[id];
     renderCart();
   });
+  /* Order form submit: checks cart, name, phone, pickup time, terms -> review screen */
   $('orderForm').addEventListener('submit', function (ev) {
     ev.preventDefault();
     clearOrderErrors();
@@ -1513,13 +2044,21 @@ html[lang="zh"] body, html[lang="zh"] input, html[lang="zh"] select, html[lang="
     if (lastOrder) copyText(orderText(lastOrder), this, T[lang].copied, function () { return T[lang].sumCopy; });
   });
 
+
+
+  /* ================================================================== */
+  /* 3.7  PAGE VIEWS  (main page / story / Impressum / Datenschutz)     */
+  /* Footer links and #hash in the address decide what is visible.      */
+  /* ================================================================== */
   /* ---- views: main, story (Unsere Küche), legal (Impressum), privacy (Datenschutz) ---- */
+  /* showView(): shows main page OR story / Impressum / Datenschutz */
   function showView(v) {
     var mv = document.querySelectorAll('.view-main');
     for (var i = 0; i < mv.length; i++) mv[i].hidden = v !== 'main';
     ['story', 'legal', 'privacy'].forEach(function (id) { $(id).hidden = id !== v; });
     $('banner').hidden = v !== 'main' || !$('bannerText').textContent;
   }
+  /* setHash(): sets the address suffix (#impressum ...) */
   function setHash(h) {
     try {
       if (h) location.hash = h;
@@ -1527,6 +2066,7 @@ html[lang="zh"] body, html[lang="zh"] input, html[lang="zh"] select, html[lang="
     } catch (e) {}
   }
   function openView(v, h) { showView(v); window.scrollTo(0, 0); setHash(h); }
+  /* routeFromHash(): address suffix -> which page is shown */
   function routeFromHash() {
     var h = location.hash;
     showView(h === '#kueche' ? 'story' : h === '#impressum' ? 'legal' : h === '#datenschutz' ? 'privacy' : 'main');
@@ -1547,6 +2087,11 @@ html[lang="zh"] body, html[lang="zh"] input, html[lang="zh"] select, html[lang="
   window.addEventListener('hashchange', routeFromHash);
   routeFromHash();
 
+
+
+  /* ================================================================== */
+  /* 3.8  SMALL EXTRAS: call toast, copy buttons                        */
+  /* ================================================================== */
   /* if the phone app does not open from a call link, show the number to copy */
   var toastTimer;
   var telLinks = document.querySelectorAll('a[href^="tel:"]');
@@ -1567,6 +2112,7 @@ html[lang="zh"] body, html[lang="zh"] input, html[lang="zh"] select, html[lang="
     $("summary").hidden = true; $("resForm").hidden = false; $("fName").focus();
   });
 
+  /* RESERVATION FORM: check input -> review screen with WhatsApp / SMS */
   $("resForm").addEventListener("submit", function (ev) {
     ev.preventDefault();
     clearErrors();
@@ -1588,9 +2134,11 @@ html[lang="zh"] body, html[lang="zh"] input, html[lang="zh"] select, html[lang="
     $("summary").scrollIntoView({ behavior: "smooth", block: "center" });
   });
 
+  /* 3.8b SCROLL: highlight the current menu pill */
   /* highlight the nav item of the section in view */
   var navBtns = document.querySelectorAll(".nav button");
   var ids = ["top", "order", "shop", "menu", "about", "reviews", "reserve", "contact"];
+  /* updateNav(): highlights the menu pill of the section in view */
   function updateNav() {
     var y = window.scrollY + 160, cur = "top";
     ids.forEach(function (id) { var el = $(id); if (el && el.offsetParent !== null && el.getBoundingClientRect().top + window.scrollY <= y) cur = id; });
@@ -1601,13 +2149,97 @@ html[lang="zh"] body, html[lang="zh"] input, html[lang="zh"] select, html[lang="
   window.addEventListener("scroll", updateNav, { passive: true });
   updateNav();
 
-  /* QR code: points to this page's own address */
-  var pageUrl = location.href.split("#")[0];
-  $("qrUrl").textContent = pageUrl;
-  try {
-    new QRCode($("qr-code"), { text: pageUrl, width: 184, height: 184, colorDark: "#0b1b27", colorLight: "#ffffff", correctLevel: QRCode.CorrectLevel.M });
-  } catch (e) { $("qr-code").style.display = "none"; }
+  /* 3.8c QR CODE */
+  /* QR code: static SVG above, only the address text is set here */
+  $("qrUrl").textContent = "https://mesopotamia-kueche-sehnde.github.io/?utm_source=website_qr&utm_medium=print";
 
+  /* ================================================================== */
+  /* 3.10  TRACKING, SHARE BUTTON, E-MAIL PROTECTION                     */
+  /* Works with Plausible or Umami (see <head>). Without an analytics    */
+  /* script every call below simply does nothing.                        */
+  /* ================================================================== */
+
+  /* UTM: ?utm_source=table_qr&utm_medium=print is read from the address and  */
+  /* attached to every event. Kept in memory only (no cookie, no storage).    */
+  var UTM = {};
+  try {
+    var qs = new URLSearchParams(location.search);
+    ['utm_source', 'utm_medium'].forEach(function (k) {
+      var v = qs.get(k);
+      if (v) UTM[k] = v.slice(0, 40).replace(/[^\w.\-]/g, '');
+    });
+  } catch (e) {}
+
+  /* track(): send one custom event */
+  function track(name, extra) {
+    try {
+      var props = {};
+      for (var k in UTM) props[k] = UTM[k];
+      for (var x in (extra || {})) props[x] = extra[x];
+      if (typeof window.plausible === 'function') window.plausible(name, { props: props });
+      else if (window.umami && typeof window.umami.track === 'function') window.umami.track(name, props);
+    } catch (e) { /* analytics blocked or not loaded: ignore */ }
+  }
+
+  /* One click listener for the whole page decides which event applies */
+  document.addEventListener('click', function (ev) {
+    var el = ev.target.closest ? ev.target.closest('a, button') : null;
+    if (!el) return;
+    var href = el.getAttribute('href') || '';
+    var ev1 = el.getAttribute('data-ev');
+    if (!ev1) {
+      if (href.indexOf('tel:') === 0) ev1 = 'click_phone';
+      else if (/google\.[a-z.]+\/maps|maps\.app\.goo\.gl|goo\.gl\/maps/.test(href)) ev1 = 'click_maps';
+      else if (el.getAttribute('data-go') === 'menu' || /\.pdf($|\?)/i.test(href)) ev1 = 'click_menu';
+      else if (el.getAttribute('data-go') === 'reserve' || el.id === 'sendWa' || /wa\.me\//.test(href)) ev1 = 'click_reservation';
+      else if (el.id === 'osWa') ev1 = 'click_order';
+    }
+    if (ev1) track(ev1);
+  }, true);
+
+  /* Share button: native share sheet, otherwise copy the link */
+  var CANONICAL_URL = (document.querySelector('link[rel="canonical"]') || {}).href || location.href.split('#')[0];
+  var shareTimer;
+  function showShareToast() {
+    $('shareToastText').textContent = T[lang].shareDone;
+    $('shareToast').hidden = false;
+    clearTimeout(shareTimer);
+    shareTimer = setTimeout(function () { $('shareToast').hidden = true; }, 2500);
+  }
+  function copyLink() {
+    function fallback() {
+      var ta = document.createElement('textarea');
+      ta.value = CANONICAL_URL; ta.setAttribute('readonly', '');
+      ta.style.position = 'fixed'; ta.style.opacity = '0';
+      document.body.appendChild(ta); ta.select();
+      try { document.execCommand('copy'); showShareToast(); } catch (e) {}
+      document.body.removeChild(ta);
+    }
+    if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(CANONICAL_URL).then(showShareToast, fallback);
+    else fallback();
+  }
+  $('shareBtn').addEventListener('click', function () {
+    if (navigator.share) {
+      navigator.share({ title: document.title, text: T[lang].shareText, url: CANONICAL_URL })
+        .catch(function (err) { if (!err || err.name !== 'AbortError') copyLink(); });
+    } else copyLink();
+  });
+
+  /* E-mail protection: the address is never written as plain text in the HTML. */
+  /* <a class="mail-link" data-user="info" data-domain="example.de"> becomes a   */
+  /* real mailto: link only in the visitor's browser. Placeholders stay as they are. */
+  var mailLinks = document.querySelectorAll('.mail-link');
+  for (var ml = 0; ml < mailLinks.length; ml++) {
+    (function (a) {
+      var user = a.getAttribute('data-user') || '', dom = a.getAttribute('data-domain') || '';
+      if (!user || !dom || user.indexOf('[') > -1 || dom.indexOf('[') > -1) return; /* not filled in yet */
+      a.textContent = user + '@' + dom;
+      a.addEventListener('click', function (ev) { ev.preventDefault(); location.href = 'mailto:' + user + '@' + dom; });
+    })(mailLinks[ml]);
+  }
+
+
+  /* 3.9  START: show the page in the visitor's language */
   setLang(detectLang(), false);
 })();
 </script>
