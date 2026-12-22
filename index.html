@@ -15,7 +15,6 @@
       --border: rgba(245, 239, 230, 0.14);
     }
     * { box-sizing: border-box; }
-    html { scroll-behavior: smooth; }
     body {
       margin: 0;
       font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
@@ -28,21 +27,23 @@
       unicode-bidi: isolate;
       display: inline-block;
     }
-    header {
+    .sticky-top {
       position: sticky;
       top: 0;
       z-index: 20;
-      background: rgba(17, 16, 14, 0.96);
+      background: rgba(17, 16, 14, 0.97);
       backdrop-filter: blur(8px);
       border-bottom: 1px solid var(--border);
-      padding: 0.85rem 1rem;
+    }
+    header {
+      padding: 0.8rem 1rem 0.55rem;
     }
     .header-inner {
       max-width: 1040px;
       margin: 0 auto;
       display: flex;
       flex-wrap: wrap;
-      gap: 0.75rem;
+      gap: 0.65rem;
       align-items: center;
       justify-content: space-between;
     }
@@ -55,12 +56,12 @@
       border: 1px solid var(--border);
       border-radius: 8px;
       padding: 0.45rem 0.7rem;
-      font-size: 0.95rem;
+      font-size: 0.92rem;
       cursor: pointer;
       white-space: nowrap;
     }
     .lang-select {
-      font-size: 0.95rem;
+      font-size: 0.92rem;
       line-height: 1.2;
       padding: 0.42rem 0.65rem;
     }
@@ -70,19 +71,24 @@
       border-color: transparent;
       font-weight: 600;
     }
-    main { max-width: 1040px; margin: 1.1rem auto 5.5rem; padding: 0 1rem; }
-    .status { font-size: 0.85rem; color: var(--muted); margin-bottom: 0.9rem; }
+    .cats-wrap {
+      max-width: 1040px;
+      margin: 0 auto;
+      padding: 0 1rem 0.65rem;
+    }
     .cats {
-      position: sticky;
-      top: 74px;
-      z-index: 15;
       display: flex;
-      flex-wrap: wrap;
+      flex-wrap: nowrap;
       gap: 0.45rem;
-      padding: 0.55rem 0;
-      margin-bottom: 1rem;
-      background: rgba(17, 16, 14, 0.94);
-      backdrop-filter: blur(6px);
+      overflow-x: auto;
+      overflow-y: hidden;
+      -webkit-overflow-scrolling: touch;
+      scrollbar-width: none;
+      padding-bottom: 2px;
+    }
+    .cats::-webkit-scrollbar { display: none; }
+    .cats button {
+      flex: 0 0 auto;
     }
     .cats button.active {
       background: var(--accent);
@@ -90,9 +96,10 @@
       border-color: transparent;
       font-weight: 600;
     }
+    main { max-width: 1040px; margin: 1rem auto 5.5rem; padding: 0 1rem; }
+    .status { font-size: 0.85rem; color: var(--muted); margin-bottom: 1rem; }
     .menu-section {
       margin-bottom: 2rem;
-      scroll-margin-top: 132px;
     }
     .section-header {
       display: flex;
@@ -177,27 +184,31 @@
   </style>
 </head>
 <body>
-  <header>
-    <div class="header-inner">
-      <div>
-        <h1 id="brandTitle">MESOPOTAMİA KÜCHE SEHNDE</h1>
-        <div class="sub">Breite Str. 35, 31319 Sehnde</div>
+  <div class="sticky-top" id="stickyTop">
+    <header>
+      <div class="header-inner">
+        <div>
+          <h1 id="brandTitle">MESOPOTAMİA KÜCHE SEHNDE</h1>
+          <div class="sub">Breite Str. 35, 31319 Sehnde</div>
+        </div>
+        <div class="controls">
+          <select id="langSelect" class="lang-select" aria-label="Language">
+            <option value="de">🇩🇪 Deutsch</option>
+            <option value="en">🇬🇧 English</option>
+            <option value="tr">🇹🇷 Türkçe</option>
+            <option value="ar">🇸🇦 العربية</option>
+          </select>
+          <button id="openCartBtn" class="primary">Warenkorb (0)</button>
+        </div>
       </div>
-      <div class="controls">
-        <select id="langSelect" class="lang-select" aria-label="Language">
-          <option value="de">🇩🇪 Deutsch</option>
-          <option value="en">🇬🇧 English</option>
-          <option value="tr">🇹🇷 Türkçe</option>
-          <option value="ar">🇸🇦 العربية</option>
-        </select>
-        <button id="openCartBtn" class="primary">Warenkorb (0)</button>
-      </div>
+    </header>
+    <div class="cats-wrap">
+      <nav id="categories" class="cats" aria-label="Kategorien"></nav>
     </div>
-  </header>
+  </div>
 
   <main>
     <div id="status" class="status">Lade Speisekarte…</div>
-    <nav id="categories" class="cats" aria-label="Kategorien"></nav>
     <div id="menuSections"></div>
   </main>
 
@@ -230,7 +241,7 @@
 
   <script>
     const SHEET_ID = "1wFG8QbyTU3FbbpjSoPQS5zI1LC61aLTNDKVOEe6ho40";
-    const CACHE_KEY = "mesopotamia_menu_cache_v5";
+    const CACHE_KEY = "mesopotamia_menu_cache_v6";
     const FALLBACK_CHAIN = ["de", "en", "tr", "ar"];
     const RTL_LANGS = new Set(["ar"]);
 
@@ -334,7 +345,7 @@
 
     const state = {
       lang: localStorage.getItem("mesopotamia_lang") || "de",
-      category: "ALL",
+      activeNav: "ALL",
       items: [],
       categories: [],
       settings: {},
@@ -342,6 +353,7 @@
       cart: new Map()
     };
 
+    let programmaticScrollUntil = 0;
     const t = () => UI[state.lang] || UI.de;
 
     function escapeHtml(str) {
@@ -512,6 +524,33 @@
       return normalizedBase + clean.replace(/^images\//i, "");
     }
 
+    function scrollToSection(domId, key) {
+      state.activeNav = key;
+      updateActiveNavButtons();
+      const stickyH = (document.getElementById("stickyTop")?.offsetHeight || 110) + 8;
+      if (!domId) {
+        programmaticScrollUntil = Date.now() + 700;
+        window.scrollTo({ top: 0, behavior: "smooth" });
+        return;
+      }
+      const target = document.getElementById(domId);
+      if (!target) return;
+      const y = target.getBoundingClientRect().top + window.scrollY - stickyH;
+      programmaticScrollUntil = Date.now() + 700;
+      window.scrollTo({ top: Math.max(0, y), behavior: "smooth" });
+    }
+
+    function updateActiveNavButtons() {
+      const buttons = document.querySelectorAll("#categories button");
+      buttons.forEach(btn => {
+        btn.classList.toggle("active", btn.dataset.key === state.activeNav);
+      });
+      const activeBtn = document.querySelector(`#categories button.active`);
+      if (activeBtn) {
+        activeBtn.scrollIntoView({ behavior: "smooth", inline: "nearest", block: "nearest" });
+      }
+    }
+
     function buildCard(item, imgBase, strings) {
       const id = getItemId(item);
       const title = pickLang(item, "Name") || id || "Dish";
@@ -573,208 +612,4 @@
       const strings = t();
       const isRtl = RTL_LANGS.has(state.lang);
       document.documentElement.lang = state.lang;
-      document.documentElement.dir = isRtl ? "rtl" : "ltr";
-      document.getElementById("langSelect").value = state.lang;
-
-      document.getElementById("checkoutBtn").textContent = strings.checkout;
-      document.getElementById("detailAllergenLabel").textContent = strings.allergensLabel;
-      document.getElementById("closeDetailBtn").textContent = strings.close;
-      document.getElementById("cartHeading").textContent = strings.cartTitle;
-      document.getElementById("clearCartBtn").textContent = strings.clear;
-      document.getElementById("sendWhatsappBtn").textContent = strings.whatsapp;
-      document.getElementById("closeCartBtn").textContent = strings.close;
-
-      const statusEl = document.getElementById("status");
-      if (state.sourceKey === "loading") {
-        statusEl.textContent = strings.loading;
-      } else if (state.sourceKey === "sourceError") {
-        statusEl.textContent = strings.sourceError;
-      } else {
-        const label = strings[state.sourceKey] || strings.sourceCache;
-        statusEl.textContent = `${label} · ${strings.available(state.items.length)}`;
-      }
-
-      const catEl = document.getElementById("categories");
-      catEl.innerHTML = "";
-      const allBtn = document.createElement("button");
-      allBtn.textContent = strings.all;
-      allBtn.className = state.category === "ALL" ? "active" : "";
-      allBtn.onclick = () => {
-        state.category = "ALL";
-        render();
-        window.scrollTo({ top: 0, behavior: "smooth" });
-      };
-      catEl.appendChild(allBtn);
-
-      const sections = [];
-      const seenKeys = new Set();
-      let secIndex = 0;
-
-      for (const c of state.categories) {
-        const key = getCategoryKey(c);
-        if (!key || seenKeys.has(key)) continue;
-        seenKeys.add(key);
-        const label = pickLang(c, "Name") || key;
-        const items = state.items.filter(i => getCategoryKey(i) === key);
-        const domId = `sec-${secIndex++}`;
-        sections.push({ key, domId, label, items });
-
-        const btn = document.createElement("button");
-        btn.textContent = label;
-        btn.className = state.category === key ? "active" : "";
-        btn.onclick = () => {
-          state.category = key;
-          render();
-          const target = document.getElementById(domId);
-          if (target) target.scrollIntoView({ behavior: "smooth", block: "start" });
-        };
-        catEl.appendChild(btn);
-      }
-
-      const uncategorized = state.items.filter(i => !seenKeys.has(getCategoryKey(i)));
-      if (uncategorized.length) {
-        sections.push({ key: "__other", domId: "sec-other", label: strings.all, items: uncategorized });
-      }
-
-      const imgBase = getField(state.settings, "GitHub_Images_Base_URL") || "images/";
-      const container = document.getElementById("menuSections");
-      container.innerHTML = "";
-
-      const visibleSections = state.category === "ALL"
-        ? sections.filter(s => s.items.length > 0)
-        : sections.filter(s => s.key === state.category);
-
-      if (visibleSections.length) {
-        for (const sec of visibleSections) {
-          const secEl = document.createElement("section");
-          secEl.className = "menu-section";
-          secEl.id = sec.domId;
-
-          const head = document.createElement("div");
-          head.className = "section-header";
-          head.innerHTML = `<h2>${escapeHtml(sec.label)}</h2><span class="section-count ltr-num">${sec.items.length}</span>`;
-          secEl.appendChild(head);
-
-          const grid = document.createElement("div");
-          grid.className = "grid";
-          for (const item of sec.items) {
-            grid.appendChild(buildCard(item, imgBase, strings));
-          }
-          secEl.appendChild(grid);
-          container.appendChild(secEl);
-        }
-      } else if (state.sourceKey !== "loading") {
-        const empty = document.createElement("p");
-        empty.className = "desc";
-        empty.textContent = strings.empty;
-        container.appendChild(empty);
-      }
-      renderCartBar();
-    }
-
-    function openDetail(item) {
-      const strings = t();
-      document.getElementById("detailTitle").textContent = pickLang(item, "Name");
-      document.getElementById("detailDesc").textContent = pickLang(item, "Description");
-      const ingredients = getField(item, "Ingredients", "Zutaten");
-      const allergens = getField(item, "Allergens", "Allergene");
-      document.getElementById("detailAllergens").textContent =
-        [ingredients, allergens].filter(Boolean).join(" · ") || strings.noAllergens;
-      document.getElementById("detailDialog").showModal();
-    }
-
-    function getCartTotals() {
-      let count = 0, total = 0;
-      for (const [id, qty] of state.cart.entries()) {
-        const item = state.items.find(i => getItemId(i) === id);
-        if (!item) continue;
-        count += qty;
-        total += roundHalfEuro(getField(item, "Price", "Preis")) * qty;
-      }
-      return { count, total: roundHalfEuro(total) };
-    }
-
-    function renderCartBar() {
-      const strings = t();
-      const { count, total } = getCartTotals();
-      document.getElementById("openCartBtn").textContent = strings.cartBtn(count);
-      document.getElementById("cartSummary").innerHTML =
-        `<span class="ltr-num">${count}</span> ${escapeHtml(strings.itemsUnit)} · ${formatEurHtml(total)}`;
-    }
-
-    function openCart() {
-      const strings = t();
-      const box = document.getElementById("cartItems");
-      box.innerHTML = "";
-      for (const [id, qty] of state.cart.entries()) {
-        const item = state.items.find(i => getItemId(i) === id);
-        if (!item) continue;
-        const unit = roundHalfEuro(getField(item, "Price", "Preis"));
-        const line = document.createElement("div");
-        line.className = "row";
-        line.style.margin = "0.4rem 0";
-        line.innerHTML = `<span><span class="ltr-num">${qty}×</span> ${escapeHtml(pickLang(item, "Name"))}</span><span>${formatEurHtml(unit * qty)}</span>`;
-        box.appendChild(line);
-      }
-      const { total } = getCartTotals();
-      document.getElementById("cartTotal").innerHTML = `${escapeHtml(strings.total)}: ${formatEurHtml(total)}`;
-      document.getElementById("cartDialog").showModal();
-    }
-
-    function sendWhatsapp() {
-      const phone = getField(state.settings, "WhatsApp_Phone").replace(/[^\d]/g, "");
-      const lines = ["Bestellung — Mesopotamia Küche Sehnde:"];
-      for (const [id, qty] of state.cart.entries()) {
-        const item = state.items.find(i => getItemId(i) === id);
-        if (!item) continue;
-        const price = roundHalfEuro(getField(item, "Price", "Preis")).toFixed(2).replace(".", ",");
-        lines.push(`- ${qty}x ${pickLang(item, "Name")} (${price} €)`);
-      }
-      const { total } = getCartTotals();
-      lines.push(`Gesamt: ${total.toFixed(2).replace(".", ",")} €`);
-      const text = encodeURIComponent(lines.join("\n"));
-      const url = phone ? `https://wa.me/${phone}?text=${text}` : `https://wa.me/?text=${text}`;
-      window.open(url, "_blank", "noopener,noreferrer");
-    }
-
-    document.getElementById("langSelect").addEventListener("change", e => {
-      state.lang = e.target.value;
-      localStorage.setItem("mesopotamia_lang", state.lang);
-      render();
-    });
-    document.getElementById("openCartBtn").addEventListener("click", openCart);
-    document.getElementById("checkoutBtn").addEventListener("click", openCart);
-    document.getElementById("closeDetailBtn").addEventListener("click", () => document.getElementById("detailDialog").close());
-    document.getElementById("closeCartBtn").addEventListener("click", () => document.getElementById("cartDialog").close());
-    document.getElementById("clearCartBtn").addEventListener("click", () => { state.cart.clear(); renderCartBar(); openCart(); });
-    document.getElementById("sendWhatsappBtn").addEventListener("click", sendWhatsapp);
-
-    render();
-
-    (async function init() {
-      let hadCache = false;
-      try {
-        const cachedRaw = localStorage.getItem(CACHE_KEY);
-        if (cachedRaw) {
-          applyData(JSON.parse(cachedRaw), "sourceCache");
-          hadCache = true;
-        }
-      } catch (_) {}
-
-      try {
-        const [items, categories, settings] = await Promise.all([
-          fetchSheetTab("Menu").catch(() => fetchSheetTab("Items")),
-          fetchSheetTab("Categories").catch(() => []),
-          fetchSheetTab("Settings").catch(() => [])
-        ]);
-        const payload = { items, categories, settings, ts: Date.now() };
-        try { localStorage.setItem(CACHE_KEY, JSON.stringify(payload)); } catch (_) {}
-        applyData(payload, "sourceLive");
-      } catch (_) {
-        state.sourceKey = hadCache ? "sourceOffline" : "sourceError";
-        render();
-      }
-    })();
-  </script>
-</body>
-</html>
+      document.documentElement.dir = isRtl ? "
