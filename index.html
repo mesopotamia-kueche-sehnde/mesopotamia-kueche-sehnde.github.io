@@ -80,16 +80,6 @@
     }
     main { max-width: 1040px; margin: 1rem auto 5.5rem; padding: 0 1rem; }
     .status { font-size: 0.85rem; color: var(--muted); margin-bottom: 1rem; }
-    .err-banner {
-      display: none;
-      background: #3b1717;
-      border: 1px solid #c95b5b;
-      color: #ffd6d6;
-      border-radius: 8px;
-      padding: 0.6rem 0.8rem;
-      margin-bottom: 1rem;
-      font-size: 0.85rem;
-    }
     .menu-section { margin-bottom: 2rem; }
     .section-header {
       display: flex;
@@ -111,7 +101,7 @@
       gap: 0.5rem;
     }
     .img-placeholder {
-      height: 155px;
+      height: 145px;
       border-radius: 8px;
       background: var(--surface);
       border: 1px dashed var(--border);
@@ -123,14 +113,7 @@
       text-align: center;
       padding: 0.5rem;
     }
-    .card img.thumb {
-      width: 100%;
-      height: 155px;
-      object-fit: cover;
-      border-radius: 8px;
-      background: var(--surface);
-      display: block;
-    }
+    .card img.thumb { width: 100%; height: 145px; object-fit: cover; border-radius: 8px; background: var(--surface); }
     .row { display: flex; justify-content: space-between; align-items: baseline; gap: 0.5rem; }
     .price { font-weight: 700; color: var(--accent); white-space: nowrap; }
     .desc { margin: 0; font-size: 0.9rem; color: var(--muted); }
@@ -154,15 +137,6 @@
       background: var(--surface); border: 1px solid var(--border); border-radius: 14px; padding: 1.2rem;
     }
   </style>
-  <script>
-    window.onerror = function (msg, url, line) {
-      var el = document.getElementById("errBanner");
-      if (el) {
-        el.style.display = "block";
-        el.textContent = "JS Error (line " + line + "): " + msg;
-      }
-    };
-  </script>
 </head>
 <body>
   <div class="sticky-top" id="stickyTop">
@@ -184,215 +158,4 @@
       </div>
     </header>
     <div class="cats-wrap">
-      <nav id="categories" class="cats" aria-label="Kategorien"></nav>
-    </div>
-  </div>
-
-  <main>
-    <div id="errBanner" class="err-banner"></div>
-    <div id="status" class="status">Lade Speisekarte…</div>
-    <div id="menuSections"></div>
-  </main>
-
-  <div class="cart-bar">
-    <div class="cart-inner">
-      <span id="cartSummary">0 Artikel · 0,00 €</span>
-      <div style="display:flex;gap:0.5rem;align-items:center;">
-        <button id="topBtn" type="button" title="Top" aria-label="Top">🔝</button>
-        <button id="checkoutBtn" class="primary" type="button">Bestellung senden</button>
-      </div>
-    </div>
-  </div>
-
-  <div id="detailModal" class="modal-backdrop">
-    <div class="modal-box">
-      <h2 id="detailTitle" style="margin-top:0"></h2>
-      <p id="detailDesc"></p>
-      <p><strong id="detailAllergenLabel"></strong> <span id="detailAllergens"></span></p>
-      <div style="display:flex;justify-content:flex-end;margin-top:1rem;">
-        <button id="closeDetailBtn" type="button">Schließen</button>
-      </div>
-    </div>
-  </div>
-
-  <div id="cartModal" class="modal-backdrop">
-    <div class="modal-box">
-      <h2 id="cartHeading" style="margin-top:0">Bestellung</h2>
-      <div id="cartItems"></div>
-      <p id="cartTotal" style="font-weight:700;"></p>
-      <div style="display:flex;gap:0.5rem;justify-content:flex-end;flex-wrap:wrap;margin-top:1rem;">
-        <button id="clearCartBtn" type="button">Leeren</button>
-        <button id="sendWhatsappBtn" class="primary" type="button">Per WhatsApp senden</button>
-        <button id="closeCartBtn" type="button">Schließen</button>
-      </div>
-    </div>
-  </div>
-
-  <script>
-    (function () {
-      var SHEET_ID = "1wFG8QbyTU3FbbpjSoPQS5zI1LC61aLTNDKVOEe6ho40";
-      var CACHE_KEY = "mesopotamia_menu_cache_v17";
-      var RTL = { ar: true };
-
-      var UI = {
-        de: {
-          all: "Alle", loading: "Lade Speisekarte…",
-          cartBtn: function (n) { return "Warenkorb (" + n + ")"; },
-          unit: "Artikel", checkout: "Bestellung senden", allergensBtn: "Allergene",
-          allergensLabel: "Zutaten / Allergene:", noAllergens: "Keine Angabe", close: "Schließen",
-          cartTitle: "Bestellung", clear: "Leeren", whatsapp: "Per WhatsApp senden", total: "Gesamt",
-          live: "Live Google Sheet", cache: "Cache", offline: "Offline-Cache", noPhoto: "Kein Foto"
-        },
-        en: {
-          all: "All", loading: "Loading menu…",
-          cartBtn: function (n) { return "Cart (" + n + ")"; },
-          unit: "items", checkout: "Send order", allergensBtn: "Allergens",
-          allergensLabel: "Ingredients / Allergens:", noAllergens: "Not specified", close: "Close",
-          cartTitle: "Order", clear: "Clear", whatsapp: "Send via WhatsApp", total: "Total",
-          live: "Live Google Sheet", cache: "Cache", offline: "Offline cache", noPhoto: "No photo"
-        },
-        tr: {
-          all: "Tümü", loading: "Menü yükleniyor…",
-          cartBtn: function (n) { return "Sepet (" + n + ")"; },
-          unit: "ürün", checkout: "Sipariş gönder", allergensBtn: "Alerjenler",
-          allergensLabel: "İçindekiler / Alerjenler:", noAllergens: "Belirtilmemiş", close: "Kapat",
-          cartTitle: "Sipariş", clear: "Temizle", whatsapp: "WhatsApp ile gönder", total: "Toplam",
-          live: "Canlı Google Sheet", cache: "Önbellek", offline: "Çevrimdışı önbellek", noPhoto: "Fotoğraf yok"
-        },
-        ar: {
-          all: "الكل", loading: "جاري تحميل القائمة…",
-          cartBtn: function (n) { return "السلة (" + n + ")"; },
-          unit: "أصناف", checkout: "إرسال الطلب", allergensBtn: "مسببات الحساسية",
-          allergensLabel: "المكونات / مسببات الحساسية:", noAllergens: "غير محدد", close: "إغلاق",
-          cartTitle: "الطلب", clear: "إفراغ", whatsapp: "إرسال عبر واتساب", total: "المجموع",
-          live: "جدول مباشر", cache: "ذاكرة التخزين", offline: "تخزين محلي", noPhoto: "لا توجد صورة"
-        }
-      };
-
-      var state = {
-        lang: (function () {
-          try { return localStorage.getItem("mesopotamia_lang") || "de"; } catch (_) { return "de"; }
-        })(),
-        activeNav: "ALL",
-        items: [],
-        categories: [],
-        settings: {},
-        source: "loading",
-        err: "",
-        cart: {}
-      };
-      var scrollLockUntil = 0;
-
-      function tr() { return UI[state.lang] || UI.de; }
-
-      function esc(s) {
-        return String(s || "")
-          .replace(/&/g, "&amp;").replace(/</g, "&lt;")
-          .replace(/>/g, "&gt;").replace(/"/g, "&quot;");
-      }
-
-      function normMap(row) {
-        var map = {};
-        if (!row) return map;
-        for (var k in row) {
-          if (Object.prototype.hasOwnProperty.call(row, k)) {
-            map[String(k).trim().toLowerCase()] = String(row[k] || "").trim();
-          }
-        }
-        return map;
-      }
-
-      function field(row, names) {
-        var map = normMap(row);
-        for (var i = 0; i < names.length; i++) {
-          var v = map[String(names[i]).trim().toLowerCase()];
-          if (v) return v;
-        }
-        return "";
-      }
-
-      function pick(row, kind) {
-        var map = normMap(row);
-        var langs = [state.lang, "de", "en", "tr", "ar", "zh"];
-        var prefixes = kind === "category"
-          ? ["category_", "name_", "title_", "label_"]
-          : kind === "desc"
-            ? ["description_", "desc_", "beschreibung_"]
-            : ["meal_", "name_", "title_", "dish_"];
-
-        for (var i = 0; i < langs.length; i++) {
-          var l = langs[i];
-          for (var p = 0; p < prefixes.length; p++) {
-            var v = map[prefixes[p] + l];
-            if (v) return v;
-          }
-        }
-        if (kind === "category") return map["category"] || map["category_id"] || map["name"] || "";
-        if (kind === "desc") return map["description"] || map["desc"] || "";
-        return map["meal_de"] || map["name_de"] || map["name"] || map["title"] || map["id"] || "";
-      }
-
-      function roundHalf(v) {
-        var n = Number(String(v || "").replace(",", ".").replace(/[^\d.]/g, ""));
-        return isFinite(n) && n > 0 ? Math.round(n * 2) / 2 : 0;
-      }
-
-      function eur(v) {
-        return '<span class="ltr-num">' + roundHalf(v).toFixed(2).replace(".", ",") + ' €</span>';
-      }
-
-      function parseCSV(text) {
-        if (/<!doctype html>|<html/i.test(text)) throw new Error("HTML");
-        var rows = [], row = [], f = "", q = false;
-        for (var i = 0; i < text.length; i++) {
-          var c = text[i], n = text[i + 1];
-          if (q) {
-            if (c === '"' && n === '"') { f += '"'; i++; }
-            else if (c === '"') q = false;
-            else f += c;
-          } else {
-            if (c === '"') q = true;
-            else if (c === ",") { row.push(f); f = ""; }
-            else if (c === "\r" && n === "\n") { row.push(f); rows.push(row); row = []; f = ""; i++; }
-            else if (c === "\n") { row.push(f); rows.push(row); row = []; f = ""; }
-            else f += c;
-          }
-        }
-        if (f.length || row.length) { row.push(f); rows.push(row); }
-        if (!rows.length) return [];
-        var headers = rows[0].map(function (h) { return String(h || "").replace(/^\uFEFF/, "").trim(); });
-        var out = [];
-        for (var r = 1; r < rows.length; r++) {
-          var obj = {}, hasVal = false;
-          for (var cIdx = 0; cIdx < headers.length; cIdx++) {
-            var val = String(rows[r][cIdx] || "").trim();
-            if (val) hasVal = true;
-            obj[headers[cIdx]] = val;
-          }
-          if (hasVal) out.push(obj);
-        }
-        return out;
-      }
-
-      function fetchTab(name) {
-        var urls = [
-          "https://docs.google.com/spreadsheets/d/" + SHEET_ID + "/gviz/tq?tqx=out:csv&sheet=" + encodeURIComponent(name),
-          "https://docs.google.com/spreadsheets/d/" + SHEET_ID + "/export?format=csv&sheet=" + encodeURIComponent(name)
-        ];
-        return fetch(urls[0], { cache: "no-store" })
-          .then(function (r) {
-            if (!r.ok) throw new Error("HTTP " + r.status);
-            return r.text().then(parseCSV);
-          })
-          .catch(function () {
-            return fetch(urls[1], { cache: "no-store" }).then(function (r2) {
-              if (!r2.ok) throw new Error("HTTP " + r2.status);
-              return r2.text().then(parseCSV);
-            });
-          });
-      }
-
-      function getSetting(key) {
-        var map = normMap(state.settings);
-        return map[String(key).toLowerCase()] || "";
-      }
+      <nav id="categories"
