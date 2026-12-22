@@ -1,652 +1,1312 @@
-<!DOCTYPE html>
-<html lang="de" dir="ltr">
+<!doctype html>
+<html lang="de">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Mesopotamia Küche Sehnde — Speisekarte</title>
-  <style>
-    :root {
-      --bg: #11100e;
-      --surface: #1b1916;
-      --card: #24211c;
-      --text: #f5efe6;
-      --muted: #b8aea0;
-      --accent: #d49b4b;
-      --border: rgba(245, 239, 230, 0.14);
-    }
-    * { box-sizing: border-box; }
-    body {
-      margin: 0;
-      font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
-      background: var(--bg);
-      color: var(--text);
-      line-height: 1.5;
-    }
-    .ltr-num { direction: ltr; unicode-bidi: isolate; display: inline-block; }
-    .sticky-top {
-      position: sticky;
-      top: 0;
-      z-index: 20;
-      background: rgba(17, 16, 14, 0.97);
-      backdrop-filter: blur(8px);
-      border-bottom: 1px solid var(--border);
-    }
-    header { padding: 0.8rem 1rem 0.5rem; }
-    .header-inner {
-      max-width: 1040px;
-      margin: 0 auto;
-      display: flex;
-      flex-wrap: wrap;
-      gap: 0.65rem;
-      align-items: center;
-      justify-content: space-between;
-    }
-    h1 { margin: 0; font-size: 1.15rem; letter-spacing: 0.02em; }
-    .sub { font-size: 0.85rem; color: var(--muted); }
-    .controls { display: flex; flex-wrap: wrap; gap: 0.5rem; align-items: center; }
-    select, button {
-      background: var(--card);
-      color: var(--text);
-      border: 1px solid var(--border);
-      border-radius: 8px;
-      padding: 0.45rem 0.7rem;
-      font-size: 0.92rem;
-      cursor: pointer;
-      white-space: nowrap;
-    }
-    button.primary {
-      background: var(--accent);
-      color: #14110d;
-      border-color: transparent;
-      font-weight: 600;
-    }
-    .cats-wrap { max-width: 1040px; margin: 0 auto; padding: 0 1rem 0.65rem; }
-    .cats {
-      display: flex;
-      flex-wrap: nowrap;
-      gap: 0.45rem;
-      overflow-x: auto;
-      overflow-y: hidden;
-      -webkit-overflow-scrolling: touch;
-      scrollbar-width: none;
-    }
-    .cats::-webkit-scrollbar { display: none; }
-    .cats button { flex: 0 0 auto; }
-    .cats button.active {
-      background: var(--accent);
-      color: #14110d;
-      border-color: transparent;
-      font-weight: 600;
-    }
-    main { max-width: 1040px; margin: 1rem auto 5.5rem; padding: 0 1rem; }
-    .status { font-size: 0.85rem; color: var(--muted); margin-bottom: 1rem; }
-    .menu-section { margin-bottom: 2rem; }
-    .section-header {
-      display: flex;
-      justify-content: space-between;
-      align-items: baseline;
-      border-bottom: 1px solid var(--border);
-      padding-bottom: 0.4rem;
-      margin-bottom: 0.9rem;
-    }
-    .section-header h2 { margin: 0; font-size: 1.15rem; color: var(--accent); }
-    .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(270px, 1fr)); gap: 1rem; }
-    .card {
-      background: var(--card);
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 0.9rem;
-      display: flex;
-      flex-direction: column;
-      gap: 0.5rem;
-    }
-    .img-placeholder {
-      height: 145px;
-      border-radius: 8px;
-      background: var(--surface);
-      border: 1px dashed var(--border);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      color: var(--muted);
-      font-size: 0.85rem;
-      text-align: center;
-      padding: 0.5rem;
-    }
-    .card img.thumb {
-      width: 100%;
-      height: 145px;
-      object-fit: cover;
-      border-radius: 8px;
-      background: var(--surface);
-      display: block;
-    }
-    .row { display: flex; justify-content: space-between; align-items: baseline; gap: 0.5rem; }
-    .price { font-weight: 700; color: var(--accent); white-space: nowrap; }
-    .desc { margin: 0; font-size: 0.9rem; color: var(--muted); }
-    .actions { display: flex; gap: 0.5rem; margin-top: auto; padding-top: 0.35rem; }
-    .cart-bar {
-      position: fixed; left: 0; right: 0; bottom: 0; z-index: 20;
-      background: var(--surface); border-top: 1px solid var(--border); padding: 0.75rem 1rem;
-    }
-    .cart-inner {
-      max-width: 1040px; margin: 0 auto;
-      display: flex; justify-content: space-between; align-items: center; gap: 0.75rem;
-    }
-    .modal-backdrop {
-      position: fixed; inset: 0; z-index: 50;
-      background: rgba(0,0,0,0.72);
-      display: none; align-items: center; justify-content: center; padding: 1rem;
-    }
-    .modal-backdrop.open { display: flex; }
-    .modal-box {
-      width: 100%; max-width: 520px; max-height: 85vh; overflow: auto;
-      background: var(--surface); border: 1px solid var(--border); border-radius: 14px; padding: 1.2rem;
-    }
-  </style>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Matyar Mesopotamische Küche – Sehnde</title>
+<meta name="description" content="Matyar Mesopotamische Küche in Sehnde: Speisekarte, Bestellung, Reservierung, Öffnungszeiten und Anfahrt.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700&family=Marcellus&family=Noto+Naskh+Arabic:wght@400;600&display=swap">
+<style>
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+[hidden]:not([hidden=until-found i]){display:none!important}
+img{max-width:100%}
+/* Layout: sticky lapis header with section nav, photo hero of the real storefront, then order, menu, about, reservation, contact and QR sections; fixed action bar on phones. */
+:root {
+  --bg: #eef2f3;
+  --surface: #ffffff;
+  --fg: #11202c;
+  --muted: #4b5f6e;
+  --line: #cbd7dc;
+  --hero: #12344f;
+  --hero-fg: #f2f6f8;
+  --hero-muted: #b4c7d4;
+  --lapis: #1b4f8a;
+  --accent: #e0a020;
+  --on-accent: #1c1405;
+  --danger: #b3261e;
+  --font-display: "Marcellus", "Times New Roman", serif;
+  --font-body: "Figtree", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-ar: "Noto Naskh Arabic", "Segoe UI", Tahoma, serif;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #0c1821; --surface: #132530; --fg: #e8eff3; --muted: #9db2c0; --line: #25404f;
+    --hero: #0a2236; --hero-fg: #f2f6f8; --hero-muted: #9fb6c6; --lapis: #6fa6e0;
+    --accent: #eab23a; --on-accent: #1c1405; --danger: #ff8a80;
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #0c1821; --surface: #132530; --fg: #e8eff3; --muted: #9db2c0; --line: #25404f;
+  --hero: #0a2236; --hero-fg: #f2f6f8; --hero-muted: #9fb6c6; --lapis: #6fa6e0;
+  --accent: #eab23a; --on-accent: #1c1405; --danger: #ff8a80;
+  color-scheme: dark;
+}
+
+* { box-sizing: border-box; }
+body {
+  background: var(--bg); color: var(--fg);
+  font-family: var(--font-body); font-size: 16px; line-height: 1.5;
+  padding-bottom: 88px;
+}
+body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-area-inset-top, 0px); z-index: 40; background: var(--hero); }
+html[lang="ar"] body, html[lang="ar"] input, html[lang="ar"] select, html[lang="ar"] textarea, html[lang="ar"] button { font-family: var(--font-ar), var(--font-body); }
+h1, h2, h3 { font-family: var(--font-display); font-weight: 400; text-wrap: balance; margin: 0; }
+html[lang="ar"] h1, html[lang="ar"] h2, html[lang="ar"] h3 { font-family: var(--font-ar); font-weight: 600; }
+p { margin: 0; }
+a { color: inherit; }
+:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+bdi, .ltr { unicode-bidi: isolate; direction: ltr; }
+
+.wrap {
+  max-width: 1040px; margin-inline: auto;
+  padding-left: max(16px, env(safe-area-inset-left, 0px));
+  padding-right: max(16px, env(safe-area-inset-right, 0px));
+}
+
+/* header + nav */
+.site-head { position: sticky; top: env(safe-area-inset-top, 0px); z-index: 30; background: var(--hero); color: var(--hero-fg); border-bottom: 1px solid rgba(255,255,255,0.12); }
+.head-row { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding-block: 10px 6px; }
+.brand { display: inline-flex; align-items: center; gap: 10px; font: 400 1.15rem var(--font-display); letter-spacing: 0.01em; white-space: nowrap; }
+html[lang="ar"] .brand { font-family: var(--font-ar); font-weight: 600; }
+.brand svg { flex: none; }
+.langs { display: flex; gap: 4px; }
+.langs button {
+  min-width: 42px; min-height: 36px; border-radius: 6px; border: 1px solid rgba(255,255,255,0.28);
+  background: transparent; color: var(--hero-fg); font: 600 13px var(--font-body); cursor: pointer;
+}
+.langs button[aria-pressed="true"] { background: var(--accent); color: var(--on-accent); border-color: var(--accent); }
+.nav { display: flex; gap: 6px; overflow-x: auto; padding-block: 4px 10px; scrollbar-width: none; }
+.nav::-webkit-scrollbar { display: none; }
+.nav button {
+  flex: none; min-height: 40px; padding: 0 14px; border-radius: 999px; border: 1px solid transparent;
+  background: transparent; color: var(--hero-muted); font: 600 15px var(--font-body); cursor: pointer;
+}
+.nav button:hover { color: var(--hero-fg); }
+.nav button[aria-current="true"] { color: var(--hero-fg); border-color: rgba(255,255,255,0.4); background: rgba(255,255,255,0.08); }
+
+/* hero with photo */
+.hero { position: relative; color: #fff; background: var(--hero); overflow: hidden; }
+.hero-img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 40%; }
+.hero::after { content: ""; position: absolute; inset: 0; background: linear-gradient(to top, rgba(6,20,32,0.94) 8%, rgba(6,20,32,0.55) 55%, rgba(6,20,32,0.5)); }
+.hero .wrap { position: relative; z-index: 1; padding-block: 120px 28px; display: flex; flex-direction: column; gap: 16px; }
+@media (min-width: 720px) { .hero .wrap { padding-block: 200px 40px; } }
+.rating { display: inline-flex; align-items: center; gap: 8px; width: fit-content; font-size: 14px; font-weight: 600; padding: 6px 12px; border-radius: 999px; background: rgba(255,255,255,0.14); }
+.rating .star { color: var(--accent); }
+.hero h1 { font-size: clamp(2.2rem, 9vw, 4rem); line-height: 1.04; max-width: 18ch; }
+.hero .lead { color: #d3e0e8; max-width: 38ch; font-size: 1.05rem; }
+.hero-actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 4px; }
+.btn {
+  display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+  min-height: 48px; padding: 0 20px; border-radius: 8px; border: 1px solid transparent;
+  font: 600 16px var(--font-body); text-decoration: none; cursor: pointer;
+}
+.btn-primary { background: var(--accent); color: var(--on-accent); }
+.btn-ghost { background: rgba(255,255,255,0.08); color: #fff; border-color: rgba(255,255,255,0.45); }
+.btn-solid { background: var(--lapis); color: #fff; }
+:root[data-theme="dark"] .btn-solid { color: #07131c; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .btn-solid { color: #07131c; } }
+.btn-line { background: var(--surface); color: var(--fg); border-color: var(--line); }
+.frieze { display: block; width: 100%; height: 30px; background: var(--hero); }
+
+/* quick facts */
+.facts { display: grid; gap: 12px; grid-template-columns: 1fr; padding-block: 28px 0; }
+@media (min-width: 620px) { .facts { grid-template-columns: repeat(3, 1fr); } }
+.fact { background: var(--surface); border: 1px solid var(--line); border-radius: 10px; padding: 16px; min-width: 0; }
+.label { font-size: 12px; letter-spacing: 0.12em; text-transform: uppercase; color: var(--muted); margin-bottom: 6px; }
+html[lang="ar"] .label { letter-spacing: 0; }
+.value { font-weight: 600; overflow-wrap: anywhere; }
+.numrow { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+.copy { min-height: 36px; padding: 0 12px; border-radius: 6px; border: 1px solid var(--line); background: transparent; color: var(--fg); font: 500 13px var(--font-body); cursor: pointer; }
+.small { font-size: 14px; color: var(--muted); }
+
+/* sections */
+section { padding-block: 44px; scroll-margin-top: 118px; }
+section + section { border-top: 1px solid var(--line); }
+h2 { font-size: clamp(1.7rem, 6vw, 2.4rem); margin-bottom: 8px; }
+.sec-intro { color: var(--muted); max-width: 56ch; margin-bottom: 24px; }
+
+/* order */
+.cards { display: grid; gap: 14px; grid-template-columns: 1fr; }
+@media (min-width: 720px) { .cards { grid-template-columns: 1fr 1fr; } }
+.card { background: var(--surface); border: 1px solid var(--line); border-radius: 12px; padding: 20px; display: flex; flex-direction: column; gap: 14px; min-width: 0; }
+.card .ico { width: 44px; height: 44px; border-radius: 10px; background: var(--hero); color: var(--accent); display: grid; place-items: center; }
+.card h3 { font-size: 1.45rem; }
+.card .links { display: flex; flex-direction: column; gap: 10px; margin-top: auto; }
+.card .links .btn { justify-content: space-between; }
+.arrow { font-size: 18px; }
+html[dir="rtl"] .arrow { transform: scaleX(-1); display: inline-block; }
+
+/* menu placeholder */
+.menu-box { border: 1.5px dashed var(--line); border-radius: 12px; padding: 28px 20px; display: flex; flex-direction: column; gap: 14px; align-items: flex-start; background: var(--surface); }
+.tags { display: flex; flex-wrap: wrap; gap: 8px; }
+.tag { padding: 6px 12px; border-radius: 999px; border: 1px solid var(--line); background: var(--surface); font-size: 14px; font-weight: 600; }
+
+/* about */
+.about { display: grid; gap: 24px; grid-template-columns: 1fr; align-items: start; }
+@media (min-width: 820px) { .about { grid-template-columns: 1fr 1fr; } }
+.about-img { width: 100%; height: auto; border-radius: 12px; display: block; aspect-ratio: 4 / 3; object-fit: cover; }
+.about-text { display: flex; flex-direction: column; gap: 16px; min-width: 0; }
+
+/* map */
+.contact { display: grid; gap: 16px; grid-template-columns: 1fr; }
+@media (min-width: 820px) { .contact { grid-template-columns: 1.2fr 1fr; } }
+.mapcard { background: var(--surface); border: 1px solid var(--line); border-radius: 12px; overflow: hidden; min-width: 0; }
+.mapart { display: block; width: 100%; height: auto; background: var(--bg); }
+.mapbody { padding: 16px; display: flex; flex-direction: column; gap: 12px; }
+.btnrow { display: flex; flex-wrap: wrap; gap: 10px; }
+.infocard { background: var(--surface); border: 1px solid var(--line); border-radius: 12px; padding: 20px; display: flex; flex-direction: column; gap: 16px; min-width: 0; }
+
+/* form */
+.res-wrap { max-width: 620px; }
+form { display: grid; gap: 16px; background: var(--surface); border: 1px solid var(--line); border-radius: 12px; padding: 18px; }
+.row2 { display: grid; gap: 16px; grid-template-columns: 1fr 1fr; }
+@media (max-width: 460px) { .row2 { grid-template-columns: 1fr; } }
+.field { display: flex; flex-direction: column; gap: 6px; min-width: 0; }
+.field label { font-weight: 600; font-size: 14px; }
+input, select, textarea {
+  width: 100%; min-height: 48px; padding: 10px 12px; border-radius: 8px;
+  border: 1px solid var(--line); background: var(--bg); color: var(--fg); font: 16px var(--font-body);
+}
+textarea { min-height: 84px; resize: vertical; }
+.hint { font-size: 13px; color: var(--muted); }
+.err { font-size: 13px; color: var(--danger); }
+input[aria-invalid="true"], select[aria-invalid="true"] { border-color: var(--danger); }
+.summary { display: grid; gap: 14px; background: var(--surface); border: 2px solid var(--accent); border-radius: 12px; padding: 18px; }
+.summary dl { margin: 0; display: grid; grid-template-columns: auto 1fr; gap: 6px 14px; }
+.summary dt { color: var(--muted); }
+.summary dd { margin: 0; font-weight: 600; overflow-wrap: anywhere; }
+.summary .actions { display: flex; flex-wrap: wrap; gap: 10px; }
+
+/* direct order */
+.notice { background: color-mix(in srgb, var(--accent) 22%, transparent); border: 1px solid var(--accent); border-radius: 8px; padding: 10px 14px; font-size: 14px; margin-bottom: 20px; }
+.shop { display: grid; gap: 24px; grid-template-columns: 1fr; align-items: start; }
+@media (min-width: 900px) { .shop { grid-template-columns: 1.3fr 1fr; } .cart { position: sticky; top: 130px; } }
+#menuList { min-width: 0; }
+.menu-cat { display: flex; flex-direction: column; gap: 8px; margin-bottom: 22px; }
+.menu-cat h3 { font-size: 1.4rem; margin-bottom: 4px; }
+.item { display: grid; grid-template-columns: 1fr auto auto; gap: 12px; align-items: center; background: var(--surface); border: 1px solid var(--line); border-radius: 10px; padding: 12px 14px; }
+.item-info { min-width: 0; }
+.item-name { font-weight: 600; }
+.item-price { font-weight: 600; font-variant-numeric: tabular-nums; }
+.stepper { display: inline-flex; align-items: center; gap: 4px; }
+.stepper button { width: 40px; height: 40px; border-radius: 8px; border: 1px solid var(--line); background: var(--bg); color: var(--fg); font: 600 20px var(--font-body); cursor: pointer; }
+.stepper span { min-width: 24px; text-align: center; font-weight: 600; font-variant-numeric: tabular-nums; }
+@media (max-width: 460px) { .item { grid-template-columns: 1fr auto; } .item-price { grid-column: 1; } .stepper { grid-row: 1 / span 2; grid-column: 2; } }
+.cart { background: var(--surface); border: 1px solid var(--line); border-radius: 12px; padding: 18px; display: flex; flex-direction: column; gap: 14px; min-width: 0; }
+.cart form { border: 0; padding: 0; background: transparent; }
+.cartlines { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 6px; }
+.cartlines li { display: flex; justify-content: space-between; gap: 12px; font-variant-numeric: tabular-nums; }
+.cartlines .empty { color: var(--muted); }
+.cart-total { display: flex; justify-content: space-between; font-size: 1.15rem; border-top: 1px solid var(--line); padding-top: 12px; font-variant-numeric: tabular-nums; }
+.check { display: flex; gap: 10px; align-items: flex-start; }
+.check input { width: 22px; min-height: 22px; height: 22px; flex: none; margin-top: 2px; }
+.check label { font-weight: 400; font-size: 14px; }
+
+/* story page */
+.tablet { margin: 0; display: flex; flex-direction: column; gap: 8px; width: 100%; max-width: 340px; }
+.tablet svg { width: 100%; height: auto; display: block; }
+.tablet figcaption { font-size: 13px; color: var(--muted); }
+.srclist { margin: 0; padding-inline-start: 20px; display: flex; flex-direction: column; gap: 6px; max-width: 68ch; }
+.srclist a { overflow-wrap: anywhere; }
+
+/* reviews */
+.rev { display: grid; grid-template-columns: 1fr; gap: 28px; align-items: center; background: var(--surface); border: 1px solid var(--line); border-radius: 12px; padding: 22px; }
+@media (max-width: 520px) { .rev { grid-template-columns: 1fr; gap: 18px; } }
+.rev-score { display: flex; flex-direction: column; gap: 4px; }
+.rev-score .big { font-family: var(--font-display); font-size: 4.2rem; line-height: 1; }
+.stars { font-size: 1.5rem; letter-spacing: 2px; line-height: 1.2; background: linear-gradient(90deg, var(--accent) 96%, var(--line) 96%); -webkit-background-clip: text; background-clip: text; color: transparent; width: fit-content; }
+.rev-body { display: flex; flex-direction: column; gap: 16px; min-width: 0; }
+
+/* qr */
+.qrbox { display: flex; flex-wrap: wrap; gap: 20px; align-items: center; }
+.qrtile { background: #fff; padding: 12px; border-radius: 10px; border: 1px solid var(--line); line-height: 0; }
+.qrtile img, .qrtile canvas { max-width: 100%; height: auto; }
+.qrtext { flex: 1 1 240px; min-width: 0; display: flex; flex-direction: column; gap: 8px; }
+.qrurl { font-size: 13px; color: var(--muted); overflow-wrap: anywhere; }
+
+footer { background: var(--hero); color: var(--hero-muted); padding-block: 28px; font-size: 14px; }
+footer .wrap { display: flex; flex-direction: column; gap: 6px; }
+footer strong { color: var(--hero-fg); font-weight: 600; }
+footer a { color: var(--hero-fg); }
+.legal { max-width: 760px; display: flex; flex-direction: column; gap: 14px; align-items: flex-start; }
+.legal h2 { margin-top: 8px; }
+.legal h3 { font-size: 1.15rem; margin-top: 10px; }
+.legal p { max-width: 68ch; }
+.todo { background: #fff3a0; color: #000; outline: 2px dashed #d08a00; padding: 0 4px; border-radius: 4px; }
+
+/* action bar */
+.bar {
+  position: fixed; inset: auto 0 0 0; z-index: 30; background: var(--surface); border-top: 1px solid var(--line);
+  padding: 10px max(16px, env(safe-area-inset-right, 0px)) calc(10px + env(safe-area-inset-bottom, 0px)) max(16px, env(safe-area-inset-left, 0px));
+}
+.bar .in { max-width: 1040px; margin-inline: auto; display: grid; grid-template-columns: 1fr 1fr 1.2fr; gap: 8px; }
+.bar .btn { padding: 0 8px; font-size: 15px; }
+@media (min-width: 900px) { .bar { display: none; } body { padding-bottom: 0; } }
+
+.toast {
+  position: fixed; z-index: 50; display: flex; flex-wrap: wrap; align-items: center; gap: 8px 10px; justify-content: center;
+  left: max(16px, env(safe-area-inset-left, 0px)); right: max(16px, env(safe-area-inset-right, 0px));
+  bottom: calc(82px + env(safe-area-inset-bottom, 0px));
+  max-width: 520px; margin-inline: auto; padding: 12px 14px; border-radius: 10px;
+  background: var(--surface); color: var(--fg); border: 1px solid var(--line); box-shadow: 0 6px 24px rgba(0,0,0,0.25); font-weight: 600;
+}
+@media (min-width: 900px) { .toast { bottom: calc(20px + env(safe-area-inset-bottom, 0px)); } }
+@media (prefers-reduced-motion: no-preference) { html { scroll-behavior: smooth; } }
+</style>
 </head>
 <body>
-  <div class="sticky-top" id="stickyTop">
-    <header>
-      <div class="header-inner">
-        <div>
-          <h1 id="brandTitle">MESOPOTAMİA KÜCHE SEHNDE</h1>
-          <div class="sub">Breite Str. 35, 31319 Sehnde</div>
+<header class="site-head">
+  <div class="wrap">
+    <div class="head-row">
+      <span class="brand">
+        <svg width="26" height="26" viewBox="0 0 26 26" aria-hidden="true" focusable="false"><path d="M3 21 L13 21 L8 5 Z" fill="var(--accent)"/><path d="M15 12 L24 12 L24 16 L15 16 Z" fill="var(--accent)" opacity="0.75"/></svg>
+        <span>Matyar</span>
+      </span>
+      <div class="langs" role="group" aria-label="Sprache / Language">
+        <button type="button" data-lang="de" aria-pressed="true">DE</button>
+        <button type="button" data-lang="en" aria-pressed="false">EN</button>
+        <button type="button" data-lang="tr" aria-pressed="false">TR</button>
+        <button type="button" data-lang="ar" aria-pressed="false">AR</button>
+      </div>
+    </div>
+    <nav class="nav view-main" aria-label="Navigation">
+      <button type="button" data-go="top" data-i18n="nHome" aria-current="true">Start</button>
+      <button type="button" data-go="order" data-i18n="nOrder">Bestellen</button>
+      <button type='button' data-go='shop' data-i18n='nShop'>Direkt bestellen</button>
+      <button type="button" data-go="menu" data-i18n="nMenu">Speisekarte</button>
+      <button type="button" data-go="about" data-i18n="nAbout">Über uns</button>
+      <button type='button' data-story='1' data-i18n='nStory'>Unsere Küche</button>
+      <button type="button" data-go="reviews" data-i18n="nReviews">Bewertungen</button>
+      <button type="button" data-go="reserve" data-i18n="nReserve">Reservieren</button>
+      <button type="button" data-go="contact" data-i18n="nContact">Kontakt</button>
+    </nav>
+  </div>
+</header>
+
+<div id="top" class="hero view-main">
+  <img class="hero-img" onerror="this.style.display='none'" src="hero.jpg" alt="Außenansicht des Restaurants an der Breiten Straße in Sehnde" width="1024" height="744">
+  <div class="wrap">
+    
+    <h1>Matyar Mesopotamische Küche</h1>
+    <p class="lead" data-i18n="lead">Orientalische Küche mitten in Sehnde. Zum Essen vor Ort, zum Mitnehmen oder zum Liefern lassen.</p>
+    <div class="hero-actions">
+      <button type="button" class="btn btn-primary" data-go="reserve" data-i18n="reserve">Tisch reservieren</button>
+      <button type="button" class="btn btn-ghost" data-go="order" data-i18n="orderNow">Online bestellen</button>
+    </div>
+  </div>
+</div>
+<svg class="frieze view-main" viewBox="0 0 600 30" preserveAspectRatio="xMidYMax slice" aria-hidden="true" focusable="false">
+  <defs>
+    <pattern id="wedges" width="60" height="30" patternUnits="userSpaceOnUse">
+      <path d="M6 22 L22 22 L14 6 Z" fill="var(--accent)"/>
+      <path d="M26 14 L44 14 L44 18 L26 18 Z" fill="var(--accent)" opacity="0.7"/>
+      <path d="M30 22 L34 6 L38 22 Z" fill="var(--accent)" opacity="0.45"/>
+      <path d="M46 22 L56 10 L58 22 Z" fill="var(--accent)" opacity="0.7"/>
+    </pattern>
+  </defs>
+  <rect x="0" y="0" width="600" height="30" fill="url(#wedges)"/>
+</svg>
+
+<main class="view-main">
+  <div class="wrap">
+    <div class="facts">
+      <div class="fact">
+        <div class="label" data-i18n="addrLabel">Adresse</div>
+        <div class="value">Breite Straße 35<br>31319 Sehnde</div>
+      </div>
+      <div class="fact">
+        <div class="label" data-i18n="hoursLabel">Öffnungszeiten</div>
+        <div class="value" data-i18n="hoursVal">Täglich 11:30 – 22:00 Uhr</div>
+        <div class="small" data-i18n="hoursNote">An Feiertagen können die Zeiten abweichen.</div>
+      </div>
+      <div class="fact">
+        <div class="label" data-i18n="phoneLabel">Telefon</div>
+        <div class="value numrow">
+          <a href="tel:+4917631500934" class="ltr"><bdi>+49 176 31500934</bdi></a>
+          <button type="button" class="copy" id="copyPhone" data-i18n="copy">Kopieren</button>
         </div>
-        <div class="controls">
-          <select id="langSelect" aria-label="Language">
-            <option value="de">🇩🇪 Deutsch</option>
-            <option value="en">🇬🇧 English</option>
-            <option value="tr">🇹🇷 Türkçe</option>
-            <option value="ar">🇸🇦 العربية</option>
-          </select>
-          <button id="openCartBtn" class="primary" type="button">Warenkorb (0)</button>
+      </div>
+    </div>
+  </div>
+
+  <section id="order">
+    <div class="wrap">
+      <h2 data-i18n="orderTitle">Bestellen</h2>
+      <p class="sec-intro" data-i18n="orderIntro">Wählen Sie Lieferung oder Abholung. Sie gelangen direkt auf die Bestellseite des Partners.</p>
+      <div class="cards">
+        <div class="card">
+          <div class="ico" aria-hidden="true">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="6" cy="17" r="3"/><circle cx="18" cy="17" r="3"/><path d="M9 17h6M6 14l3-7h4M13 7l3 10M16 7h3"/></svg>
+          </div>
+          <h3 data-i18n="deliveryTitle">Lieferung</h3>
+          <p class="small" data-i18n="deliveryText">Das Essen kommt zu Ihnen nach Hause. Liefergebühren richten sich nach dem Anbieter.</p>
+          <div class="links">
+            <a class="btn btn-primary" id="lnkLieferando" href="#" target="_blank" rel="noopener"><span>Lieferando</span><span class="arrow" aria-hidden="true">→</span></a>
+          </div>
+        </div>
+        <div class="card">
+          <div class="ico" aria-hidden="true">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 8h14l-1 12H6L5 8Z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/></svg>
+          </div>
+          <h3 data-i18n="pickupTitle">Abholung</h3>
+          <p class="small" data-i18n="pickupText">Online bestellen und im Restaurant abholen, Breite Straße 35.</p>
+          <div class="links">
+            <button type='button' class='btn btn-primary' data-go='shop'><span data-i18n='directOrder'>Direkt bestellen</span><span class='arrow' aria-hidden='true'>→</span></button>
+            <a class='btn btn-line' id='lnkLieferandoPickup' href="#" target="_blank" rel="noopener"><span>Lieferando</span><span class="arrow" aria-hidden="true">→</span></a>
+          </div>
         </div>
       </div>
-    </header>
-    <div class="cats-wrap">
-      <nav id="categories" class="cats" aria-label="Kategorien"></nav>
     </div>
-  </div>
+  </section>
 
-  <main>
-    <div id="status" class="status">Lade Speisekarte…</div>
-    <div id="menuSections"></div>
-  </main>
-
-  <div class="cart-bar">
-    <div class="cart-inner">
-      <span id="cartSummary">0 Artikel · 0,00 €</span>
-      <div style="display:flex;gap:0.5rem;align-items:center;">
-        <button id="topBtn" type="button" title="Top" aria-label="Top">🔝</button>
-        <button id="checkoutBtn" class="primary" type="button">Bestellung senden</button>
+  <section id='shop'>
+    <div class='wrap'>
+      <h2 data-i18n='shopTitle'>Direkt bestellen</h2>
+      <p class='sec-intro' data-i18n='shopIntro'>Wählen Sie Ihre Gerichte und holen Sie sie im Restaurant ab. Die Bestellung geht per WhatsApp an uns und gilt, sobald wir sie bestätigen. Bezahlt wird bei Abholung.</p>
+      <p class='notice' id='menuExample' data-i18n='shopExample'>Beispielmenü: Gerichte und Preise werden durch die echte Speisekarte ersetzt.</p>
+      <div class='shop'>
+        <div id='menuList'></div>
+        <div class='cart'>
+          <h3 data-i18n='cartTitle'>Ihre Bestellung</h3>
+          <ul class='cartlines' id='cartLines'></ul>
+          <div class='err' id='eoCart' role='alert'></div>
+          <div class='cart-total'><span data-i18n='total'>Gesamt</span><strong id='cartTotal'>0,00 €</strong></div>
+          <form id='orderForm' novalidate>
+            <div class='field'>
+              <label for='oName' data-i18n='fName'>Name</label>
+              <input id='oName' name='name' type='text' autocomplete='name' required>
+              <div class='err' id='eoName' role='alert'></div>
+            </div>
+            <div class='field'>
+              <label for='oPhone' data-i18n='fPhone'>Ihre Telefonnummer</label>
+              <input id='oPhone' name='tel' type='tel' inputmode='tel' autocomplete='tel' placeholder='+49 ...' required>
+              <div class='err' id='eoPhone' role='alert'></div>
+            </div>
+            <div class='field'>
+              <label for='oTime' data-i18n='oTime'>Abholzeit (heute)</label>
+              <select id='oTime' name='time' required></select>
+              <div class='hint' id='slotNote'></div>
+              <div class='err' id='eoTime' role='alert'></div>
+            </div>
+            <div class='field'>
+              <label for='oNotes' data-i18n='fNotes'>Hinweise (optional)</label>
+              <textarea id='oNotes' name='notes' maxlength='300'></textarea>
+            </div>
+            <div class='field'>
+              <div class='check'><input type='checkbox' id='oTerms'><label for='oTerms' data-i18n='oTerms'>Ich bestelle verbindlich zur Abholung. Wird die Bestellung nicht abgeholt, darf das Restaurant den Bestellwert verlangen.</label></div>
+              <div class='err' id='eoTerms' role='alert'></div>
+            </div>
+            <button type='submit' class='btn btn-primary' data-i18n='oSubmit'>Bestellung prüfen</button>
+          </form>
+          <div class='summary' id='orderSummary' hidden>
+            <h3 data-i18n='osTitle'>Ihre Bestellung prüfen</h3>
+            <dl id='osList'></dl>
+            <p class='small' data-i18n='osWarn'>Die Bestellung ist noch nicht gesendet. Tippen Sie auf WhatsApp oder SMS. Sie gilt, sobald das Restaurant sie bestätigt hat.</p>
+            <div class='actions'>
+              <a class='btn btn-primary' id='osWa' href='#' target='_blank' rel='noopener' data-i18n='sendWa'>Per WhatsApp senden</a>
+              <a class='btn btn-solid' id='osSms' href='#' data-i18n='sendSms'>Per SMS senden</a>
+              <button type='button' class='btn btn-line' id='osCopy' data-i18n='sumCopy'>Text kopieren</button>
+              <button type='button' class='btn btn-line' id='osEdit' data-i18n='sumEdit'>Ändern</button>
+            </div>
+          </div>
+        </div>
       </div>
     </div>
-  </div>
+  </section>
 
-  <div id="detailModal" class="modal-backdrop">
-    <div class="modal-box">
-      <h2 id="detailTitle" style="margin-top:0"></h2>
-      <p id="detailDesc"></p>
-      <p><strong id="detailAllergenLabel"></strong> <span id="detailAllergens"></span></p>
-      <div style="display:flex;justify-content:flex-end;margin-top:1rem;">
-        <button id="closeDetailBtn" type="button">Schließen</button>
+  <section id="menu">
+    <div class="wrap">
+      <h2 data-i18n="menuTitle">Speisekarte</h2>
+      <div class="menu-box">
+        <p data-i18n="menuSoon">Unsere Speisekarte mit allen Gerichten und Preisen folgt hier in Kürze.</p>
       </div>
     </div>
-  </div>
+  </section>
 
-  <div id="cartModal" class="modal-backdrop">
-    <div class="modal-box">
-      <h2 id="cartHeading" style="margin-top:0">Bestellung</h2>
-      <div id="cartItems"></div>
-      <p id="cartTotal" style="font-weight:700;"></p>
-      <div style="display:flex;gap:0.5rem;justify-content:flex-end;flex-wrap:wrap;margin-top:1rem;">
-        <button id="clearCartBtn" type="button">Leeren</button>
-        <button id="sendWhatsappBtn" class="primary" type="button">Per WhatsApp senden</button>
-        <button id="closeCartBtn" type="button">Schließen</button>
+  <section id="about">
+    <div class="wrap">
+      <div class="about">
+        <img class="about-img" onerror="this.style.display='none'" src="hero.jpg" alt="Eingang und Terrasse des Restaurants" loading="lazy" width="1024" height="744">
+        <div class="about-text">
+          <h2 data-i18n="aboutTitle">Über uns</h2>
+          <p data-i18n="aboutText">Matyar liegt an der Breiten Straße im Zentrum von Sehnde. Bei uns gibt es orientalische Gerichte, vegane Optionen und Plätze im Freien.</p>
+          <div class="tags">
+            <span class="tag" data-i18n="tagOutdoor">Plätze im Freien</span>
+            <span class="tag" data-i18n="tagVegan">Vegane Optionen</span>
+            <span class="tag" data-i18n="tagTakeaway">Zum Mitnehmen</span>
+            <span class="tag" data-i18n="tagRoom">Separater Raum</span>
+            <span class="tag" data-i18n="tagHappy">Happy-Hour-Essen</span>
+          </div>
+          <div class="btnrow">
+            <button type='button' class='btn btn-primary' data-story='1' data-i18n='storyMore'>Mehr über unsere Küche</button>
+            <a class="btn btn-line" id="lnkReviews" href="#" target="_blank" rel="noopener" data-i18n="reviews">Bewertungen auf Google</a>
+          </div>
+        </div>
       </div>
     </div>
+  </section>
+
+  <section id="reviews">
+    <div class="wrap">
+      <h2 data-i18n="revTitle">Bewertungen</h2>
+      <p class="sec-intro" data-i18n="revIntro">Das sagen unsere Gäste auf Google.</p>
+      <div class="rev">
+        <div class="rev-body">
+          <div>
+            <div class="label" data-i18n="revTopicsLabel">Gäste loben</div>
+            <div class="tags">
+              <span class="tag" data-i18n="tpAuth">authentisch</span>
+              <span class="tag" data-i18n="tpTasty">lecker</span>
+              <span class="tag" data-i18n="tpVaried">vielfältig</span>
+              <span class="tag" data-i18n="tpFriendly">freundlich</span>
+            </div>
+          </div>
+          <div class="btnrow">
+            <a class="btn btn-primary" id="lnkReviewsRead" href="#" target="_blank" rel="noopener" data-i18n="revRead">Alle Bewertungen lesen</a>
+            <a class="btn btn-line" id="lnkReviewsWrite" href="#" target="_blank" rel="noopener" data-i18n="revWrite">Bewertung schreiben</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="reserve">
+    <div class="wrap">
+      <div class="res-wrap">
+        <h2 data-i18n="resTitle">Tisch reservieren</h2>
+        <p class="sec-intro" data-i18n="resIntro">Füllen Sie das Formular aus. Danach senden Sie die Anfrage mit einem Tipp per WhatsApp oder SMS an das Restaurant.</p>
+
+        <form id="resForm" novalidate>
+          <div class="field">
+            <label for="fName" data-i18n="fName">Name</label>
+            <input id="fName" name="name" type="text" autocomplete="name" required>
+            <div class="err" id="eName" role="alert"></div>
+          </div>
+          <div class="field">
+            <label for="fPhone" data-i18n="fPhone">Ihre Telefonnummer</label>
+            <input id="fPhone" name="tel" type="tel" inputmode="tel" autocomplete="tel" placeholder="+49 ..." required>
+            <div class="hint" data-i18n="phoneHint">Ihr Gerät kann die Nummer automatisch einfügen. Über WhatsApp oder SMS sieht das Restaurant Ihre Nummer ohnehin.</div>
+            <div class="err" id="ePhone" role="alert"></div>
+          </div>
+          <div class="row2">
+            <div class="field">
+              <label for="fDate" data-i18n="fDate">Datum</label>
+              <input id="fDate" name="date" type="date" required>
+              <div class="err" id="eDate" role="alert"></div>
+            </div>
+            <div class="field">
+              <label for="fTime" data-i18n="fTime">Uhrzeit</label>
+              <select id="fTime" name="time" required></select>
+              <div class="err" id="eTime" role="alert"></div>
+            </div>
+          </div>
+          <div class="field">
+            <label for="fGuests" data-i18n="fGuests">Personen</label>
+            <select id="fGuests" name="guests"></select>
+          </div>
+          <div class="field">
+            <label for="fNotes" data-i18n="fNotes">Hinweise (optional)</label>
+            <textarea id="fNotes" name="notes" maxlength="300"></textarea>
+          </div>
+          <button type="submit" class="btn btn-primary" data-i18n="submit">Anfrage vorbereiten</button>
+        </form>
+
+        <div class="summary" id="summary" hidden>
+          <h3 data-i18n="sumTitle">Ihre Anfrage</h3>
+          <dl id="sumList"></dl>
+          <p class="small" data-i18n="sumWarn">Die Anfrage ist noch nicht gesendet. Tippen Sie auf WhatsApp oder SMS, damit sie beim Restaurant ankommt. Erst die Bestätigung des Restaurants gilt als Reservierung.</p>
+          <div class="actions">
+            <a class="btn btn-primary" id="sendWa" href="#" target="_blank" rel="noopener" data-i18n="sendWa">Per WhatsApp senden</a>
+            <a class="btn btn-solid" id="sendSms" href="#" data-i18n="sendSms">Per SMS senden</a>
+            <button type="button" class="btn btn-line" id="sumCopy" data-i18n="sumCopy">Text kopieren</button>
+            <button type="button" class="btn btn-line" id="sumEdit" data-i18n="sumEdit">Ändern</button>
+          </div>
+          <p class="hint"><span data-i18n="sumTo">Nummer des Restaurants:</span> <span class="ltr"><bdi>+49 176 31500934</bdi></span></p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="contact">
+    <div class="wrap">
+      <h2 data-i18n="contactTitle">Kontakt und Anfahrt</h2>
+      <div class="contact">
+        <div class="mapcard">
+          <svg class="mapart" viewBox="0 0 600 260" role="img" aria-label="Kartenskizze mit Standortmarkierung" preserveAspectRatio="xMidYMid slice">
+            <rect width="600" height="260" fill="var(--bg)"/>
+            <g stroke="var(--line)" stroke-width="14" stroke-linecap="round" fill="none">
+              <path d="M-10 70 L610 110"/><path d="M120 -10 L170 270"/><path d="M430 -10 L400 270"/><path d="M-10 200 L610 180"/>
+            </g>
+            <g stroke="var(--surface)" stroke-width="8" stroke-linecap="round" fill="none">
+              <path d="M-10 70 L610 110"/><path d="M120 -10 L170 270"/><path d="M430 -10 L400 270"/><path d="M-10 200 L610 180"/>
+            </g>
+            <g fill="var(--lapis)" opacity="0.14">
+              <rect x="200" y="20" width="150" height="60" rx="6"/><rect x="450" y="130" width="120" height="50" rx="6"/>
+              <rect x="20" y="120" width="80" height="50" rx="6"/><rect x="210" y="205" width="140" height="40" rx="6"/>
+            </g>
+            <g transform="translate(300 128)">
+              <circle r="34" fill="var(--accent)" opacity="0.25"/>
+              <path d="M0 -34 C-17 -34 -26 -22 -26 -10 C-26 6 0 30 0 30 C0 30 26 6 26 -10 C26 -22 17 -34 0 -34 Z" fill="var(--lapis)"/>
+              <circle cx="0" cy="-12" r="9" fill="var(--accent)"/>
+            </g>
+          </svg>
+          <div class="mapbody">
+            <div><strong>Matyar Mesopotamische Küche</strong><br>Breite Straße 35, 31319 Sehnde</div>
+            <div class="btnrow">
+              <a class="btn btn-solid" id="mapOpen" href="#" target="_blank" rel="noopener" data-i18n="mapOpen">In Google Maps ansehen</a>
+              <a class="btn btn-line" id="mapRoute" href="#" target="_blank" rel="noopener" data-i18n="mapRoute">Route planen</a>
+            </div>
+            <p class="small" data-i18n="mapNote">Google Maps öffnet sich in einem neuen Tab oder in Ihrer Karten-App.</p>
+          </div>
+        </div>
+        <div class="infocard">
+          <div>
+            <div class="label" data-i18n="addrLabel">Adresse</div>
+            <div class="value">Breite Straße 35<br>31319 Sehnde</div>
+          </div>
+          <div>
+            <div class="label" data-i18n="hoursLabel">Öffnungszeiten</div>
+            <div class="value" data-i18n="hoursVal">Täglich 11:30 – 22:00 Uhr</div>
+          </div>
+          <div>
+            <div class="label" data-i18n="phoneLabel">Telefon</div>
+            <div class="value"><a href="tel:+4917631500934" class="ltr"><bdi>+49 176 31500934</bdi></a></div>
+          </div>
+          <a class="btn btn-primary" href="tel:+4917631500934" data-i18n="barCall">Anrufen</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="qr">
+    <div class="wrap">
+      <h2 data-i18n="qrTitle">QR-Code</h2>
+      <div class="qrbox">
+        <div class="qrtile" id="qr-code"></div>
+        <div class="qrtext">
+          <p data-i18n="qrText">Scannen Sie den Code mit der Handykamera, um diese Seite mit Adresse, Karte und Reservierung zu öffnen.</p>
+          <p class="qrurl ltr" id="qrUrl"></p>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<section id='story' hidden>
+  <div class='wrap legal'>
+    <button type='button' class='btn btn-line' id='storyBack' data-i18n='storyBack'>Zurück zur Startseite</button>
+    <h2 data-i18n='storyTitle'>Die Küche Mesopotamiens</h2>
+    <p class='sec-intro' data-i18n='storyIntro'>Unser Restaurant trägt den Namen einer der ältesten Kulturlandschaften der Welt. Hier lesen Sie, woher er kommt und was die Menschen dort vor Jahrtausenden aßen.</p>
+    <figure class='tablet'>
+      <svg viewBox='0 0 320 170' role='img' aria-label='Tontafel mit Keilschrift'>
+        <defs>
+          <pattern id='wedgesT' width='40' height='34' patternUnits='userSpaceOnUse'>
+            <path d='M4 8 L16 8 L10 24 Z' fill='var(--fg)'/>
+            <path d='M20 14 L36 14 L36 18 L20 18 Z' fill='var(--fg)'/>
+            <path d='M22 6 L26 6 L26 28 L22 28 Z' fill='var(--fg)' opacity='0.6'/>
+          </pattern>
+        </defs>
+        <rect x='10' y='10' width='300' height='150' rx='26' fill='var(--accent)' opacity='0.3'/>
+        <rect x='10' y='10' width='300' height='150' rx='26' fill='none' stroke='var(--accent)' stroke-width='3'/>
+        <rect x='40' y='34' width='240' height='102' fill='url(#wedgesT)'/>
+      </svg>
+      <figcaption data-i18n='storyFig'>Zeichnung einer Tontafel mit Keilschrift</figcaption>
+    </figure>
+    <h3 data-i18n='s1t'>Das Land zwischen den Flüssen</h3>
+    <p data-i18n='s1p'>Mesopotamien ist griechisch und bedeutet „zwischen den Flüssen“. Gemeint sind Euphrat und Tigris. Das Gebiet liegt im heutigen Irak und reicht in Teile von Syrien, der Türkei und des Iran. Hier entstanden früh Städte, und hier entwickelte sich die Keilschrift, eine der ältesten Schriften der Welt.</p>
+    <h3 data-i18n='s2t'>Was auf den Tisch kam</h3>
+    <p data-i18n='s2p'>Gerste war das wichtigste Getreide. Dazu kamen Emmer, Datteln, Sesam, Linsen, Kichererbsen, Bohnen, Zwiebeln, Knoblauch und Lauch. Man hielt Schafe, Ziegen und Rinder und nutzte Fleisch und Milch. Auch Granatäpfel, Feigen und Äpfel wuchsen dort. Das häufigste alkoholische Getränk war Gerstenbier.</p>
+    <h3 data-i18n='s3t'>Die ältesten bekannten Rezepte</h3>
+    <p data-i18n='s3p'>Um 1750 v. Chr. schrieb man Rezepte auf Tontafeln, in Keilschrift auf Akkadisch. Die Tafeln liegen heute in der Babylonian Collection der Yale University. Die am besten erhaltene Tafel enthält 25 Rezepte, vor allem Eintöpfe mit Fleisch. Zutaten sind unter anderem Lamm, Zwiebel, Lauch, Knoblauch, Milch, Bier und Koriander. Der französische Assyriologe Jean Bottéro übersetzte die Texte; sein Buch „The Oldest Cuisine in the World“ erschien 2004 auf Englisch.</p>
+    <h3 data-i18n='s4t'>Heute</h3>
+    <p data-i18n='s4p'>Viele dieser Grundzutaten gehören bis heute zur Küche der Region, etwa Gerste, Linsen, Kichererbsen, Datteln, Zwiebeln und Knoblauch. Der Name unseres Restaurants erinnert an diese lange Tradition.</p>
+    <h3 data-i18n='storySrc'>Quellen</h3>
+    <ul class='srclist'>
+      <li><a href='https://en.wikipedia.org/wiki/Yale_culinary_tablets' target='_blank' rel='noopener'>Yale culinary tablets (Wikipedia)</a></li>
+      <li><a href='https://en.wikipedia.org/wiki/Sumerian_cuisine' target='_blank' rel='noopener'>Sumerian cuisine (Wikipedia)</a></li>
+      <li><a href='https://www.historyofinformation.com/detail.php?id=2212' target='_blank' rel='noopener'>Cuneiform Cuisine: The Earliest Surviving Recipes (historyofinformation.com)</a></li>
+      <li>Jean Bottéro, The Oldest Cuisine in the World: Cooking in Mesopotamia, University of Chicago Press, 2004</li>
+    </ul>
   </div>
+</section>
 
-  <script>
-    (function () {
-      var SHEET_ID = "1wFG8QbyTU3FbbpjSoPQS5zI1LC61aLTNDKVOEe6ho40";
-      var CACHE_KEY = "mesopotamia_menu_cache_v11";
-      var RTL = { ar: true };
+<!-- ================= TODO-FILL: IMPRESSUM ================= -->
+<!-- Suche im Code nach "TODO-FILL" und ersetze alle gelb markierten Platzhalter. -->
+<section id="legal" hidden>
+  <div class="wrap legal">
+    <button type="button" class="btn btn-line" id="legalBack">Zurück zur Startseite</button>
+    <h2>Impressum</h2>
+    <h3>Angaben gemäß § 5 DDG</h3>
+    <!-- TODO-FILL: Name des Inhabers bzw. Firma mit Rechtsform -->
+    <p><span class="todo">[TODO-FILL: Vor- und Nachname des Inhabers bzw. Firma mit Rechtsform]</span><br>Matyar Mesopotamische Küche<br>Breite Straße 35<br>31319 Sehnde</p>
+    <h3>Vertreten durch</h3>
+    <!-- TODO-FILL: Vertretungsberechtigte Person -->
+    <p><span class="todo">[TODO-FILL: Vor- und Nachname des Inhabers bzw. Geschäftsführers]</span></p>
+    <h3>Kontakt</h3>
+    <!-- TODO-FILL: E-Mail-Adresse -->
+    <p>Telefon: <span class="ltr"><bdi>+49 176 31500934</bdi></span><br>E-Mail: <span class="todo">[TODO-FILL: E-Mail-Adresse]</span></p>
+    <h3>Registereintrag</h3>
+    <!-- TODO-FILL: Registergericht und Nummer, nur falls eingetragen, sonst Abschnitt löschen -->
+    <p>Registergericht: <span class="todo">[TODO-FILL: Amtsgericht, falls eingetragen]</span><br>Registernummer: <span class="todo">[TODO-FILL: HRB-Nummer, falls vorhanden]</span></p>
+    <h3>Umsatzsteuer-ID</h3>
+    <!-- TODO-FILL: USt-IdNr., falls vorhanden, sonst Abschnitt löschen -->
+    <p>Umsatzsteuer-Identifikationsnummer gemäß § 27 a Umsatzsteuergesetz: <span class="todo">[TODO-FILL: USt-IdNr., falls vorhanden]</span></p>
+    <h3>Verantwortlich für den Inhalt nach § 18 Abs. 2 MStV</h3>
+    <!-- TODO-FILL: Name -->
+    <p><span class="todo">[TODO-FILL: Vor- und Nachname]</span>, Breite Straße 35, 31319 Sehnde</p>
+    <h3>Gerichtsstand</h3>
+    <!-- TODO-FILL: Gerichtsstand vorläufig Hannover, bei Bedarf ändern -->
+    <p>Gerichtsstand ist, soweit gesetzlich zulässig, <span class="todo">Hannover [TODO-FILL: vorläufig, bitte prüfen]</span>. Zwingende gesetzliche Gerichtsstände, insbesondere für Verbraucher, bleiben unberührt.</p>
+    <h3>Verbraucherstreitbeilegung</h3>
+    <p>Wir sind nicht bereit und nicht verpflichtet, an Streitbeilegungsverfahren vor einer Verbraucherschlichtungsstelle teilzunehmen.</p>
+    <h3>Haftung für Inhalte</h3>
+    <p>Als Diensteanbieter sind wir nach den allgemeinen Gesetzen für eigene Inhalte auf diesen Seiten verantwortlich. Wir sind jedoch nicht verpflichtet, übermittelte oder gespeicherte fremde Informationen zu überwachen oder nach Umständen zu forschen, die auf eine rechtswidrige Tätigkeit hinweisen. Verpflichtungen zur Entfernung oder Sperrung der Nutzung von Informationen nach den allgemeinen Gesetzen bleiben unberührt. Eine Haftung ist erst ab dem Zeitpunkt der Kenntnis einer konkreten Rechtsverletzung möglich. Bei Bekanntwerden entsprechender Rechtsverletzungen entfernen wir diese Inhalte umgehend.</p>
+    <h3>Haftung für Links</h3>
+    <p>Unser Angebot enthält Links zu externen Websites Dritter, auf deren Inhalte wir keinen Einfluss haben, zum Beispiel zu Bestellportalen und zu Google Maps. Für diese fremden Inhalte kann keine Gewähr übernommen werden. Für die Inhalte der verlinkten Seiten ist stets der jeweilige Anbieter verantwortlich. Bei Bekanntwerden von Rechtsverletzungen entfernen wir solche Links umgehend.</p>
+    <h3>Urheberrecht</h3>
+    <p>Die durch uns erstellten Inhalte und Werke auf diesen Seiten unterliegen dem deutschen Urheberrecht. Vervielfältigung, Bearbeitung, Verbreitung und jede Art der Verwertung außerhalb der Grenzen des Urheberrechts bedürfen der schriftlichen Zustimmung des jeweiligen Autors bzw. Erstellers.</p>
+  </div>
+</section>
 
-      var UI = {
-        de: {
-          all: "Alle", loading: "Lade Speisekarte…",
-          cartBtn: function (n) { return "Warenkorb (" + n + ")"; },
-          unit: "Artikel", checkout: "Bestellung senden", allergensBtn: "Allergene",
-          allergensLabel: "Zutaten / Allergene:", noAllergens: "Keine Angabe", close: "Schließen",
-          cartTitle: "Bestellung", clear: "Leeren", whatsapp: "Per WhatsApp senden", total: "Gesamt",
-          live: "Live Google Sheet", cache: "Cache", offline: "Offline-Cache", noPhoto: "Kein Foto"
-        },
-        en: {
-          all: "All", loading: "Loading menu…",
-          cartBtn: function (n) { return "Cart (" + n + ")"; },
-          unit: "items", checkout: "Send order", allergensBtn: "Allergens",
-          allergensLabel: "Ingredients / Allergens:", noAllergens: "Not specified", close: "Close",
-          cartTitle: "Order", clear: "Clear", whatsapp: "Send via WhatsApp", total: "Total",
-          live: "Live Google Sheet", cache: "Cache", offline: "Offline cache", noPhoto: "No photo"
-        },
-        tr: {
-          all: "Tümü", loading: "Menü yükleniyor…",
-          cartBtn: function (n) { return "Sepet (" + n + ")"; },
-          unit: "ürün", checkout: "Sipariş gönder", allergensBtn: "Alerjenler",
-          allergensLabel: "İçindekiler / Alerjenler:", noAllergens: "Belirtilmemiş", close: "Kapat",
-          cartTitle: "Sipariş", clear: "Temizle", whatsapp: "WhatsApp ile gönder", total: "Toplam",
-          live: "Canlı Google Sheet", cache: "Önbellek", offline: "Çevrimdışı önbellek", noPhoto: "Fotoğraf yok"
-        },
-        ar: {
-          all: "الكل", loading: "جاري تحميل القائمة…",
-          cartBtn: function (n) { return "السلة (" + n + ")"; },
-          unit: "أصناف", checkout: "إرسال الطلب", allergensBtn: "مسببات الحساسية",
-          allergensLabel: "المكونات / مسببات الحساسية:", noAllergens: "غير محدد", close: "إغلاق",
-          cartTitle: "الطلب", clear: "إفراغ", whatsapp: "إرسال عبر واتساب", total: "المجموع",
-          live: "جدول مباشر", cache: "ذاكرة التخزين", offline: "تخزين محلي", noPhoto: "لا توجد صورة"
-        }
-      };
+<!-- ================= TODO-FILL: DATENSCHUTZERKLÄRUNG ================= -->
+<section id="privacy" hidden>
+  <div class="wrap legal">
+    <button type="button" class="btn btn-line" id="privBack">Zurück zur Startseite</button>
+    <h2>Datenschutzerklärung</h2>
+    <p>Stand: Dezember 2026. Diese Erklärung informiert Sie darüber, wie wir personenbezogene Daten beim Besuch dieser Website verarbeiten.</p>
+    <h3>1. Verantwortlicher</h3>
+    <!-- TODO-FILL: Name, E-Mail -->
+    <p>Verantwortlich im Sinne der DSGVO ist:<br><span class="todo">[TODO-FILL: Vor- und Nachname des Inhabers bzw. Firma]</span><br>Matyar Mesopotamische Küche<br>Breite Straße 35, 31319 Sehnde<br>Telefon: <span class="ltr"><bdi>+49 176 31500934</bdi></span><br>E-Mail: <span class="todo">[TODO-FILL: E-Mail-Adresse]</span></p>
+    <h3>2. Hosting über GitHub Pages</h3>
+    <p>Diese Website wird über GitHub Pages bereitgestellt (GitHub, Inc., 88 Colin P. Kelly Jr. Street, San Francisco, CA 94107, USA, ein Unternehmen der Microsoft-Gruppe). Beim Aufruf verarbeitet der Hosting-Anbieter technisch notwendige Daten, insbesondere Ihre IP-Adresse, Datum und Uhrzeit, aufgerufene Seite, Browsertyp und Betriebssystem, in Server-Logfiles. Rechtsgrundlage ist Art. 6 Abs. 1 lit. f DSGVO (Interesse an einer sicheren und stabilen Bereitstellung der Website). Eine Übermittlung in die USA kann stattfinden; GitHub bzw. Microsoft stützen sich dafür auf die Standardvertragsklauseln der EU-Kommission und das EU-US Data Privacy Framework.</p>
+    <h3>3. Schriftarten (Google Fonts)</h3>
+    <p>Zur einheitlichen Darstellung laden wir Schriftarten von Google Fonts (Google Ireland Limited, Gordon House, Barrow Street, Dublin 4, Irland). Dabei wird Ihre IP-Adresse an Google-Server übertragen, die sich auch in den USA befinden können. Rechtsgrundlage ist Art. 6 Abs. 1 lit. f DSGVO.</p>
+    <!-- TODO-FILL: Besser Google Fonts lokal einbinden (Schriftdateien ins Repository legen), dann diesen Abschnitt löschen. -->
+    <h3>4. Externe Programmbibliothek (QR-Code)</h3>
+    <p>Für die Darstellung des QR-Codes wird eine Programmbibliothek vom Content Delivery Network cdnjs (Cloudflare, Inc., 101 Townsend St., San Francisco, CA 94107, USA) geladen. Dabei wird Ihre IP-Adresse an den Anbieter übertragen. Rechtsgrundlage ist Art. 6 Abs. 1 lit. f DSGVO.</p>
+    <h3>5. Spracheinstellung im Browser</h3>
+    <p>Wenn Sie die Sprache wechseln, speichert Ihr Browser diese Auswahl lokal auf Ihrem Gerät (localStorage). Die Information verlässt Ihr Gerät nicht und dient nur dazu, die Seite beim nächsten Besuch in Ihrer Sprache anzuzeigen. Dies ist für den von Ihnen gewünschten Dienst erforderlich (§ 25 Abs. 2 Nr. 2 TDDDG).</p>
+    <h3>6. Reservierung und Bestellung</h3>
+    <p>Die Formulare für Tischreservierung und Abholbestellung senden keine Daten an einen Server dieser Website. Ihre Angaben (Name, Telefonnummer, Datum, Uhrzeit, Personenzahl, bestellte Gerichte, Hinweise) werden im Browser zu einem Nachrichtentext zusammengestellt. Erst wenn Sie selbst auf „Per WhatsApp senden“ oder „Per SMS senden“ tippen, öffnet sich Ihre App, und Sie versenden die Nachricht an das Restaurant. Wir verwenden die Angaben ausschließlich, um Ihre Reservierung bzw. Bestellung zu bearbeiten. Rechtsgrundlage ist Art. 6 Abs. 1 lit. b DSGVO. Bei Versand über WhatsApp gelten zusätzlich die Datenschutzbestimmungen von WhatsApp (WhatsApp Ireland Limited, Dublin, Irland), bei SMS die Ihres Mobilfunkanbieters.</p>
+    <h3>7. Externe Links</h3>
+    <p>Diese Website enthält Links zu Google Maps und Google-Bewertungen (Google Ireland Limited) sowie zu Lieferando (Just Eat Takeaway.com). Erst wenn Sie einen Link anklicken, werden Daten an den jeweiligen Anbieter übertragen. Auf die dortige Datenverarbeitung haben wir keinen Einfluss; es gelten die Datenschutzerklärungen der Anbieter. Die Kartenskizze auf dieser Seite ist eine eigene Grafik und lädt keine Daten von Google.</p>
+    <h3>8. Kontaktaufnahme</h3>
+    <p>Wenn Sie uns per Telefon, E-Mail, WhatsApp oder SMS kontaktieren, verarbeiten wir Ihre Angaben zur Bearbeitung der Anfrage. Rechtsgrundlage ist Art. 6 Abs. 1 lit. b oder lit. f DSGVO. Wir löschen die Daten, sobald sie für den Zweck nicht mehr erforderlich sind und keine gesetzlichen Aufbewahrungspflichten bestehen.</p>
+    <h3>9. Ihre Rechte</h3>
+    <p>Sie haben das Recht auf Auskunft (Art. 15 DSGVO), Berichtigung (Art. 16), Löschung (Art. 17), Einschränkung der Verarbeitung (Art. 18), Datenübertragbarkeit (Art. 20) und Widerspruch (Art. 21 DSGVO). Eine erteilte Einwilligung können Sie jederzeit mit Wirkung für die Zukunft widerrufen. Wenden Sie sich dazu an die oben genannte Kontaktadresse.</p>
+    <h3>10. Beschwerderecht</h3>
+    <p>Sie haben das Recht, sich bei einer Datenschutz-Aufsichtsbehörde zu beschweren. Zuständig ist in Niedersachsen: Die Landesbeauftragte für den Datenschutz Niedersachsen, Prinzenstraße 5, 30159 Hannover.</p>
+    <h3>11. Änderungen</h3>
+    <p>Wir passen diese Erklärung an, wenn sich die Website oder die Rechtslage ändert. Es gilt die jeweils hier veröffentlichte Fassung.</p>
+  </div>
+</section>
 
-      var state = {
-        lang: (function () {
-          try { return localStorage.getItem("mesopotamia_lang") || "de"; } catch (_) { return "de"; }
-        })(),
-        activeNav: "ALL",
-        items: [],
-        categories: [],
-        settings: {},
-        source: "loading",
-        err: "",
-        cart: {}
-      };
-      var scrollLockUntil = 0;
+<footer>
+  <div class="wrap">
+    <strong>Matyar Mesopotamische Küche</strong>
+    <p>Breite Straße 35 · 31319 Sehnde · <span class="ltr"><bdi>+49 176 31500934</bdi></span></p>
+    <p><a href="#impressum" id="lnkImpressum">Impressum</a> · <a href="#datenschutz" id="lnkDatenschutz" data-i18n="legalPriv">Datenschutz</a></p>
+  </div>
+</footer>
 
-      function tr() { return UI[state.lang] || UI.de; }
+<div class="toast" id="callToast" role="status" hidden>
+  <span data-i18n="callToast">Anruf startet nicht? Nummer:</span>
+  <span class="ltr"><bdi>+49 176 31500934</bdi></span>
+  <button type="button" class="copy" id="toastCopy" data-i18n="copy">Kopieren</button>
+</div>
 
-      function esc(s) {
-        return String(s || "")
-          .replace(/&/g, "&amp;").replace(/</g, "&lt;")
-          .replace(/>/g, "&gt;").replace(/"/g, "&quot;");
-      }
+<nav class="bar view-main" aria-label="Schnellaktionen">
+  <div class="in">
+    <a class="btn btn-line" href="tel:+4917631500934" data-i18n="barCall">Anrufen</a>
+    <button type="button" class="btn btn-line" data-go="order" data-i18n="barOrder">Bestellen</button>
+    <button type="button" class="btn btn-primary" data-go="reserve" data-i18n="barReserve">Reservieren</button>
+  </div>
+</nav>
 
-      function normMap(row) {
-        var map = {};
-        if (!row) return map;
-        for (var k in row) {
-          if (Object.prototype.hasOwnProperty.call(row, k)) {
-            map[String(k).trim().toLowerCase()] = String(row[k] || "").trim();
-          }
-        }
-        return map;
-      }
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+<script>
+(function () {
+  var PHONE_DISPLAY = "+49 176 31500934";
+  var PHONE_E164 = "+4917631500934";
+  var WA_NUMBER = "4917631500934";
+  var ADDRESS = "Mesopotamia Küche Sehnde, Breite Straße 35, 31319 Sehnde";
+  var PLACE_ID = "ChIJszYC8jEHsEcR97eXkSGQYMA";
 
-      function field(row, names) {
-        var map = normMap(row);
-        for (var i = 0; i < names.length; i++) {
-          var v = map[String(names[i]).trim().toLowerCase()];
-          if (v) return v;
-        }
-        return "";
-      }
+  /* All outside links in one place, easy to change later. */
+  var LINKS = {
+    mapsView: "https://www.google.com/maps/search/?api=1&query=" + encodeURIComponent(ADDRESS) + "&query_place_id=" + PLACE_ID,
+    mapsRoute: "https://www.google.com/maps/dir/?api=1&destination=" + encodeURIComponent(ADDRESS) + "&destination_place_id=" + PLACE_ID,
+    reviews: "https://www.google.com/maps/search/?api=1&query=" + encodeURIComponent(ADDRESS) + "&query_place_id=" + PLACE_ID,
+    lieferando: "https://www.lieferando.de/lieferdienst/sehnde",
+    lieferandoPickup: "https://www.lieferando.de/lieferdienst/sehnde",
+    writeReview: "https://search.google.com/local/writereview?placeid=" + PLACE_ID
+  };
 
-      function pick(row, kind) {
-        var map = normMap(row);
-        var langs = [state.lang, "de", "en", "tr", "ar", "zh"];
-        var prefixes = kind === "category"
-          ? ["category_", "name_", "title_", "label_"]
-          : kind === "desc"
-            ? ["description_", "desc_", "beschreibung_"]
-            : ["meal_", "name_", "title_", "dish_"];
+  var T = {
+    de: {
+      nHome: "Start", nOrder: "Bestellen", nMenu: "Speisekarte", nAbout: "Über uns", nReserve: "Reservieren", nContact: "Kontakt",
+      
+      lead: "Orientalische Küche mitten in Sehnde. Zum Essen vor Ort, zum Mitnehmen oder zum Liefern lassen.",
+      reserve: "Tisch reservieren", orderNow: "Online bestellen",
+      addrLabel: "Adresse", hoursLabel: "Öffnungszeiten", hoursVal: "Täglich 11:30 – 22:00 Uhr", hoursNote: "An Feiertagen können die Zeiten abweichen.",
+      phoneLabel: "Telefon", copy: "Kopieren", copied: "Kopiert",
+      orderTitle: "Bestellen", orderIntro: "Wählen Sie Lieferung oder Abholung. Sie gelangen direkt auf die Bestellseite des Partners.",
+      deliveryTitle: "Lieferung", deliveryText: "Das Essen kommt zu Ihnen nach Hause. Liefergebühren richten sich nach dem Anbieter.",
+      pickupTitle: "Abholung", pickupText: "Online bestellen und im Restaurant abholen, Breite Straße 35.",
+      menuTitle: "Speisekarte", menuSoon: "Unsere Speisekarte mit allen Gerichten und Preisen folgt hier in Kürze.", menuLink: "Speisekarte online ansehen",
+      aboutTitle: "Über uns", aboutText: "Matyar liegt an der Breiten Straße im Zentrum von Sehnde. Bei uns gibt es orientalische Gerichte, vegane Optionen und Plätze im Freien.",
+      tagOutdoor: "Plätze im Freien", tagVegan: "Vegane Optionen", tagTakeaway: "Zum Mitnehmen", tagRoom: "Separater Raum", tagHappy: "Happy-Hour-Essen", reviews: "Bewertungen auf Google",
+      resTitle: "Tisch reservieren",
+      resIntro: "Füllen Sie das Formular aus. Danach senden Sie die Anfrage mit einem Tipp per WhatsApp oder SMS an das Restaurant.",
+      fName: "Name", fPhone: "Ihre Telefonnummer", fDate: "Datum", fTime: "Uhrzeit", fGuests: "Personen", fNotes: "Hinweise (optional)",
+      phoneHint: "Ihr Gerät kann die Nummer automatisch einfügen. Über WhatsApp oder SMS sieht das Restaurant Ihre Nummer ohnehin.",
+      submit: "Anfrage vorbereiten", pickTime: "Uhrzeit wählen", person: "Person", persons: "Personen",
+      eName: "Bitte geben Sie Ihren Namen ein.", ePhone: "Bitte geben Sie eine gültige Telefonnummer ein.", eDate: "Bitte wählen Sie ein Datum ab heute.", eTime: "Bitte wählen Sie eine Uhrzeit.",
+      sumTitle: "Ihre Anfrage",
+      sumWarn: "Die Anfrage ist noch nicht gesendet. Tippen Sie auf WhatsApp oder SMS, damit sie beim Restaurant ankommt. Erst die Bestätigung des Restaurants gilt als Reservierung.",
+      sendWa: "Per WhatsApp senden", sendSms: "Per SMS senden", sumCopy: "Text kopieren", sumEdit: "Ändern", sumTo: "Nummer des Restaurants:",
+      kName: "Name", kPhone: "Telefon", kDate: "Datum", kTime: "Uhrzeit", kGuests: "Personen", kNotes: "Hinweis",
+      contactTitle: "Kontakt und Anfahrt", mapOpen: "In Google Maps ansehen", mapRoute: "Route planen",
+      mapNote: "Google Maps öffnet sich in einem neuen Tab oder in Ihrer Karten-App.",
+      qrTitle: "QR-Code", qrText: "Scannen Sie den Code mit der Handykamera, um diese Seite mit Adresse, Karte und Reservierung zu öffnen.",
+      legalPriv: "Datenschutz",
+      nStory: "Unsere Küche", storyMore: "Mehr über unsere Küche", storyTitle: "Die Küche Mesopotamiens", storyIntro: "Unser Restaurant trägt den Namen einer der ältesten Kulturlandschaften der Welt. Hier lesen Sie, woher er kommt und was die Menschen dort vor Jahrtausenden aßen.", s1t: "Das Land zwischen den Flüssen", s1p: "Mesopotamien ist griechisch und bedeutet „zwischen den Flüssen“. Gemeint sind Euphrat und Tigris. Das Gebiet liegt im heutigen Irak und reicht in Teile von Syrien, der Türkei und des Iran. Hier entstanden früh Städte, und hier entwickelte sich die Keilschrift, eine der ältesten Schriften der Welt.", s2t: "Was auf den Tisch kam", s2p: "Gerste war das wichtigste Getreide. Dazu kamen Emmer, Datteln, Sesam, Linsen, Kichererbsen, Bohnen, Zwiebeln, Knoblauch und Lauch. Man hielt Schafe, Ziegen und Rinder und nutzte Fleisch und Milch. Auch Granatäpfel, Feigen und Äpfel wuchsen dort. Das häufigste alkoholische Getränk war Gerstenbier.", s3t: "Die ältesten bekannten Rezepte", s3p: "Um 1750 v. Chr. schrieb man Rezepte auf Tontafeln, in Keilschrift auf Akkadisch. Die Tafeln liegen heute in der Babylonian Collection der Yale University. Die am besten erhaltene Tafel enthält 25 Rezepte, vor allem Eintöpfe mit Fleisch. Zutaten sind unter anderem Lamm, Zwiebel, Lauch, Knoblauch, Milch, Bier und Koriander. Der französische Assyriologe Jean Bottéro übersetzte die Texte; sein Buch „The Oldest Cuisine in the World“ erschien 2004 auf Englisch.", s4t: "Heute", s4p: "Viele dieser Grundzutaten gehören bis heute zur Küche der Region, etwa Gerste, Linsen, Kichererbsen, Datteln, Zwiebeln und Knoblauch. Der Name unseres Restaurants erinnert an diese lange Tradition.", storyBack: "Zurück zur Startseite", storyFig: "Zeichnung einer Tontafel mit Keilschrift", storySrc: "Quellen",
+      nShop: "Direkt bestellen", directOrder: "Direkt bestellen", shopTitle: "Direkt bestellen", shopIntro: "Wählen Sie Ihre Gerichte und holen Sie sie im Restaurant ab. Die Bestellung geht per WhatsApp an uns und gilt, sobald wir sie bestätigen. Bezahlt wird bei Abholung.", shopExample: "Beispielmenü: Gerichte und Preise werden durch die echte Speisekarte ersetzt.", cartTitle: "Ihre Bestellung", cartEmpty: "Noch nichts ausgewählt.", total: "Gesamt", oTime: "Abholzeit (heute)", oTerms: "Ich bestelle verbindlich zur Abholung. Wird die Bestellung nicht abgeholt, darf das Restaurant den Bestellwert verlangen.", oSubmit: "Bestellung prüfen", eoCart: "Bitte wählen Sie mindestens ein Gericht.", eoLate: "Bitte wählen Sie eine spätere Abholzeit.", eoTerms: "Bitte stimmen Sie den Bedingungen zu.", eoNoSlot: "Heute sind keine Abholzeiten mehr frei. Bitte rufen Sie uns an.", osTitle: "Ihre Bestellung prüfen", osWarn: "Die Bestellung ist noch nicht gesendet. Tippen Sie auf WhatsApp oder SMS. Sie gilt, sobald das Restaurant sie bestätigt hat.", osNr: "Bestellnummer",
+      nReviews: "Bewertungen", revTitle: "Bewertungen", revIntro: "Das sagen unsere Gäste auf Google.", revTopicsLabel: "Gäste loben", tpAuth: "authentisch", tpTasty: "lecker", tpVaried: "vielfältig", tpFriendly: "freundlich", revRead: "Alle Bewertungen lesen", revWrite: "Bewertung schreiben",
+      callToast: "Anruf startet nicht? Nummer:", barCall: "Anrufen", barOrder: "Bestellen", barReserve: "Reservieren"
+    },
+    en: {
+      nHome: "Home", nOrder: "Order", nMenu: "Menu", nAbout: "About", nReserve: "Reserve", nContact: "Contact",
+      
+      lead: "Oriental cooking in the middle of Sehnde. Dine in, take away or have it delivered.",
+      reserve: "Book a table", orderNow: "Order online",
+      addrLabel: "Address", hoursLabel: "Opening hours", hoursVal: "Daily 11:30 am – 10:00 pm", hoursNote: "Hours may differ on public holidays.",
+      phoneLabel: "Phone", copy: "Copy", copied: "Copied",
+      orderTitle: "Order", orderIntro: "Choose delivery or pickup. You go straight to the partner's ordering page.",
+      deliveryTitle: "Delivery", deliveryText: "Your food comes to your door. Delivery fees depend on the provider.",
+      pickupTitle: "Pickup", pickupText: "Order online and collect at the restaurant, Breite Straße 35.",
+      menuTitle: "Menu", menuSoon: "Our full menu with dishes and prices will appear here soon.", menuLink: "View menu online",
+      aboutTitle: "About us", aboutText: "Matyar is on Breite Straße in the centre of Sehnde. We serve oriental dishes, vegan options and have seating outdoors.",
+      tagOutdoor: "Outdoor seating", tagVegan: "Vegan options", tagTakeaway: "Takeaway", tagRoom: "Private dining room", tagHappy: "Happy-hour food", reviews: "Reviews on Google",
+      resTitle: "Book a table",
+      resIntro: "Fill in the form. Then send the request to the restaurant with one tap via WhatsApp or SMS.",
+      fName: "Name", fPhone: "Your phone number", fDate: "Date", fTime: "Time", fGuests: "Guests", fNotes: "Notes (optional)",
+      phoneHint: "Your device can fill in the number for you. Through WhatsApp or SMS the restaurant sees your number anyway.",
+      submit: "Prepare request", pickTime: "Choose a time", person: "guest", persons: "guests",
+      eName: "Please enter your name.", ePhone: "Please enter a valid phone number.", eDate: "Please choose a date from today.", eTime: "Please choose a time.",
+      sumTitle: "Your request",
+      sumWarn: "The request has not been sent yet. Tap WhatsApp or SMS so it reaches the restaurant. A reservation counts once the restaurant confirms it.",
+      sendWa: "Send via WhatsApp", sendSms: "Send via SMS", sumCopy: "Copy text", sumEdit: "Edit", sumTo: "Restaurant number:",
+      kName: "Name", kPhone: "Phone", kDate: "Date", kTime: "Time", kGuests: "Guests", kNotes: "Notes",
+      contactTitle: "Contact and directions", mapOpen: "View in Google Maps", mapRoute: "Plan route",
+      mapNote: "Google Maps opens in a new tab or in your maps app.",
+      qrTitle: "QR code", qrText: "Scan the code with your phone camera to open this page with address, map and reservation.",
+      legalPriv: "Privacy policy",
+      nStory: "Our cuisine", storyMore: "About our cuisine", storyTitle: "The Cuisine of Mesopotamia", storyIntro: "Our restaurant carries the name of one of the oldest cultural regions in the world. Here you can read where the name comes from and what people there ate thousands of years ago.", s1t: "The land between the rivers", s1p: "Mesopotamia is Greek and means “between the rivers”, the Euphrates and the Tigris. The region lies in today's Iraq and reaches into parts of Syria, Turkey and Iran. Cities appeared early here, and cuneiform, one of the oldest writing systems in the world, developed here.", s2t: "What was on the table", s2p: "Barley was the most important grain. There were also emmer, dates, sesame, lentils, chickpeas, beans, onions, garlic and leeks. People kept sheep, goats and cattle and used meat and milk. Pomegranates, figs and apples grew there too. The most common alcoholic drink was barley beer.", s3t: "The oldest known recipes", s3p: "Around 1750 BCE, recipes were written on clay tablets in cuneiform, in the Akkadian language. The tablets are now in the Babylonian Collection at Yale University. The best-preserved tablet holds 25 recipes, mostly meat stews. Ingredients include lamb, onion, leek, garlic, milk, beer and coriander. The French Assyriologist Jean Bottéro translated the texts, and his book “The Oldest Cuisine in the World” appeared in English in 2004.", s4t: "Today", s4p: "Many of these basic ingredients are still part of the cooking in the region, such as barley, lentils, chickpeas, dates, onions and garlic. The name of our restaurant recalls this long tradition.", storyBack: "Back to home page", storyFig: "Drawing of a cuneiform clay tablet", storySrc: "Sources",
+      nShop: "Order directly", directOrder: "Order directly", shopTitle: "Order directly", shopIntro: "Choose your dishes and collect them at the restaurant. The order reaches us by WhatsApp and counts once we confirm it. You pay on pickup.", shopExample: "Sample menu: dishes and prices will be replaced by the real menu.", cartTitle: "Your order", cartEmpty: "Nothing selected yet.", total: "Total", oTime: "Pickup time (today)", oTerms: "I am placing a binding order for pickup. If the order is not collected, the restaurant may charge the order value.", oSubmit: "Review order", eoCart: "Please choose at least one dish.", eoLate: "Please choose a later pickup time.", eoTerms: "Please agree to the terms.", eoNoSlot: "No pickup times are left today. Please call us.", osTitle: "Check your order", osWarn: "The order has not been sent yet. Tap WhatsApp or SMS. It counts once the restaurant confirms it.", osNr: "Order number",
+      nReviews: "Reviews", revTitle: "Reviews", revIntro: "What our guests say on Google.", revTopicsLabel: "Guests praise", tpAuth: "authentic", tpTasty: "tasty", tpVaried: "varied", tpFriendly: "friendly", revRead: "Read all reviews", revWrite: "Write a review",
+      callToast: "Call did not start? Number:", barCall: "Call", barOrder: "Order", barReserve: "Reserve"
+    },
+    tr: {
+      nHome: "Ana sayfa", nOrder: "Sipariş", nMenu: "Menü", nAbout: "Hakkımızda", nReserve: "Rezervasyon", nContact: "İletişim",
+      
+      lead: "Sehnde'nin merkezinde oryantal mutfak. Yerinde yiyin, paket alın ya da eve getirtin.",
+      reserve: "Masa ayırt", orderNow: "Online sipariş",
+      addrLabel: "Adres", hoursLabel: "Çalışma saatleri", hoursVal: "Her gün 11:30 – 22:00", hoursNote: "Resmi tatillerde saatler değişebilir.",
+      phoneLabel: "Telefon", copy: "Kopyala", copied: "Kopyalandı",
+      orderTitle: "Sipariş", orderIntro: "Eve teslimat ya da gel-al seçin. Doğrudan ortağın sipariş sayfasına gidersiniz.",
+      deliveryTitle: "Eve teslimat", deliveryText: "Yemeğiniz kapınıza gelir. Teslimat ücreti sağlayıcıya göre değişir.",
+      pickupTitle: "Gel-al", pickupText: "Online sipariş verin, restorandan teslim alın: Breite Straße 35.",
+      menuTitle: "Menü", menuSoon: "Yemeklerimizin ve fiyatların yer aldığı menümüz yakında burada olacak.", menuLink: "Menüyü online gör",
+      aboutTitle: "Hakkımızda", aboutText: "Matyar, Sehnde'nin merkezinde Breite Straße üzerindedir. Oryantal yemekler, vegan seçenekler ve açık hava oturma alanı sunuyoruz.",
+      tagOutdoor: "Açık hava oturma", tagVegan: "Vegan seçenekler", tagTakeaway: "Paket servis", tagRoom: "Özel salon", tagHappy: "Happy hour yemekleri", reviews: "Google'da yorumlar",
+      resTitle: "Masa ayırtın",
+      resIntro: "Formu doldurun. Sonra talebi tek dokunuşla WhatsApp veya SMS ile restorana gönderin.",
+      fName: "Ad Soyad", fPhone: "Telefon numaranız", fDate: "Tarih", fTime: "Saat", fGuests: "Kişi sayısı", fNotes: "Not (isteğe bağlı)",
+      phoneHint: "Cihazınız numarayı otomatik doldurabilir. WhatsApp veya SMS ile restoran numaranızı zaten görür.",
+      submit: "Talebi hazırla", pickTime: "Saat seçin", person: "kişi", persons: "kişi",
+      eName: "Lütfen adınızı girin.", ePhone: "Lütfen geçerli bir telefon numarası girin.", eDate: "Lütfen bugünden itibaren bir tarih seçin.", eTime: "Lütfen bir saat seçin.",
+      sumTitle: "Talebiniz",
+      sumWarn: "Talep henüz gönderilmedi. Restorana ulaşması için WhatsApp veya SMS'e dokunun. Rezervasyon, restoranın onayıyla geçerli olur.",
+      sendWa: "WhatsApp ile gönder", sendSms: "SMS ile gönder", sumCopy: "Metni kopyala", sumEdit: "Düzenle", sumTo: "Restoran numarası:",
+      kName: "Ad", kPhone: "Telefon", kDate: "Tarih", kTime: "Saat", kGuests: "Kişi", kNotes: "Not",
+      contactTitle: "İletişim ve ulaşım", mapOpen: "Google Maps'te gör", mapRoute: "Yol tarifi al",
+      mapNote: "Google Maps yeni sekmede veya harita uygulamanızda açılır.",
+      qrTitle: "QR kod", qrText: "Adres, harita ve rezervasyon içeren bu sayfayı açmak için kodu telefon kameranızla okutun.",
+      legalPriv: "Gizlilik politikası",
+      nStory: "Mutfağımız", storyMore: "Mutfağımız hakkında", storyTitle: "Mezopotamya Mutfağı", storyIntro: "Restoranımız, dünyanın en eski kültür bölgelerinden birinin adını taşıyor. Burada adın nereden geldiğini ve oradaki insanların binlerce yıl önce ne yediğini okuyabilirsiniz.", s1t: "İki nehir arasındaki ülke", s1p: "Mezopotamya, Yunancada „nehirler arası“ anlamına gelir. Fırat ve Dicle kastedilir. Bölge bugünkü Irak'ta yer alır ve Suriye, Türkiye ile İran'ın bazı kısımlarına uzanır. Burada erken dönemde şehirler kuruldu ve dünyanın en eski yazılarından biri olan çivi yazısı gelişti.", s2t: "Sofraya ne gelirdi", s2p: "Arpa en önemli tahıldı. Bunun yanında emmer buğdayı, hurma, susam, mercimek, nohut, fasulye, soğan, sarımsak ve pırasa vardı. Koyun, keçi ve sığır yetiştirilir, et ve süt kullanılırdı. Nar, incir ve elma da yetişirdi. En yaygın alkollü içecek arpa birasıydı.", s3t: "Bilinen en eski tarifler", s3p: "MÖ 1750 civarında tarifler çivi yazısıyla, Akkadca olarak kil tabletlere yazıldı. Tabletler bugün Yale Üniversitesi'nin Babylonian Collection koleksiyonunda bulunuyor. En iyi korunmuş tablet 25 tarif içerir, çoğu etli yahnidir. Malzemeler arasında kuzu eti, soğan, pırasa, sarımsak, süt, bira ve kişniş var. Fransız Asurolog Jean Bottéro metinleri çevirdi; „The Oldest Cuisine in the World“ adlı kitabı 2004'te İngilizce yayımlandı.", s4t: "Bugün", s4p: "Bu temel malzemelerin çoğu bölge mutfağının bugün de parçasıdır; arpa, mercimek, nohut, hurma, soğan ve sarımsak gibi. Restoranımızın adı bu uzun geleneği anımsatır.", storyBack: "Ana sayfaya dön", storyFig: "Çivi yazılı kil tablet çizimi", storySrc: "Kaynaklar",
+      nShop: "Direkt sipariş", directOrder: "Direkt sipariş", shopTitle: "Direkt sipariş", shopIntro: "Yemeklerinizi seçin ve restorandan teslim alın. Sipariş WhatsApp ile bize ulaşır ve biz onayladığımızda geçerli olur. Ödeme teslim alırken yapılır.", shopExample: "Örnek menü: yemekler ve fiyatlar gerçek menüyle değiştirilecek.", cartTitle: "Siparişiniz", cartEmpty: "Henüz bir şey seçilmedi.", total: "Toplam", oTime: "Teslim saati (bugün)", oTerms: "Siparişi bağlayıcı olarak veriyorum. Sipariş alınmazsa restoran sipariş bedelini talep edebilir.", oSubmit: "Siparişi kontrol et", eoCart: "Lütfen en az bir yemek seçin.", eoLate: "Lütfen daha geç bir teslim saati seçin.", eoTerms: "Lütfen koşulları onaylayın.", eoNoSlot: "Bugün için boş teslim saati kalmadı. Lütfen bizi arayın.", osTitle: "Siparişinizi kontrol edin", osWarn: "Sipariş henüz gönderilmedi. WhatsApp veya SMS'e dokunun. Restoran onayladığında geçerli olur.", osNr: "Sipariş no",
+      nReviews: "Yorumlar", revTitle: "Yorumlar", revIntro: "Misafirlerimiz Google'da ne diyor?", revTopicsLabel: "Misafirler şunları övüyor", tpAuth: "otantik", tpTasty: "lezzetli", tpVaried: "çeşitli", tpFriendly: "güler yüzlü", revRead: "Tüm yorumları oku", revWrite: "Yorum yaz",
+      callToast: "Arama başlamadı mı? Numara:", barCall: "Ara", barOrder: "Sipariş", barReserve: "Rezervasyon"
+    },
+    ar: {
+      nHome: "الرئيسية", nOrder: "اطلب", nMenu: "القائمة", nAbout: "من نحن", nReserve: "احجز", nContact: "اتصل بنا",
+      
+      lead: "مطبخ شرقي في قلب Sehnde. تناول الطعام في المطعم أو خذه معك أو اطلب التوصيل.",
+      reserve: "احجز طاولة", orderNow: "اطلب عبر الإنترنت",
+      addrLabel: "العنوان", hoursLabel: "ساعات العمل", hoursVal: "يوميًا 11:30 – 22:00", hoursNote: "قد تختلف الساعات في العطل الرسمية.",
+      phoneLabel: "الهاتف", copy: "نسخ", copied: "تم النسخ",
+      orderTitle: "اطلب", orderIntro: "اختر التوصيل أو الاستلام. ستنتقل مباشرة إلى صفحة الطلب لدى الشريك.",
+      deliveryTitle: "التوصيل", deliveryText: "يصل الطعام إلى بابك. تعتمد رسوم التوصيل على مزود الخدمة.",
+      pickupTitle: "الاستلام", pickupText: "اطلب عبر الإنترنت واستلم من المطعم، Breite Straße 35.",
+      menuTitle: "القائمة", menuSoon: "ستظهر قائمتنا الكاملة بالأطباق والأسعار هنا قريبًا.", menuLink: "عرض القائمة عبر الإنترنت",
+      aboutTitle: "من نحن", aboutText: "يقع مطعم Matyar في شارع Breite Straße وسط Sehnde. نقدم أطباقًا شرقية وخيارات نباتية ومقاعد في الهواء الطلق.",
+      tagOutdoor: "مقاعد خارجية", tagVegan: "خيارات نباتية", tagTakeaway: "طلبات خارجية", tagRoom: "غرفة خاصة", tagHappy: "أطباق الهابي آور", reviews: "التقييمات على Google",
+      resTitle: "احجز طاولة",
+      resIntro: "املأ النموذج، ثم أرسل الطلب إلى المطعم بضغطة واحدة عبر واتساب أو رسالة نصية.",
+      fName: "الاسم", fPhone: "رقم هاتفك", fDate: "التاريخ", fTime: "الوقت", fGuests: "عدد الأشخاص", fNotes: "ملاحظات (اختياري)",
+      phoneHint: "يمكن لجهازك إدخال الرقم تلقائيًا. عبر واتساب أو الرسائل النصية يرى المطعم رقمك على أي حال.",
+      submit: "تجهيز الطلب", pickTime: "اختر الوقت", person: "شخص", persons: "أشخاص",
+      eName: "يرجى إدخال اسمك.", ePhone: "يرجى إدخال رقم هاتف صحيح.", eDate: "يرجى اختيار تاريخ من اليوم فصاعدًا.", eTime: "يرجى اختيار وقت.",
+      sumTitle: "طلبك",
+      sumWarn: "لم يُرسل الطلب بعد. اضغط على واتساب أو الرسائل النصية ليصل إلى المطعم. يُعتبر الحجز مؤكدًا بعد تأكيد المطعم.",
+      sendWa: "إرسال عبر واتساب", sendSms: "إرسال برسالة نصية", sumCopy: "نسخ النص", sumEdit: "تعديل", sumTo: "رقم المطعم:",
+      kName: "الاسم", kPhone: "الهاتف", kDate: "التاريخ", kTime: "الوقت", kGuests: "الأشخاص", kNotes: "ملاحظة",
+      contactTitle: "التواصل والوصول", mapOpen: "عرض في خرائط Google", mapRoute: "تخطيط الطريق",
+      mapNote: "تفتح خرائط Google في تبويب جديد أو في تطبيق الخرائط لديك.",
+      qrTitle: "رمز QR", qrText: "امسح الرمز بكاميرا هاتفك لفتح هذه الصفحة مع العنوان والخريطة والحجز.",
+      legalPriv: "سياسة الخصوصية",
+      nStory: "مطبخنا", storyMore: "المزيد عن مطبخنا", storyTitle: "مطبخ بلاد الرافدين", storyIntro: "يحمل مطعمنا اسم واحدة من أقدم المناطق الحضارية في العالم. هنا تقرأ من أين جاء الاسم وماذا كان يأكل الناس هناك قبل آلاف السنين.", s1t: "الأرض بين النهرين", s1p: "كلمة ميزوبوتاميا يونانية وتعني «بين النهرين»، أي دجلة والفرات. تقع المنطقة في العراق الحالي وتمتد إلى أجزاء من سوريا وتركيا وإيران. نشأت هنا المدن مبكرًا وتطورت الكتابة المسمارية، وهي من أقدم أنظمة الكتابة في العالم.", s2t: "ماذا كان على المائدة", s2p: "كان الشعير أهم الحبوب. وإلى جانبه القمح الإيمر والتمر والسمسم والعدس والحمص والفول والبصل والثوم والكراث. ربّى الناس الأغنام والماعز والأبقار واستفادوا من اللحم والحليب. ونمت أيضًا الرمان والتين والتفاح. وكان أشهر مشروب كحولي هو بيرة الشعير.", s3t: "أقدم وصفات الطعام المعروفة", s3p: "نحو عام 1750 قبل الميلاد دُوّنت وصفات الطعام على ألواح طينية بالخط المسماري باللغة الأكادية. توجد الألواح اليوم في مجموعة بابل بجامعة ييل. يحتوي أفضل الألواح حفظًا على 25 وصفة، معظمها يخنات باللحم. ومن مكوناتها لحم الضأن والبصل والكراث والثوم والحليب والبيرة والكزبرة. ترجم عالم الآشوريات الفرنسي جان بوتيرو هذه النصوص، وصدر كتابه «The Oldest Cuisine in the World» بالإنجليزية عام 2004.", s4t: "اليوم", s4p: "ما زالت كثير من هذه المكونات الأساسية جزءًا من مطبخ المنطقة حتى اليوم، مثل الشعير والعدس والحمص والتمر والبصل والثوم. واسم مطعمنا يذكّر بهذا التقليد الطويل.", storyBack: "العودة إلى الصفحة الرئيسية", storyFig: "رسم لوح طيني بالخط المسماري", storySrc: "المصادر",
+      nShop: "اطلب مباشرة", directOrder: "اطلب مباشرة", shopTitle: "اطلب مباشرة", shopIntro: "اختر أطباقك واستلمها من المطعم. يصلنا الطلب عبر واتساب ويُعتبر مؤكدًا عندما نؤكده. الدفع عند الاستلام.", shopExample: "قائمة تجريبية: ستُستبدل الأطباق والأسعار بالقائمة الحقيقية.", cartTitle: "طلبك", cartEmpty: "لم يتم اختيار شيء بعد.", total: "المجموع", oTime: "وقت الاستلام (اليوم)", oTerms: "أطلب بشكل ملزم للاستلام. إذا لم يُستلم الطلب فيحق للمطعم المطالبة بقيمته.", oSubmit: "مراجعة الطلب", eoCart: "يرجى اختيار طبق واحد على الأقل.", eoLate: "يرجى اختيار وقت استلام لاحق.", eoTerms: "يرجى الموافقة على الشروط.", eoNoSlot: "لا توجد أوقات استلام متاحة اليوم. يرجى الاتصال بنا.", osTitle: "مراجعة طلبك", osWarn: "لم يُرسل الطلب بعد. اضغط على واتساب أو الرسائل النصية. يُعتبر مؤكدًا عندما يؤكده المطعم.", osNr: "رقم الطلب",
+      nReviews: "التقييمات", revTitle: "التقييمات", revIntro: "ما يقوله ضيوفنا على Google.", revTopicsLabel: "يشيد الضيوف بـ", tpAuth: "أصيل", tpTasty: "لذيذ", tpVaried: "متنوع", tpFriendly: "ودود", revRead: "اقرأ كل التقييمات", revWrite: "اكتب تقييمًا",
+      callToast: "لم تبدأ المكالمة؟ الرقم:", barCall: "اتصل", barOrder: "اطلب", barReserve: "احجز"
+    }
+  };
 
-        for (var i = 0; i < langs.length; i++) {
-          var l = langs[i];
-          for (var p = 0; p < prefixes.length; p++) {
-            var v = map[prefixes[p] + l];
-            if (v) return v;
-          }
-        }
-        if (kind === "category") return map["category"] || map["category_id"] || map["name"] || "";
-        if (kind === "desc") return map["description"] || map["desc"] || "";
-        return map["meal_de"] || map["name_de"] || map["name"] || map["title"] || map["id"] || "";
-      }
+  var LANGS = ["de", "en", "tr", "ar"];
+  var lang = "de";
+  var lastSummary = null;
 
-      function roundHalf(v) {
-        var n = Number(String(v || "").replace(",", ".").replace(/[^\d.]/g, ""));
-        return isFinite(n) && n > 0 ? Math.round(n * 2) / 2 : 0;
-      }
+  function $(id) { return document.getElementById(id); }
 
-      function eur(v) {
-        return '<span class="ltr-num">' + roundHalf(v).toFixed(2).replace(".", ",") + ' €</span>';
-      }
+  function detectLang() {
+    var stored = null;
+    try { stored = localStorage.getItem("mk-lang"); } catch (e) {}
+    if (stored && LANGS.indexOf(stored) > -1) return stored;
+    var prefs = (navigator.languages && navigator.languages.length) ? navigator.languages : [navigator.language || "de"];
+    for (var i = 0; i < prefs.length; i++) {
+      var code = String(prefs[i]).slice(0, 2).toLowerCase();
+      if (LANGS.indexOf(code) > -1) return code;
+    }
+    return "de"; /* default German */
+  }
 
-      function parseCSV(text) {
-        if (/<!doctype html>|<html/i.test(text)) throw new Error("HTML");
-        var rows = [], row = [], f = "", q = false;
-        for (var i = 0; i < text.length; i++) {
-          var c = text[i], n = text[i + 1];
-          if (q) {
-            if (c === '"' && n === '"') { f += '"'; i++; }
-            else if (c === '"') q = false;
-            else f += c;
-          } else {
-            if (c === '"') q = true;
-            else if (c === ",") { row.push(f); f = ""; }
-            else if (c === "\r" && n === "\n") { row.push(f); rows.push(row); row = []; f = ""; i++; }
-            else if (c === "\n") { row.push(f); rows.push(row); row = []; f = ""; }
-            else f += c;
-          }
-        }
-        if (f.length || row.length) { row.push(f); rows.push(row); }
-        if (!rows.length) return [];
-        var headers = rows[0].map(function (h) { return String(h || "").replace(/^\uFEFF/, "").trim(); });
-        var out = [];
-        for (var r = 1; r < rows.length; r++) {
-          var obj = {}, hasVal = false;
-          for (var cIdx = 0; cIdx < headers.length; cIdx++) {
-            var val = String(rows[r][cIdx] || "").trim();
-            if (val) hasVal = true;
-            obj[headers[cIdx]] = val;
-          }
-          if (hasVal) out.push(obj);
-        }
-        return out;
-      }
+  function todayIso() {
+    var d = new Date();
+    return d.getFullYear() + "-" + String(d.getMonth() + 1).padStart(2, "0") + "-" + String(d.getDate()).padStart(2, "0");
+  }
+  function fmtDate(iso) { var p = iso.split("-"); return p[2] + "." + p[1] + "." + p[0]; }
+  function guestsLabel(n) { return n + " " + (n === 1 ? T[lang].person : T[lang].persons); }
 
-      function fetchTab(name) {
-        var urls = [
-          "https://docs.google.com/spreadsheets/d/" + SHEET_ID + "/gviz/tq?tqx=out:csv&sheet=" + encodeURIComponent(name),
-          "https://docs.google.com/spreadsheets/d/" + SHEET_ID + "/export?format=csv&sheet=" + encodeURIComponent(name)
-        ];
-        return fetch(urls[0], { cache: "no-store" })
-          .then(function (r) {
-            if (!r.ok) throw new Error("HTTP " + r.status);
-            return r.text().then(parseCSV);
-          })
-          .catch(function () {
-            return fetch(urls[1], { cache: "no-store" }).then(function (r2) {
-              if (!r2.ok) throw new Error("HTTP " + r2.status);
-              return r2.text().then(parseCSV);
-            });
-          });
-      }
+  function setLang(l, persist) {
+    lang = l;
+    document.documentElement.lang = l;
+    document.documentElement.dir = l === "ar" ? "rtl" : "ltr";
+    if (persist) { try { localStorage.setItem("mk-lang", l); } catch (e) {} }
+    var els = document.querySelectorAll("[data-i18n]");
+    for (var i = 0; i < els.length; i++) {
+      var k = els[i].getAttribute("data-i18n");
+      if (T[l][k] !== undefined) els[i].textContent = T[l][k];
+    }
+    var btns = document.querySelectorAll(".langs button");
+    for (var j = 0; j < btns.length; j++) {
+      btns[j].setAttribute("aria-pressed", btns[j].getAttribute("data-lang") === l ? "true" : "false");
+    }
+    buildGuests(); buildTimes(); clearErrors();
+    buildOrderTimes(); renderCart(); if (lastOrder && !$("orderSummary").hidden) renderOrderSummary();
+    if (lastSummary && !$("summary").hidden) renderSummary();
+  }
 
-      function getSetting(key) {
-        var map = normMap(state.settings);
-        return map[String(key).toLowerCase()] || "";
-      }
+  function buildGuests() {
+    var sel = $("fGuests");
+    var cur = sel.value || "2";
+    sel.innerHTML = "";
+    for (var n = 1; n <= 12; n++) {
+      var o = document.createElement("option");
+      o.value = String(n); o.textContent = guestsLabel(n);
+      sel.appendChild(o);
+    }
+    sel.value = cur;
+  }
 
-      function totals() {
-        var count = 0, total = 0;
-        for (var i = 0; i < state.items.length; i++) {
-          var id = field(state.items[i], ["ID", "Meal_DE", "Name_DE", "Name"]) || ("item-" + i);
-          var qty = state.cart[id] || 0;
-          if (qty > 0) {
-            count += qty;
-            total += roundHalf(field(state.items[i], ["Price", "Preis"])) * qty;
-          }
-        }
-        return { count: count, total: roundHalf(total) };
-      }
+  function buildTimes() {
+    var sel = $("fTime");
+    var cur = sel.value;
+    sel.innerHTML = "";
+    var ph = document.createElement("option");
+    ph.value = ""; ph.textContent = T[lang].pickTime;
+    sel.appendChild(ph);
+    var now = new Date();
+    var isToday = $("fDate").value === todayIso();
+    var minMinutes = now.getHours() * 60 + now.getMinutes() + 30;
+    for (var m = 11 * 60 + 30; m <= 21 * 60; m += 30) {
+      if (isToday && m < minMinutes) continue;
+      var hh = String(Math.floor(m / 60)).padStart(2, "0");
+      var mm = String(m % 60).padStart(2, "0");
+      var o = document.createElement("option");
+      o.value = hh + ":" + mm; o.textContent = hh + ":" + mm;
+      sel.appendChild(o);
+    }
+    if (cur) sel.value = cur;
+  }
 
-      function renderCart() {
-        var u = tr(), t = totals();
-        document.getElementById("openCartBtn").textContent = u.cartBtn(t.count);
-        document.getElementById("cartSummary").innerHTML =
-          '<span class="ltr-num">' + t.count + '</span> ' + esc(u.unit) + ' · ' + eur(t.total);
-      }
+  function clearErrors() {
+    ["Name", "Phone", "Date", "Time"].forEach(function (k) {
+      $("e" + k).textContent = "";
+      var f = $("f" + k); if (f) f.removeAttribute("aria-invalid");
+    });
+  }
+  function fail(k, msg) { $("e" + k).textContent = msg; $("f" + k).setAttribute("aria-invalid", "true"); }
 
-      function scrollToId(id, key) {
-        state.activeNav = key;
-        scrollLockUntil = Date.now() + 700;
-        var btns = document.querySelectorAll("#categories button");
-        for (var i = 0; i < btns.length; i++) {
-          btns[i].className = (btns[i].getAttribute("data-k") === key) ? "active" : "";
-        }
-        var activeBtn = document.querySelector("#categories button.active");
-        if (activeBtn && activeBtn.scrollIntoView) {
-          activeBtn.scrollIntoView({ behavior: "smooth", inline: "nearest", block: "nearest" });
-        }
-        if (!id) { window.scrollTo({ top: 0, behavior: "smooth" }); return; }
-        var el = document.getElementById(id);
-        if (!el) return;
-        var topH = (document.getElementById("stickyTop").offsetHeight || 110) + 8;
-        window.scrollTo({ top: Math.max(0, el.getBoundingClientRect().top + window.scrollY - topH), behavior: "smooth" });
-      }
+  function messageText(s) {
+    /* The restaurant reads German, so the request text is always German. */
+    var lines = [
+      "Reservierungsanfrage Matyar Mesopotamische Küche",
+      "Name: " + s.name, "Personen: " + s.guests,
+      "Datum: " + fmtDate(s.date), "Uhrzeit: " + s.time + " Uhr", "Telefon: " + s.phone
+    ];
+    if (s.notes) lines.push("Hinweis: " + s.notes);
+    return lines.join("\n");
+  }
 
-      function render() {
-        var u = tr();
-        try {
-          document.documentElement.lang = state.lang;
-          document.documentElement.dir = RTL[state.lang] ? "rtl" : "ltr";
-          document.getElementById("langSelect").value = state.lang;
-          document.getElementById("checkoutBtn").textContent = u.checkout;
-          document.getElementById("detailAllergenLabel").textContent = u.allergensLabel;
-          document.getElementById("closeDetailBtn").textContent = u.close;
-          document.getElementById("cartHeading").textContent = u.cartTitle;
-          document.getElementById("clearCartBtn").textContent = u.clear;
-          document.getElementById("sendWhatsappBtn").textContent = u.whatsapp;
-          document.getElementById("closeCartBtn").textContent = u.close;
+  function renderSummary() {
+    var s = lastSummary, t = T[lang];
+    var dl = $("sumList");
+    dl.innerHTML = "";
+    var rows = [[t.kName, s.name], [t.kPhone, s.phone], [t.kDate, fmtDate(s.date)], [t.kTime, s.time], [t.kGuests, guestsLabel(Number(s.guests))]];
+    if (s.notes) rows.push([t.kNotes, s.notes]);
+    rows.forEach(function (r) {
+      var dt = document.createElement("dt"); dt.textContent = r[0];
+      var dd = document.createElement("dd"); dd.textContent = r[1];
+      dl.appendChild(dt); dl.appendChild(dd);
+    });
+    var text = messageText(s);
+    $("sendWa").href = "https://wa.me/" + WA_NUMBER + "?text=" + encodeURIComponent(text);
+    $("sendSms").href = "sms:" + PHONE_E164 + "?&body=" + encodeURIComponent(text);
+  }
 
-          var st = document.getElementById("status");
-          if (state.source === "loading") st.textContent = u.loading;
-          else if (state.source === "error") st.textContent = "Sheet error: " + state.err;
-          else st.textContent = (u[state.source] || u.cache) + " · " + state.items.length;
+  function copyText(text, btn, okLabel, baseLabel) {
+    function done() { btn.textContent = okLabel; setTimeout(function () { btn.textContent = baseLabel(); }, 1600); }
+    function fallback() {
+      var ta = document.createElement("textarea");
+      ta.value = text; ta.setAttribute("readonly", "");
+      ta.style.position = "fixed"; ta.style.opacity = "0";
+      document.body.appendChild(ta); ta.select();
+      try { document.execCommand("copy"); done(); } catch (e) {}
+      document.body.removeChild(ta);
+    }
+    if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(text).then(done, fallback);
+    else fallback();
+  }
 
-          var nav = document.getElementById("categories");
-          nav.innerHTML = "";
-          var allBtn = document.createElement("button");
-          allBtn.type = "button";
-          allBtn.textContent = u.all;
-          allBtn.setAttribute("data-k", "ALL");
-          allBtn.className = state.activeNav === "ALL" ? "active" : "";
-          allBtn.onclick = function () { scrollToId("", "ALL"); };
-          nav.appendChild(allBtn);
+  function go(id) {
+    var el = $(id);
+    if (!el) return;
+    if (id === "top") window.scrollTo({ top: 0, behavior: "smooth" });
+    else el.scrollIntoView({ behavior: "smooth", block: "start" });
+  }
 
-          var groups = {}, order = [];
-          for (var i = 0; i < state.items.length; i++) {
-            var item = state.items[i];
-            var catKey = field(item, ["Category_ID", "Category", "Category_DE", "Name_DE"]) || "Menu";
-            if (!groups[catKey]) { groups[catKey] = []; order.push(catKey); }
-            groups[catKey].push(item);
-          }
+  /* init */
+  var d = $("fDate");
+  d.min = todayIso();
+  var tomorrow = new Date(); tomorrow.setDate(tomorrow.getDate() + 1);
+  d.value = tomorrow.getFullYear() + "-" + String(tomorrow.getMonth() + 1).padStart(2, "0") + "-" + String(tomorrow.getDate()).padStart(2, "0");
 
-          var imgBase = getSetting("GitHub_Images_Base_URL") || "images/";
-          var secBox = document.getElementById("menuSections");
-          secBox.innerHTML = "";
+  $("mapOpen").href = LINKS.mapsView;
+  $("mapRoute").href = LINKS.mapsRoute;
+  $("lnkReviews").href = LINKS.reviews;
+  $("lnkReviewsRead").href = LINKS.reviews;
+  $("lnkReviewsWrite").href = LINKS.writeReview;
+  $("lnkLieferando").href = LINKS.lieferando;
+  $("lnkLieferandoPickup").href = LINKS.lieferandoPickup;
 
-          for (var g = 0; g < order.length; g++) {
-            var key = order[g], domId = "sec-" + g, list = groups[key];
-            var catRow = null;
-            for (var cIdx = 0; cIdx < state.categories.length; cIdx++) {
-              var ck = field(state.categories[cIdx], ["Category_ID", "Category", "Category_DE", "Name_DE", "ID"]);
-              if (ck && ck.toLowerCase() === key.toLowerCase()) { catRow = state.categories[cIdx]; break; }
-            }
-            var label = catRow ? pick(catRow, "category") : key;
-            if (!label) label = key;
 
-            var b = document.createElement("button");
-            b.type = "button";
-            b.textContent = label;
-            b.setAttribute("data-k", key);
-            b.className = state.activeNav === key ? "active" : "";
-            (function (d, k) { b.onclick = function () { scrollToId(d, k); }; })(domId, key);
-            nav.appendChild(b);
+  var langBtns = document.querySelectorAll(".langs button");
+  for (var i = 0; i < langBtns.length; i++) {
+    langBtns[i].addEventListener("click", function () { setLang(this.getAttribute("data-lang"), true); });
+  }
+  var goEls = document.querySelectorAll("[data-go]");
+  for (var g = 0; g < goEls.length; g++) {
+    goEls[g].addEventListener("click", function () { go(this.getAttribute("data-go")); });
+  }
+  d.addEventListener("change", buildTimes);
 
-            var sec = document.createElement("section");
-            sec.className = "menu-section";
-            sec.id = domId;
-            sec.setAttribute("data-k", key);
-            sec.innerHTML = '<div class="section-header"><h2>' + esc(label) + '</h2><span class="ltr-num">' + list.length + '</span></div>';
+  $("copyPhone").addEventListener("click", function () {
+    copyText(PHONE_DISPLAY, this, T[lang].copied, function () { return T[lang].copy; });
+  });
+  /* ---- direct pickup order, sent by WhatsApp ---- */
+  var MENU_IS_EXAMPLE = true; /* set to false once the real menu is entered below */
+  var MENU = [
+    { cat: 'Vorspeisen', items: [
+      { id: 'v1', name: 'Linsensuppe', desc: 'Rote Linsen, Zitrone', price: 5.5 },
+      { id: 'v2', name: 'Gemischter Salat', desc: 'Mit Schafskäse', price: 9.9 },
+      { id: 'v3', name: 'Gefüllte Weinblätter', desc: 'Sechs Stück', price: 8.5 }
+    ] },
+    { cat: 'Hauptgerichte', items: [
+      { id: 'h1', name: 'Gegrillte Hähnchenspieße', desc: 'Mit Reis und Salat', price: 15.9 },
+      { id: 'h2', name: 'Lammkoteletts', desc: 'Mit Gemüse und Reis', price: 24.9 },
+      { id: 'h3', name: 'Vegane Gemüsepfanne', desc: 'Mit Bulgur', price: 13.9 }
+    ] },
+    { cat: 'Getränke', items: [
+      { id: 'g1', name: 'Ayran', desc: '0,25 l', price: 2.5 },
+      { id: 'g2', name: 'Tee', desc: 'Schwarzer Tee', price: 2.2 },
+      { id: 'g3', name: 'Cola', desc: '0,33 l', price: 3.0 }
+    ] }
+  ];
+  var cart = {};
+  var lastOrder = null;
 
-            var grid = document.createElement("div");
-            grid.className = "grid";
-            for (var j = 0; j < list.length; j++) {
-              var it = list[j];
-              var id = field(it, ["ID", "Meal_DE", "Name_DE", "Name"]) || (key + "-" + j);
-              var title = pick(it, "meal") || id;
-              var card = document.createElement("article");
-              card.className = "card";
+  function money(n) { return n.toFixed(2).replace('.', ',') + ' €'; }
+  function pad2(n) { return String(n).padStart(2, '0'); }
+  function cartItems() {
+    var out = [];
+    MENU.forEach(function (c) { c.items.forEach(function (it) { if (cart[it.id]) out.push({ it: it, q: cart[it.id] }); }); });
+    return out;
+  }
+  function cartTotal() { return cartItems().reduce(function (s, x) { return s + x.it.price * x.q; }, 0); }
 
-              var photo = field(it, ["Photo_Filename", "Photo", "Image"]);
-              var clean = String(photo || "").trim().replace(/^\/+/, "").replace(/^(?:\.\/)?images\//i, "");
-              var base = (!imgBase || imgBase.indexOf("raw.githubusercontent.com") !== -1)
-                ? "images/"
-                : imgBase.trim().replace(/\/?$/, "/");
-              var src = clean ? (/^https?:\/\//i.test(clean) ? clean : (base + clean)) : "";
-              var mediaHtml = src
-                ? '<img class="thumb" src="' + esc(src) + '" alt="' + esc(title) + '" loading="lazy" onerror="this.style.display=\'none\';this.nextElementSibling.style.display=\'flex\';">' +
-                  '<div class="img-placeholder" style="display:none">' + esc(u.noPhoto) + '</div>'
-                : '<div class="img-placeholder">' + esc(u.noPhoto) + '</div>';
-
-              card.innerHTML = mediaHtml +
-                '<div class="row"><strong>' + esc(title) + '</strong><span class="price">' + eur(field(it, ["Price", "Preis"])) + '</span></div>' +
-                '<p class="desc">' + esc(pick(it, "desc")) + '</p>' +
-                '<div class="actions"><button type="button" data-info="' + j + '">' + esc(u.allergensBtn) + '</button><button type="button" class="primary" data-add="' + esc(id) + '">+</button></div>';
-
-              (function (itemRef) {
-                var infoBtn = card.querySelector("[data-info]");
-                if (infoBtn) {
-                  infoBtn.onclick = function () {
-                    document.getElementById("detailTitle").textContent = pick(itemRef, "meal");
-                    document.getElementById("detailDesc").textContent = pick(itemRef, "desc");
-                    var alg = field(itemRef, [
-                      "Ingredients_Allergens_" + state.lang.toUpperCase(),
-                      "Ingredients_Allergens_DE",
-                      "Allergens",
-                      "Allergen_Codes",
-                      "Ingredients"
-                    ]);
-                    document.getElementById("detailAllergens").textContent = alg || u.noAllergens;
-                    document.getElementById("detailModal").className = "modal-backdrop open";
-                  };
-                }
-                var addBtn = card.querySelector("[data-add]");
-                if (addBtn) {
-                  addBtn.onclick = function () {
-                    var k = this.getAttribute("data-add");
-                    state.cart[k] = (state.cart[k] || 0) + 1;
-                    renderCart();
-                  };
-                }
-              })(it);
-              grid.appendChild(card);
-            }
-            sec.appendChild(grid);
-            secBox.appendChild(sec);
-          }
-          renderCart();
-        } catch (err) {
-          var stErr = document.getElementById("status");
-          if (stErr) stErr.textContent = "Render error: " + (err && err.message ? err.message : err);
-        }
-      }
-
-      function openCartModal() {
-        var u = tr(), box = document.getElementById("cartItems"), html = "";
-        for (var i = 0; i < state.items.length; i++) {
-          var it = state.items[i];
-          var id = field(it, ["ID", "Meal_DE", "Name_DE", "Name"]) || ("item-" + i);
-          var q = state.cart[id] || 0;
-          if (q > 0) {
-            html += '<div class="row"><span><span class="ltr-num">' + q + '×</span> ' + esc(pick(it, "meal")) + '</span><span>' + eur(roundHalf(field(it, ["Price", "Preis"])) * q) + '</span></div>';
-          }
-        }
-        box.innerHTML = html || '<p class="desc">—</p>';
-        document.getElementById("cartTotal").innerHTML = esc(u.total) + ": " + eur(totals().total);
-        document.getElementById("cartModal").className = "modal-backdrop open";
-      }
-
-      window.addEventListener("scroll", function () {
-        if (Date.now() < scrollLockUntil) return;
-        if (window.scrollY < 120) {
-          if (state.activeNav !== "ALL") { state.activeNav = "ALL"; render(); }
-          return;
-        }
-        var topH = (document.getElementById("stickyTop").offsetHeight || 110) + 24;
-        var current = "ALL";
-        var secs = document.querySelectorAll(".menu-section");
-        for (var i = 0; i < secs.length; i++) {
-          if (secs[i].getBoundingClientRect().top <= topH) current = secs[i].getAttribute("data-k");
-        }
-        if (current !== state.activeNav) {
-          state.activeNav = current;
-          var btns = document.querySelectorAll("#categories button");
-          for (var j = 0; j < btns.length; j++) {
-            btns[j].className = (btns[j].getAttribute("data-k") === current) ? "active" : "";
-          }
-        }
-      }, { passive: true });
-
-      document.getElementById("langSelect").onchange = function () {
-        state.lang = this.value;
-        try { localStorage.setItem("mesopotamia_lang", state.lang); } catch (_) {}
-        render();
-      };
-      document.getElementById("topBtn").onclick = function () { scrollToId("", "ALL"); };
-      document.getElementById("closeDetailBtn").onclick = function () { document.getElementById("detailModal").className = "modal-backdrop"; };
-      document.getElementById("closeCartBtn").onclick = function () { document.getElementById("cartModal").className = "modal-backdrop"; };
-      document.getElementById("clearCartBtn").onclick = function () { state.cart = {}; renderCart(); openCartModal(); };
-      document.getElementById("openCartBtn").onclick = openCartModal;
-      document.getElementById("checkoutBtn").onclick = openCartModal;
-      document.getElementById("sendWhatsappBtn").onclick = function () {
-        var phone = getSetting("WhatsApp_Phone").replace(/[^\d]/g, "");
-        var t = totals(), lines = ["Bestellung — Mesopotamia Küche Sehnde:"];
-        for (var i = 0; i < state.items.length; i++) {
-          var it = state.items[i];
-          var id = field(it, ["ID", "Meal_DE", "Name_DE", "Name"]) || ("item-" + i);
-          var q = state.cart[id] || 0;
-          if (q > 0) lines.push("- " + q + "x " + pick(it, "meal"));
-        }
-        lines.push("Gesamt: " + t.total.toFixed(2).replace(".", ",") + " €");
-        var url = phone
-          ? "https://wa.me/" + phone + "?text=" + encodeURIComponent(lines.join("\n"))
-          : "https://wa.me/?text=" + encodeURIComponent(lines.join("\n"));
-        window.open(url, "_blank", "noopener,noreferrer");
-      };
-
-      render();
-
-      try {
-        var raw = localStorage.getItem(CACHE_KEY);
-        if (raw) {
-          var cached = JSON.parse(raw);
-          state.items = cached.items || [];
-          state.categories = cached.categories || [];
-          state.settings = cached.settings || {};
-          state.source = "cache";
-          render();
-        }
-      } catch (_) {}
-
-      Promise.all([
-        fetchTab("Menu").catch(function () { return fetchTab("Items"); }),
-        fetchTab("Categories").catch(function () { return []; }),
-        fetchTab("Settings").catch(function () { return []; })
-      ]).then(function (res) {
-        var settingsObj = {};
-        var sRows = res[2] || [];
-        for (var i = 0; i < sRows.length; i++) {
-          var k = field(sRows[i], ["Setting", "Key"]);
-          if (k) settingsObj[k] = field(sRows[i], ["Value"]);
-        }
-        state.items = res[0] || [];
-        state.categories = res[1] || [];
-        state.settings = settingsObj;
-        state.source = "live";
-        try {
-          localStorage.setItem(CACHE_KEY, JSON.stringify({
-            items: state.items, categories: state.categories, settings: state.settings
-          }));
-        } catch (_) {}
-        render();
-      }).catch(function (e) {
-        state.source = state.items.length ? "offline" : "error";
-        state.err = (e && e.message) || "fetch failed";
-        render();
+  function buildMenu() {
+    var html = '';
+    MENU.forEach(function (c) {
+      html += '<div class="menu-cat"><h3>' + c.cat + '</h3>';
+      c.items.forEach(function (it) {
+        html += '<div class="item"><div class="item-info"><div class="item-name">' + it.name + '</div><div class="small">' + it.desc + '</div></div>' +
+          '<div class="item-price">' + money(it.price) + '</div>' +
+          '<div class="stepper"><button type="button" data-id="' + it.id + '" data-d="-1" aria-label="− ' + it.name + '">−</button><span id="q-' + it.id + '">0</span><button type="button" data-id="' + it.id + '" data-d="1" aria-label="+ ' + it.name + '">+</button></div></div>';
       });
-    })();
-  </script>
+      html += '</div>';
+    });
+    $('menuList').innerHTML = html;
+    $('menuExample').hidden = !MENU_IS_EXAMPLE;
+  }
+
+  function renderCart() {
+    MENU.forEach(function (c) { c.items.forEach(function (it) { var q = $('q-' + it.id); if (q) q.textContent = cart[it.id] || 0; }); });
+    var ul = $('cartLines');
+    ul.innerHTML = '';
+    var items = cartItems();
+    if (!items.length) {
+      var e = document.createElement('li'); e.className = 'empty'; e.textContent = T[lang].cartEmpty; ul.appendChild(e);
+    }
+    items.forEach(function (x) {
+      var li = document.createElement('li');
+      var a = document.createElement('span'); a.textContent = x.q + ' × ' + x.it.name;
+      var b = document.createElement('span'); b.textContent = money(x.it.price * x.q);
+      li.appendChild(a); li.appendChild(b); ul.appendChild(li);
+    });
+    $('cartTotal').textContent = money(cartTotal());
+  }
+
+  function buildOrderTimes() {
+    var sel = $('oTime'), cur = sel.value;
+    sel.innerHTML = '';
+    var ph = document.createElement('option'); ph.value = ''; ph.textContent = T[lang].pickTime; sel.appendChild(ph);
+    var n = new Date(), min = n.getHours() * 60 + n.getMinutes() + 30, count = 0;
+    for (var m = 11 * 60 + 45; m <= 21 * 60 + 45; m += 15) {
+      if (m < min) continue;
+      var v = pad2(Math.floor(m / 60)) + ':' + pad2(m % 60);
+      var o = document.createElement('option'); o.value = v; o.textContent = v; sel.appendChild(o); count++;
+    }
+    if (cur) sel.value = cur;
+    $('slotNote').textContent = count ? '' : T[lang].eoNoSlot;
+  }
+
+  function clearOrderErrors() {
+    ['Name', 'Phone', 'Time', 'Terms', 'Cart'].forEach(function (k) {
+      $('eo' + k).textContent = '';
+      var f = $('o' + k); if (f) f.removeAttribute('aria-invalid');
+    });
+  }
+  function failO(k, msg) { $('eo' + k).textContent = msg; var f = $('o' + k); if (f) f.setAttribute('aria-invalid', 'true'); }
+
+  function newOrderId() {
+    var ch = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789', s = '';
+    for (var i = 0; i < 4; i++) s += ch.charAt(Math.floor(Math.random() * ch.length));
+    return s;
+  }
+
+  function orderText(o) {
+    /* The restaurant reads German, so the order text is always German. */
+    var lines = [
+      'BESTELLUNG zur Abholung, Nr. ' + o.id,
+      'Eingegangen: ' + o.created,
+      'Kunde: ' + o.name,
+      'Telefon: ' + o.phone,
+      'Abholung: heute um ' + o.time + ' Uhr',
+      '----------'
+    ];
+    o.items.forEach(function (x) { lines.push(x.q + ' x ' + x.it.name + ' (' + money(x.it.price) + ') = ' + money(x.it.price * x.q)); });
+    lines.push('----------');
+    lines.push('Gesamt: ' + money(o.total));
+    lines.push('Zahlung: bei Abholung');
+    if (o.notes) lines.push('Hinweis: ' + o.notes);
+    lines.push('Der Kunde hat zugestimmt: verbindliche Bestellung, bei Nichtabholung kann der Bestellwert berechnet werden.');
+    lines.push('Bitte mit Bestätigung und Abholzeit antworten.');
+    return lines.join('\n');
+  }
+
+  function renderOrderSummary() {
+    var o = lastOrder, t = T[lang], dl = $('osList');
+    dl.innerHTML = '';
+    var rows = [[t.osNr, o.id], [t.kName, o.name], [t.kPhone, o.phone], [t.oTime, o.time]];
+    o.items.forEach(function (x) { rows.push([x.q + ' ×', x.it.name + ' · ' + money(x.it.price * x.q)]); });
+    rows.push([t.total, money(o.total)]);
+    if (o.notes) rows.push([t.kNotes, o.notes]);
+    rows.forEach(function (r) {
+      var dt = document.createElement('dt'); dt.textContent = r[0];
+      var dd = document.createElement('dd'); dd.textContent = r[1];
+      dl.appendChild(dt); dl.appendChild(dd);
+    });
+    var text = orderText(o);
+    $('osWa').href = 'https://wa.me/' + WA_NUMBER + '?text=' + encodeURIComponent(text);
+    $('osSms').href = 'sms:' + PHONE_E164 + '?&body=' + encodeURIComponent(text);
+  }
+
+  buildMenu();
+  $('menuList').addEventListener('click', function (ev) {
+    var b = ev.target.closest('button[data-id]');
+    if (!b) return;
+    var id = b.getAttribute('data-id'), d = Number(b.getAttribute('data-d'));
+    var q = Math.max(0, Math.min(20, (cart[id] || 0) + d));
+    if (q) cart[id] = q; else delete cart[id];
+    renderCart();
+  });
+  $('orderForm').addEventListener('submit', function (ev) {
+    ev.preventDefault();
+    clearOrderErrors();
+    var t = T[lang], ok = true;
+    var name = $('oName').value.trim(), phone = $('oPhone').value.trim(), time = $('oTime').value;
+    if (!cartItems().length) { failO('Cart', t.eoCart); ok = false; }
+    if (name.length < 2) { failO('Name', t.eName); ok = false; }
+    if (phone.replace(/\D/g, '').length < 6) { failO('Phone', t.ePhone); ok = false; }
+    if (!time) { failO('Time', t.eTime); ok = false; }
+    else {
+      var p = time.split(':'), n = new Date();
+      if (Number(p[0]) * 60 + Number(p[1]) < n.getHours() * 60 + n.getMinutes() + 20) { failO('Time', t.eoLate); ok = false; }
+    }
+    if (!$('oTerms').checked) { failO('Terms', t.eoTerms); ok = false; }
+    if (!ok) {
+      var first = document.querySelector('#orderForm [aria-invalid]');
+      if (first) first.focus(); else $('eoCart').scrollIntoView({ behavior: 'smooth', block: 'center' });
+      return;
+    }
+    var d = new Date();
+    lastOrder = {
+      id: newOrderId(),
+      created: pad2(d.getDate()) + '.' + pad2(d.getMonth() + 1) + '.' + d.getFullYear() + ', ' + pad2(d.getHours()) + ':' + pad2(d.getMinutes()) + ' Uhr',
+      name: name, phone: phone, time: time, notes: $('oNotes').value.trim(),
+      items: cartItems(), total: cartTotal()
+    };
+    renderOrderSummary();
+    $('orderForm').hidden = true;
+    $('orderSummary').hidden = false;
+    $('orderSummary').scrollIntoView({ behavior: 'smooth', block: 'center' });
+  });
+  $('osEdit').addEventListener('click', function () {
+    $('orderSummary').hidden = true; $('orderForm').hidden = false; $('oName').focus();
+  });
+  $('osCopy').addEventListener('click', function () {
+    if (lastOrder) copyText(orderText(lastOrder), this, T[lang].copied, function () { return T[lang].sumCopy; });
+  });
+
+  /* ---- views: main, story (Unsere Küche), legal (Impressum), privacy (Datenschutz) ---- */
+  function showView(v) {
+    var mv = document.querySelectorAll('.view-main');
+    for (var i = 0; i < mv.length; i++) mv[i].hidden = v !== 'main';
+    ['story', 'legal', 'privacy'].forEach(function (id) { $(id).hidden = id !== v; });
+  }
+  function setHash(h) {
+    try {
+      if (h) location.hash = h;
+      else history.replaceState(null, '', location.pathname + location.search);
+    } catch (e) {}
+  }
+  function openView(v, h) { showView(v); window.scrollTo(0, 0); setHash(h); }
+  function routeFromHash() {
+    var h = location.hash;
+    showView(h === '#kueche' ? 'story' : h === '#impressum' ? 'legal' : h === '#datenschutz' ? 'privacy' : 'main');
+  }
+  var storyBtns = document.querySelectorAll('[data-story]');
+  for (var sb = 0; sb < storyBtns.length; sb++) {
+    storyBtns[sb].addEventListener('click', function () { openView('story', 'kueche'); });
+  }
+  ['storyBack', 'legalBack', 'privBack'].forEach(function (id) {
+    $(id).addEventListener('click', function () { openView('main', ''); });
+  });
+  $('lnkImpressum').addEventListener('click', function (ev) { ev.preventDefault(); openView('legal', 'impressum'); });
+  $('lnkDatenschutz').addEventListener('click', function (ev) { ev.preventDefault(); openView('privacy', 'datenschutz'); });
+  document.addEventListener('click', function (ev) {
+    var b = ev.target.closest && ev.target.closest('[data-go]');
+    if (b && (!$('story').hidden || !$('legal').hidden || !$('privacy').hidden)) { showView('main'); setHash(''); }
+  }, true);
+  window.addEventListener('hashchange', routeFromHash);
+  routeFromHash();
+
+  /* if the phone app does not open from a call link, show the number to copy */
+  var toastTimer;
+  var telLinks = document.querySelectorAll('a[href^="tel:"]');
+  for (var tl = 0; tl < telLinks.length; tl++) {
+    telLinks[tl].addEventListener("click", function () {
+      $("callToast").hidden = false;
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(function () { $("callToast").hidden = true; }, 9000);
+    });
+  }
+  $("toastCopy").addEventListener("click", function () {
+    copyText(PHONE_DISPLAY, this, T[lang].copied, function () { return T[lang].copy; });
+  });
+  $("sumCopy").addEventListener("click", function () {
+    if (lastSummary) copyText(messageText(lastSummary), this, T[lang].copied, function () { return T[lang].sumCopy; });
+  });
+  $("sumEdit").addEventListener("click", function () {
+    $("summary").hidden = true; $("resForm").hidden = false; $("fName").focus();
+  });
+
+  $("resForm").addEventListener("submit", function (ev) {
+    ev.preventDefault();
+    clearErrors();
+    var t = T[lang];
+    var name = $("fName").value.trim();
+    var phone = $("fPhone").value.trim();
+    var date = $("fDate").value;
+    var time = $("fTime").value;
+    var ok = true;
+    if (name.length < 2) { fail("Name", t.eName); ok = false; }
+    if (phone.replace(/\D/g, "").length < 6) { fail("Phone", t.ePhone); ok = false; }
+    if (!date || date < todayIso()) { fail("Date", t.eDate); ok = false; }
+    if (!time) { fail("Time", t.eTime); ok = false; }
+    if (!ok) { var first = document.querySelector("[aria-invalid='true']"); if (first) first.focus(); return; }
+    lastSummary = { name: name, phone: phone, date: date, time: time, guests: $("fGuests").value, notes: $("fNotes").value.trim() };
+    renderSummary();
+    $("resForm").hidden = true;
+    $("summary").hidden = false;
+    $("summary").scrollIntoView({ behavior: "smooth", block: "center" });
+  });
+
+  /* highlight the nav item of the section in view */
+  var navBtns = document.querySelectorAll(".nav button");
+  var ids = ["top", "order", "shop", "menu", "about", "reviews", "reserve", "contact"];
+  function updateNav() {
+    var y = window.scrollY + 160, cur = "top";
+    ids.forEach(function (id) { var el = $(id); if (el && el.offsetParent !== null && el.getBoundingClientRect().top + window.scrollY <= y) cur = id; });
+    for (var n = 0; n < navBtns.length; n++) {
+      navBtns[n].setAttribute("aria-current", navBtns[n].getAttribute("data-go") === cur ? "true" : "false");
+    }
+  }
+  window.addEventListener("scroll", updateNav, { passive: true });
+  updateNav();
+
+  /* QR code: points to this page's own address */
+  var pageUrl = location.href.split("#")[0];
+  $("qrUrl").textContent = pageUrl;
+  try {
+    new QRCode($("qr-code"), { text: pageUrl, width: 184, height: 184, colorDark: "#0b1b27", colorLight: "#ffffff", correctLevel: QRCode.CorrectLevel.M });
+  } catch (e) { $("qr-code").style.display = "none"; }
+
+  setLang(detectLang(), false);
+})();
+</script>
+
 </body>
 </html>
