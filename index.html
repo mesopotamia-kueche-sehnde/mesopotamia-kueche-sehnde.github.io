@@ -511,6 +511,10 @@ html[lang="zh"] body, html[lang="zh"] input, html[lang="zh"] select, html[lang="
 }
 @media (min-width: 900px) { .toast { bottom: calc(20px + env(safe-area-inset-bottom, 0px)); } }
 @media (prefers-reduced-motion: no-preference) { html { scroll-behavior: smooth; } }
+
+/* LEGAL PAGES: each topic in its own box */
+.legal .lbox { width: 100%; background: var(--surface); border: 1px solid var(--line); border-radius: 14px; padding: 16px 18px; display: flex; flex-direction: column; gap: 8px; }
+.legal .lbox h3 { margin-top: 0; }
 </style>
 </head>
 
@@ -1012,35 +1016,36 @@ html[lang="zh"] body, html[lang="zh"] input, html[lang="zh"] select, html[lang="
   <div class="wrap legal">
     <button type="button" class="btn btn-line" id="legalBack">Zurück zur Startseite</button>
     <h2>Impressum</h2>
-    <h3>Angaben gemäß § 5 DDG</h3>
-    <p>Blog UG (haftungsbeschränkt)<br>Lavesplatz 1<br>30159 Hannover</p>
-    <h3>Betriebsstätte</h3>
-    <p>Mesopotamia Küche und Pizza<br>Breite Straße 35<br>31319 Sehnde</p>
-    <h3>Vertreten durch den Geschäftsführer</h3>
-    <p>Ersin Kilit</p>
-    <h3>Kontakt</h3>
-    <p>Telefon: <span class="ltr"><bdi>+49 176 31500934</bdi></span><br>E-Mail: <a href="#" class="mail-link" data-user="Blogug" data-domain="gmx.de">Blogug@gmx.de</a></p>
-    <h3>Registereintrag</h3>
-    <p>Registergericht: Amtsgericht Hannover<br>Registernummer: HRB 231167</p>
-    <h3>Gewerberechtliche Anzeige</h3>
-    <p>Gaststättengewerbe, angezeigt nach § 2 Abs. 1, 4 NGastG bei der Stadt Sehnde (Aktenzeichen: 2.4/Ka-Anzeige NGastG, vom 08.09.2026)</p>
-    <h3>Steuernummer</h3>
-    <p>25/271/22684</p>
-    <h3>Verantwortlich für den Inhalt nach § 18 Abs. 2 MStV</h3>
-    <p>Ersin Kilit, Breite Straße 35, 31319 Sehnde</p>
-    <h3>Webdesign</h3>
-    <p>Website powered by<br><img src="images/Scotsman_Logo.jpeg" alt="John Clark – The Scotsman" width="190" height="132" loading="lazy" style="height:auto;width:190px;max-width:60%;margin-top:10px;border-radius:6px;display:block"></p>
-    <h3>Gerichtsstand</h3>
+    <div class="lbox"><h3>Angaben gemäß § 5 DDG</h3>
+    <p>Blog UG (haftungsbeschränkt)<br>Lavesplatz 1<br>30159 Hannover</p></div>
+    <div class="lbox"><h3>Betriebsstätte</h3>
+    <p>Mesopotamia Küche und Pizza<br>Breite Straße 35<br>31319 Sehnde</p></div>
+    <div class="lbox"><h3>Vertreten durch den Geschäftsführer</h3>
+    <p>Ersin Kilit</p></div>
+    <div class="lbox"><h3>Kontakt</h3>
+    <p>Telefon: <span class="ltr"><bdi>+49 176 31500934</bdi></span><br>E-Mail: <a href="#" class="mail-link" data-user="Blogug" data-domain="gmx.de">Blogug@gmx.de</a></p></div>
+    <div class="lbox"><h3>Registereintrag</h3>
+    <p>Registergericht: Amtsgericht Hannover<br>Registernummer: HRB 231167</p></div>
+    <div class="lbox"><h3>Gewerberechtliche Anzeige</h3>
+    <p>Gaststättengewerbe, angezeigt nach § 2 Abs. 1, 4 NGastG bei der Stadt Sehnde (Aktenzeichen: 2.4/Ka-Anzeige NGastG, vom 08.09.2026)</p></div>
+    <div class="lbox"><h3>Steuernummer</h3>
+    <p>25/271/22684</p></div>
+    <div class="lbox"><h3>Verantwortlich für den Inhalt nach § 18 Abs. 2 MStV</h3>
+    <p>Ersin Kilit, Breite Straße 35, 31319 Sehnde</p></div>
+    <div class="lbox"><h3>Webdesign</h3>
+    <p>Website powered by<br><img src="images/Scotsman_Logo.jpeg" alt="John Clark – The Scotsman" width="190" height="132" loading="lazy" style="height:auto;width:190px;max-width:60%;margin-top:10px;border-radius:6px;display:block"></p></div>
+    <div class="lbox"><h3>Gerichtsstand</h3>
     <!-- TODO-FILL: Gerichtsstand vorläufig Hannover, bei Bedarf ändern -->
-    <p>Gerichtsstand ist, soweit gesetzlich zulässig, <span class="todo">Hannover [TODO-FILL: vorläufig, bitte prüfen]</span>. Zwingende gesetzliche Gerichtsstände, insbesondere für Verbraucher, bleiben unberührt.</p>
-    <h3>Verbraucherstreitbeilegung</h3>
-    <p>Wir sind nicht bereit und nicht verpflichtet, an Streitbeilegungsverfahren vor einer Verbraucherschlichtungsstelle teilzunehmen.</p>
-    <h3>Haftung für Inhalte</h3>
-    <p>Als Diensteanbieter sind wir nach den allgemeinen Gesetzen für eigene Inhalte auf diesen Seiten verantwortlich. Wir sind jedoch nicht verpflichtet, übermittelte oder gespeicherte fremde Informationen zu überwachen oder nach Umständen zu forschen, die auf eine rechtswidrige Tätigkeit hinweisen. Verpflichtungen zur Entfernung oder Sperrung der Nutzung von Informationen nach den allgemeinen Gesetzen bleiben unberührt. Eine Haftung ist erst ab dem Zeitpunkt der Kenntnis einer konkreten Rechtsverletzung möglich. Bei Bekanntwerden entsprechender Rechtsverletzungen entfernen wir diese Inhalte umgehend.</p>
-    <h3>Haftung für Links</h3>
-    <p>Unser Angebot enthält Links zu externen Websites Dritter, auf deren Inhalte wir keinen Einfluss haben, zum Beispiel zu Bestellportalen und zu Google Maps. Für diese fremden Inhalte kann keine Gewähr übernommen werden. Für die Inhalte der verlinkten Seiten ist stets der jeweilige Anbieter verantwortlich. Bei Bekanntwerden von Rechtsverletzungen entfernen wir solche Links umgehend.</p>
-    <h3>Urheberrecht</h3>
-    <p>Die durch uns erstellten Inhalte und Werke auf diesen Seiten unterliegen dem deutschen Urheberrecht. Vervielfältigung, Bearbeitung, Verbreitung und jede Art der Verwertung außerhalb der Grenzen des Urheberrechts bedürfen der schriftlichen Zustimmung des jeweiligen Autors bzw. Erstellers.</p>
+    <p>Gerichtsstand ist, soweit gesetzlich zulässig, <span class="todo">Hannover [TODO-FILL: vorläufig, bitte prüfen]</span>. Zwingende gesetzliche Gerichtsstände, insbesondere für Verbraucher, bleiben unberührt.</p></div>
+    <div class="lbox"><h3>Verbraucherstreitbeilegung</h3>
+    <p>Wir sind nicht bereit und nicht verpflichtet, an Streitbeilegungsverfahren vor einer Verbraucherschlichtungsstelle teilzunehmen.</p></div>
+    <div class="lbox"><h3>Haftung für Inhalte</h3>
+    <p>Als Diensteanbieter sind wir nach den allgemeinen Gesetzen für eigene Inhalte auf diesen Seiten verantwortlich. Wir sind jedoch nicht verpflichtet, übermittelte oder gespeicherte fremde Informationen zu überwachen oder nach Umständen zu forschen, die auf eine rechtswidrige Tätigkeit hinweisen. Verpflichtungen zur Entfernung oder Sperrung der Nutzung von Informationen nach den allgemeinen Gesetzen bleiben unberührt. Eine Haftung ist erst ab dem Zeitpunkt der Kenntnis einer konkreten Rechtsverletzung möglich. Bei Bekanntwerden entsprechender Rechtsverletzungen entfernen wir diese Inhalte umgehend.</p></div>
+    <div class="lbox"><h3>Haftung für Links</h3>
+    <p>Unser Angebot enthält Links zu externen Websites Dritter, auf deren Inhalte wir keinen Einfluss haben, zum Beispiel zu Bestellportalen und zu Google Maps. Für diese fremden Inhalte kann keine Gewähr übernommen werden. Für die Inhalte der verlinkten Seiten ist stets der jeweilige Anbieter verantwortlich. Bei Bekanntwerden von Rechtsverletzungen entfernen wir solche Links umgehend.</p></div>
+    <div class="lbox"><h3>Urheberrecht</h3>
+    <p>Die durch uns erstellten Inhalte und Werke auf diesen Seiten unterliegen dem deutschen Urheberrecht. Vervielfältigung, Bearbeitung, Verbreitung und jede Art der Verwertung außerhalb der Grenzen des Urheberrechts bedürfen der schriftlichen Zustimmung des jeweiligen Autors bzw. Erstellers.</p></div>
+    
   </div>
 </section>
 
@@ -1050,39 +1055,30 @@ html[lang="zh"] body, html[lang="zh"] input, html[lang="zh"] select, html[lang="
     <button type="button" class="btn btn-line" id="privBack">Zurück zur Startseite</button>
     <h2>Datenschutzerklärung</h2>
     <p>Stand: Dezember 2026. Diese Erklärung informiert Sie darüber, wie wir personenbezogene Daten beim Besuch dieser Website verarbeiten.</p>
-    <h3>1. Verantwortlicher</h3>
-    <p>Verantwortlich im Sinne der DSGVO ist:<br>Blog UG (haftungsbeschränkt), vertreten durch den Geschäftsführer Ersin Kilit<br>Lavesplatz 1, 30159 Hannover<br>Betriebsstätte: Mesopotamia Küche und Pizza, Breite Straße 35, 31319 Sehnde<br>Telefon: <span class="ltr"><bdi>+49 176 31500934</bdi></span><br>E-Mail: <a href="#" class="mail-link" data-user="Blogug" data-domain="gmx.de">Blogug@gmx.de</a></p>
-
-    <h3>2. Hosting über GitHub Pages</h3>
-    <p>Diese Website wird über GitHub Pages bereitgestellt (GitHub, Inc., 88 Colin P. Kelly Jr. Street, San Francisco, CA 94107, USA, ein Unternehmen der Microsoft-Gruppe). Beim Aufruf der Seite verarbeitet der Hosting-Anbieter technisch notwendige Daten in Server-Logfiles, insbesondere Ihre IP-Adresse, Datum und Uhrzeit, die aufgerufene Seite, die zuvor besuchte Seite (Referrer), Browsertyp und Betriebssystem. Die Verarbeitung dient der Auslieferung der Seite sowie der technischen Sicherheit und Stabilität. Rechtsgrundlage ist Art. 6 Abs. 1 lit. f DSGVO. Eine Übermittlung in die USA kann stattfinden; GitHub bzw. Microsoft stützen sich dafür auf die Standardvertragsklauseln der EU-Kommission und das EU-US Data Privacy Framework.</p>
-
-    <h3>3. Keine externen Schriftarten oder Skripte</h3>
-    <p>Schriftarten, Symbole, der QR-Code und die Speisekarte werden von dieser Website selbst ausgeliefert. Beim Aufruf werden keine Schriftarten, Skripte oder Karten von Google, Facebook oder anderen Drittanbietern nachgeladen. Es werden keine Werbe- oder Tracking-Pixel eingesetzt.</p>
-
-    <h3>4. Reichweitenmessung ohne Cookies</h3>
+    <div class="lbox"><h3>1. Verantwortlicher</h3>
+    <p>Verantwortlich im Sinne der DSGVO ist:<br>Blog UG (haftungsbeschränkt), vertreten durch den Geschäftsführer Ersin Kilit<br>Lavesplatz 1, 30159 Hannover<br>Betriebsstätte: Mesopotamia Küche und Pizza, Breite Straße 35, 31319 Sehnde<br>Telefon: <span class="ltr"><bdi>+49 176 31500934</bdi></span><br>E-Mail: <a href="#" class="mail-link" data-user="Blogug" data-domain="gmx.de">Blogug@gmx.de</a></p></div>
+    <div class="lbox"><h3>2. Hosting über GitHub Pages</h3>
+    <p>Diese Website wird über GitHub Pages bereitgestellt (GitHub, Inc., 88 Colin P. Kelly Jr. Street, San Francisco, CA 94107, USA, ein Unternehmen der Microsoft-Gruppe). Beim Aufruf der Seite verarbeitet der Hosting-Anbieter technisch notwendige Daten in Server-Logfiles, insbesondere Ihre IP-Adresse, Datum und Uhrzeit, die aufgerufene Seite, die zuvor besuchte Seite (Referrer), Browsertyp und Betriebssystem. Die Verarbeitung dient der Auslieferung der Seite sowie der technischen Sicherheit und Stabilität. Rechtsgrundlage ist Art. 6 Abs. 1 lit. f DSGVO. Eine Übermittlung in die USA kann stattfinden; GitHub bzw. Microsoft stützen sich dafür auf die Standardvertragsklauseln der EU-Kommission und das EU-US Data Privacy Framework.</p></div>
+    <div class="lbox"><h3>3. Keine externen Schriftarten oder Skripte</h3>
+    <p>Schriftarten, Symbole, der QR-Code und die Speisekarte werden von dieser Website selbst ausgeliefert. Beim Aufruf werden keine Schriftarten, Skripte oder Karten von Google, Facebook oder anderen Drittanbietern nachgeladen. Es werden keine Werbe- oder Tracking-Pixel eingesetzt.</p></div>
+    <div class="lbox"><h3>4. Reichweitenmessung ohne Cookies</h3>
     <!-- TODO-FILL: Nur ausfüllen/behalten, wenn Sie die Analyse im <head> aktivieren. Sonst diesen Abschnitt löschen. -->
-    <p>Wir nutzen <span class="todo">[TODO-FILL: Plausible Analytics / Umami]</span> (Anbieter: <span class="todo">[TODO-FILL: Anbieter, Anschrift, Serverstandort]</span>), um zu verstehen, wie unsere Website genutzt wird. Der Dienst arbeitet ohne Cookies, speichert keine Informationen auf Ihrem Endgerät und erstellt keine Profile über mehrere Websites hinweg. Es findet kein seitenübergreifendes Tracking und keine Werbenutzung statt. Erfasst werden nur anonymisierte Messwerte, zum Beispiel aufgerufene Seiten, ungefähre Herkunft (Land), Gerätetyp, Referrer und Klicks auf Telefon, Anfahrt, Speisekarte oder Reservierung. IP-Adressen werden nicht im Klartext gespeichert. Wenn Sie über einen QR-Code oder Link mit den Parametern „utm_source“ und „utm_medium“ kommen, wird auch diese Herkunft gezählt. Rechtsgrundlage ist Art. 6 Abs. 1 lit. f DSGVO (Interesse an der Verbesserung unseres Angebots).</p>
-
-    <h3>5. Spracheinstellung und Speisekarte im Browser</h3>
-    <p>Wenn Sie die Sprache wechseln, speichert Ihr Browser diese Auswahl lokal auf Ihrem Gerät (localStorage). Außerdem kann der Browser eine Kopie der Speisekarte lokal speichern, damit sie auch bei schlechter Verbindung angezeigt wird. Diese Informationen verlassen Ihr Gerät nicht und enthalten keine personenbezogenen Daten. Sie sind für den von Ihnen gewünschten Dienst erforderlich (§ 25 Abs. 2 Nr. 2 TDDDG).</p>
-
-    <h3>6. Reservierung und Bestellung</h3>
-    <p>Die Formulare für Tischreservierung und Abholbestellung senden keine Daten an einen Server dieser Website. Ihre Angaben (Name, Telefonnummer, Datum, Uhrzeit, Personenzahl, bestellte Gerichte, Hinweise) werden im Browser zu einem Nachrichtentext zusammengestellt. Erst wenn Sie selbst auf „Per WhatsApp senden“ oder „Per SMS senden“ tippen, öffnet sich Ihre App, und Sie versenden die Nachricht an das Restaurant. Wir verwenden die Angaben ausschließlich, um Ihre Reservierung bzw. Bestellung zu bearbeiten. Rechtsgrundlage ist Art. 6 Abs. 1 lit. b DSGVO. Bei Versand über WhatsApp gelten zusätzlich die Datenschutzbestimmungen von WhatsApp (WhatsApp Ireland Limited, Dublin, Irland), bei SMS die Ihres Mobilfunkanbieters.</p>
-
-    <h3>7. Externe Links</h3>
-    <p>Diese Website enthält Links zu externen Diensten, zum Beispiel Google Maps und Google-Bewertungen (Google Ireland Limited), WhatsApp (WhatsApp Ireland Limited), Lieferando (Just Eat Takeaway.com) sowie gegebenenfalls Social-Media-Profile wie Instagram oder Facebook (Meta Platforms Ireland Limited). Mit dem Anklicken eines Links verlassen Sie diese Website. Erst dann werden Daten (zum Beispiel Ihre IP-Adresse) an den jeweiligen Anbieter übertragen. Auf die dortige Datenverarbeitung haben wir keinen Einfluss; es gelten die Datenschutzerklärungen der Anbieter. Karten werden nicht eingebettet. Die Kartenskizze auf dieser Seite ist eine eigene Grafik. Die Links zu externen Seiten werden mit „noopener noreferrer“ geöffnet, sodass keine Referrer-Information an die Zielseite übergeben wird.</p>
-
-    <h3>8. Kontaktaufnahme</h3>
-    <p>Wenn Sie uns per Telefon, E-Mail, WhatsApp oder SMS kontaktieren, verarbeiten wir Ihre Angaben zur Bearbeitung der Anfrage. Rechtsgrundlage ist Art. 6 Abs. 1 lit. b oder lit. f DSGVO. Wir löschen die Daten, sobald sie für den Zweck nicht mehr erforderlich sind und keine gesetzlichen Aufbewahrungspflichten bestehen.</p>
-
-    <h3>9. Ihre Rechte</h3>
-    <p>Sie haben das Recht auf Auskunft (Art. 15 DSGVO), Berichtigung (Art. 16), Löschung (Art. 17), Einschränkung der Verarbeitung (Art. 18), Datenübertragbarkeit (Art. 20) und Widerspruch (Art. 21 DSGVO). Eine erteilte Einwilligung können Sie jederzeit mit Wirkung für die Zukunft widerrufen. Wenden Sie sich dazu an die oben genannte Kontaktadresse.</p>
-
-    <h3>10. Beschwerderecht</h3>
-    <p>Sie haben das Recht, sich bei einer Datenschutz-Aufsichtsbehörde zu beschweren. Zuständig ist in Niedersachsen: Die Landesbeauftragte für den Datenschutz Niedersachsen, Prinzenstraße 5, 30159 Hannover.</p>
-
-    <h3>11. Änderungen</h3>
-    <p>Wir passen diese Erklärung an, wenn sich die Website oder die Rechtslage ändert. Es gilt die jeweils hier veröffentlichte Fassung.</p>
+    <p>Wir nutzen <span class="todo">[TODO-FILL: Plausible Analytics / Umami]</span> (Anbieter: <span class="todo">[TODO-FILL: Anbieter, Anschrift, Serverstandort]</span>), um zu verstehen, wie unsere Website genutzt wird. Der Dienst arbeitet ohne Cookies, speichert keine Informationen auf Ihrem Endgerät und erstellt keine Profile über mehrere Websites hinweg. Es findet kein seitenübergreifendes Tracking und keine Werbenutzung statt. Erfasst werden nur anonymisierte Messwerte, zum Beispiel aufgerufene Seiten, ungefähre Herkunft (Land), Gerätetyp, Referrer und Klicks auf Telefon, Anfahrt, Speisekarte oder Reservierung. IP-Adressen werden nicht im Klartext gespeichert. Wenn Sie über einen QR-Code oder Link mit den Parametern „utm_source“ und „utm_medium“ kommen, wird auch diese Herkunft gezählt. Rechtsgrundlage ist Art. 6 Abs. 1 lit. f DSGVO (Interesse an der Verbesserung unseres Angebots).</p></div>
+    <div class="lbox"><h3>5. Spracheinstellung und Speisekarte im Browser</h3>
+    <p>Wenn Sie die Sprache wechseln, speichert Ihr Browser diese Auswahl lokal auf Ihrem Gerät (localStorage). Außerdem kann der Browser eine Kopie der Speisekarte lokal speichern, damit sie auch bei schlechter Verbindung angezeigt wird. Diese Informationen verlassen Ihr Gerät nicht und enthalten keine personenbezogenen Daten. Sie sind für den von Ihnen gewünschten Dienst erforderlich (§ 25 Abs. 2 Nr. 2 TDDDG).</p></div>
+    <div class="lbox"><h3>6. Reservierung und Bestellung</h3>
+    <p>Die Formulare für Tischreservierung und Abholbestellung senden keine Daten an einen Server dieser Website. Ihre Angaben (Name, Telefonnummer, Datum, Uhrzeit, Personenzahl, bestellte Gerichte, Hinweise) werden im Browser zu einem Nachrichtentext zusammengestellt. Erst wenn Sie selbst auf „Per WhatsApp senden“ oder „Per SMS senden“ tippen, öffnet sich Ihre App, und Sie versenden die Nachricht an das Restaurant. Wir verwenden die Angaben ausschließlich, um Ihre Reservierung bzw. Bestellung zu bearbeiten. Rechtsgrundlage ist Art. 6 Abs. 1 lit. b DSGVO. Bei Versand über WhatsApp gelten zusätzlich die Datenschutzbestimmungen von WhatsApp (WhatsApp Ireland Limited, Dublin, Irland), bei SMS die Ihres Mobilfunkanbieters.</p></div>
+    <div class="lbox"><h3>7. Externe Links</h3>
+    <p>Diese Website enthält Links zu externen Diensten, zum Beispiel Google Maps und Google-Bewertungen (Google Ireland Limited), WhatsApp (WhatsApp Ireland Limited), Lieferando (Just Eat Takeaway.com) sowie gegebenenfalls Social-Media-Profile wie Instagram oder Facebook (Meta Platforms Ireland Limited). Mit dem Anklicken eines Links verlassen Sie diese Website. Erst dann werden Daten (zum Beispiel Ihre IP-Adresse) an den jeweiligen Anbieter übertragen. Auf die dortige Datenverarbeitung haben wir keinen Einfluss; es gelten die Datenschutzerklärungen der Anbieter. Karten werden nicht eingebettet. Die Kartenskizze auf dieser Seite ist eine eigene Grafik. Die Links zu externen Seiten werden mit „noopener noreferrer“ geöffnet, sodass keine Referrer-Information an die Zielseite übergeben wird.</p></div>
+    <div class="lbox"><h3>8. Kontaktaufnahme</h3>
+    <p>Wenn Sie uns per Telefon, E-Mail, WhatsApp oder SMS kontaktieren, verarbeiten wir Ihre Angaben zur Bearbeitung der Anfrage. Rechtsgrundlage ist Art. 6 Abs. 1 lit. b oder lit. f DSGVO. Wir löschen die Daten, sobald sie für den Zweck nicht mehr erforderlich sind und keine gesetzlichen Aufbewahrungspflichten bestehen.</p></div>
+    <div class="lbox"><h3>9. Ihre Rechte</h3>
+    <p>Sie haben das Recht auf Auskunft (Art. 15 DSGVO), Berichtigung (Art. 16), Löschung (Art. 17), Einschränkung der Verarbeitung (Art. 18), Datenübertragbarkeit (Art. 20) und Widerspruch (Art. 21 DSGVO). Eine erteilte Einwilligung können Sie jederzeit mit Wirkung für die Zukunft widerrufen. Wenden Sie sich dazu an die oben genannte Kontaktadresse.</p></div>
+    <div class="lbox"><h3>10. Beschwerderecht</h3>
+    <p>Sie haben das Recht, sich bei einer Datenschutz-Aufsichtsbehörde zu beschweren. Zuständig ist in Niedersachsen: Die Landesbeauftragte für den Datenschutz Niedersachsen, Prinzenstraße 5, 30159 Hannover.</p></div>
+    <div class="lbox"><h3>11. Änderungen</h3>
+    <p>Wir passen diese Erklärung an, wenn sich die Website oder die Rechtslage ändert. Es gilt die jeweils hier veröffentlichte Fassung.</p></div>
+    
   </div>
 </section>
 
