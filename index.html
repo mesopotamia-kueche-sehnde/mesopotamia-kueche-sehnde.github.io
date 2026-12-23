@@ -233,7 +233,7 @@ html[lang="ar"] .brand { font-family: var(--font-ar); font-weight: 600; }
 /* ================================================================== */
 /* hero with photo */
 .hero { position: relative; color: #fff; background: var(--hero); overflow: hidden; }
-.hero-img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 40%; }
+.hero-img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 0%; }
 .hero::after { content: ""; position: absolute; inset: 0; background: linear-gradient(to top, rgba(6,20,32,0.94) 8%, rgba(6,20,32,0.55) 55%, rgba(6,20,32,0.5)); }
 .hero .wrap { position: relative; z-index: 1; padding-block: 120px 28px; display: flex; flex-direction: column; gap: 16px; }
 @media (min-width: 720px) { .hero .wrap { padding-block: 200px 40px; } }
@@ -321,7 +321,7 @@ html[dir="rtl"] .arrow { transform: scaleX(-1); display: inline-block; }
 /* about */
 .about { display: grid; gap: 24px; grid-template-columns: 1fr; align-items: start; }
 @media (min-width: 820px) { .about { grid-template-columns: 1fr 1fr; } }
-.about-img { width: 100%; height: auto; border-radius: 12px; display: block; aspect-ratio: 4 / 3; object-fit: cover; }
+.about-img { width: 100%; height: auto; border-radius: 12px; display: block; aspect-ratio: auto; object-fit: contain; max-height: 80vh; background: #000; }
 .about-text { display: flex; flex-direction: column; gap: 16px; min-width: 0; }
 
 
