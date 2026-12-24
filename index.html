@@ -1067,7 +1067,7 @@ html[lang="zh"] body, html[lang="zh"] input, html[lang="zh"] select, html[lang="
     <div class="lbox"><h3>5. Spracheinstellung und Speisekarte im Browser</h3>
     <p>Wenn Sie die Sprache wechseln, speichert Ihr Browser diese Auswahl lokal auf Ihrem Gerät (localStorage). Außerdem kann der Browser eine Kopie der Speisekarte lokal speichern, damit sie auch bei schlechter Verbindung angezeigt wird. Diese Informationen verlassen Ihr Gerät nicht und enthalten keine personenbezogenen Daten. Sie sind für den von Ihnen gewünschten Dienst erforderlich (§ 25 Abs. 2 Nr. 2 TDDDG).</p></div>
     <div class="lbox"><h3>6. Reservierung und Bestellung</h3>
-    <p>Die Formulare für Tischreservierung und Abholbestellung senden keine Daten an einen Server dieser Website. Ihre Angaben (Name, Telefonnummer, Datum, Uhrzeit, Personenzahl, bestellte Gerichte, Hinweise) werden im Browser zu einem Nachrichtentext zusammengestellt. Erst wenn Sie selbst auf „Per WhatsApp senden“ oder „Per SMS senden“ tippen, öffnet sich Ihre App, und Sie versenden die Nachricht an das Restaurant. Wir verwenden die Angaben ausschließlich, um Ihre Reservierung bzw. Bestellung zu bearbeiten. Rechtsgrundlage ist Art. 6 Abs. 1 lit. b DSGVO. Bei Versand über WhatsApp gelten zusätzlich die Datenschutzbestimmungen von WhatsApp (WhatsApp Ireland Limited, Dublin, Irland), bei SMS die Ihres Mobilfunkanbieters.</p></div>
+    <p>Die Formulare für Tischreservierung und Abholbestellung senden keine Daten an einen Server dieser Website. Ihre Angaben (Name, Telefonnummer, Datum, Uhrzeit, Personenzahl, bestellte Gerichte, Hinweise) werden im Browser zu einem Nachrichtentext zusammengestellt. Erst wenn Sie selbst auf „Per WhatsApp senden“ oder „Per SMS senden“ tippen, öffnet sich Ihre App, und Sie versenden die Nachricht an das Restaurant. Beim Tippen auf diese Schaltflächen wird derselbe Nachrichtentext zusätzlich an einen Druckdienst des Restaurants übermittelt (Google Apps Script, Google Ireland Limited, Gordon House, Barrow Street, Dublin 4, Irland), damit die Bestellung oder Reservierung in der Küche ausgedruckt werden kann. Die Daten werden dort in einer nicht öffentlichen Tabelle gespeichert und regelmäßig gelöscht. Wir verwenden die Angaben ausschließlich, um Ihre Reservierung bzw. Bestellung zu bearbeiten. Rechtsgrundlage ist Art. 6 Abs. 1 lit. b DSGVO. Bei Versand über WhatsApp gelten zusätzlich die Datenschutzbestimmungen von WhatsApp (WhatsApp Ireland Limited, Dublin, Irland), bei SMS die Ihres Mobilfunkanbieters.</p></div>
     <div class="lbox"><h3>7. Externe Links</h3>
     <p>Diese Website enthält Links zu externen Diensten, zum Beispiel Google Maps und Google-Bewertungen (Google Ireland Limited), WhatsApp (WhatsApp Ireland Limited), Lieferando (Just Eat Takeaway.com) sowie gegebenenfalls Social-Media-Profile wie Instagram oder Facebook (Meta Platforms Ireland Limited). Mit dem Anklicken eines Links verlassen Sie diese Website. Erst dann werden Daten (zum Beispiel Ihre IP-Adresse) an den jeweiligen Anbieter übertragen. Auf die dortige Datenverarbeitung haben wir keinen Einfluss; es gelten die Datenschutzerklärungen der Anbieter. Karten werden nicht eingebettet. Die Kartenskizze auf dieser Seite ist eine eigene Grafik. Die Links zu externen Seiten werden mit „noopener noreferrer“ geöffnet, sodass keine Referrer-Information an die Zielseite übergeben wird.</p></div>
     <div class="lbox"><h3>8. Kontaktaufnahme</h3>
@@ -1143,6 +1143,9 @@ html[lang="zh"] body, html[lang="zh"] input, html[lang="zh"] select, html[lang="
   var PHONE_DISPLAY = "+49 176 31500934";
   var PHONE_E164 = "+4917631500934";
   var WA_NUMBER = "4917631500934";
+  /* PRINT_URL = address of the kitchen print service (Google Apps Script web app). */
+  /* Leave empty ("") to switch the print copy off. See the setup guide. */
+  var PRINT_URL = "";
   var ADDRESS = "Mesopotamia Küche Sehnde, Breite Straße 35, 31319 Sehnde";
   var PLACE_ID = "ChIJszYC8jEHsEcR97eXkSGQYMA";
 
@@ -1626,7 +1629,7 @@ html[lang="zh"] body, html[lang="zh"] input, html[lang="zh"] select, html[lang="
     menu: ["ID", "Category", "Meal_DE", "Meal_EN", "Meal_TR", "Meal_AR", "Meal_ZH", "Price", "Midday_Discount", "Direct_Order_Discount", "Daily_Special", "Season", "Valid_From", "Valid_Until", "Dietary", "Allergen_Codes", "Zutaten_Allergene_DE", "Ingredients_Allergens_EN", "Ingredients_Allergens_TR", "Ingredients_Allergens_AR", "Ingredients_Allergens_ZH", "Portion_Size", "Prep_Note", "Prep_Note_TR", "Prep_Note_AR", "Prep_Note_ZH", "Photo_Filename", "Available"],
     categories: ['Sort_Order', 'Category', 'Active', 'Category_EN', 'Category_TR', 'Category_AR', 'Category_ZH'],
     allergens: ['Code', 'German Name', 'English Name', 'Turkish Name', 'Arabic Name', 'Chinese Name'],
-    settings: ["Midday_Percent", "Midday_Hours", "Midday_Days", "Direct_Order_Percent", "Direct_Order_Scope", "Allow_Stacking", "Round_Step", "Happy_Hour_Percent", "Happy_Hour_Hours", "Announcement_Banner", "GitHub_Images_Base_URL"]
+    settings: ["Midday_Percent", "Midday_Hours", "Midday_Days", "Direct_Order_Percent", "Direct_Order_Scope", "Allow_Stacking", "Round_Step", "Happy_Hour_Percent", "Happy_Hour_Hours", "Announcement_Banner", "GitHub_Images_Base_URL", "Show_Lieferando"]
   };
   function nk(k) { return String(k).toLowerCase().replace(/[^a-z0-9]/g, ''); }
   function canonObj(o, list) {
@@ -1878,6 +1881,15 @@ html[lang="zh"] body, html[lang="zh"] input, html[lang="zh"] select, html[lang="
     /* announcement banner */
     var bn = (DATA.settings.Announcement_Banner || '').trim();
     $('bannerText').textContent = bn; $('banner').hidden = !bn || !$('legal').hidden || !$('privacy').hidden || !$('story').hidden;
+
+    /* Lieferando buttons: shown or hidden by the Sheet setting Show_Lieferando (yes/no) */
+    var shL = String(DATA.settings.Show_Lieferando || 'yes').trim().toLowerCase();
+    var hideL = ['no', 'nein', 'off', 'false', '0', 'hide'].indexOf(shL) >= 0;
+    var lA = $('lnkLieferando'), lB = $('lnkLieferandoPickup');
+    if (lA && lA.closest('.card')) lA.closest('.card').style.display = hideL ? 'none' : '';
+    if (lB) lB.style.display = hideL ? 'none' : '';
+    var oi = document.querySelector('#order .sec-intro');
+    if (oi) oi.style.display = hideL ? 'none' : '';
   }
 
   /* cartItems(): dishes in the cart with the price valid for the pickup time */
@@ -2234,6 +2246,24 @@ html[lang="zh"] body, html[lang="zh"] input, html[lang="zh"] select, html[lang="
     })(mailLinks[ml]);
   }
 
+
+  /* 3.8b  PRINT COPY: when a customer taps WhatsApp or SMS, the same order text */
+  /* is also sent to the kitchen print service (only if PRINT_URL is set). */
+  function sendToKitchen(text) {
+    if (!PRINT_URL || !text) return;
+    try {
+      fetch(PRINT_URL, { method: 'POST', mode: 'no-cors', keepalive: true,
+        headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+        body: JSON.stringify({ text: text }) }).catch(function () {});
+    } catch (e) {}
+  }
+  document.addEventListener('click', function (ev) {
+    var a = ev.target && ev.target.closest ? ev.target.closest('a') : null;
+    if (!a || ['sendWa', 'sendSms', 'osWa', 'osSms'].indexOf(a.id) < 0) return;
+    var m = /[?&](?:text|body)=([^&]*)/.exec(a.getAttribute('href') || '');
+    if (!m) return;
+    try { sendToKitchen(decodeURIComponent(m[1])); } catch (e) {}
+  }, true);
 
   /* 3.9  START: show the page in the visitor's language */
   setLang(detectLang(), false);
