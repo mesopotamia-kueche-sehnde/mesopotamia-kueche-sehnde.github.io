@@ -27,7 +27,7 @@
    "Prep_Note_TR": "",
    "Prep_Note_AR": "",
    "Prep_Note_ZH": "",
-   "Photo_Filename": "",
+   "Photo_Filename": "cacik.jpeg",
    "Available": "yes"
   },
   {
@@ -57,7 +57,7 @@
    "Prep_Note_TR": "",
    "Prep_Note_AR": "",
    "Prep_Note_ZH": "",
-   "Photo_Filename": "",
+   "Photo_Filename": "humus.jpeg",
    "Available": "yes"
   },
   {
@@ -2376,5 +2376,5 @@
   "Hours_Sun": "11:30-22:00",
   "Special_Hours": ""
  },
- "updated": "2026-12-25T12:32:11Z"
+ "updated": "2026-12-25T16:28:33Z"
 }
