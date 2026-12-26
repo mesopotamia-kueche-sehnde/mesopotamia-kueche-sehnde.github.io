@@ -20,6 +20,7 @@
   input[type=text], input[type=password] { width: 100%; padding: 8px; border-radius: 6px; border: 0; box-sizing: border-box; font: inherit; }
   .card .row { display: flex; gap: 10px; flex-wrap: wrap; }
   .card button { min-height: 48px; }
+  .card button:disabled { opacity: .7; }
   .card .ok { background: #1e7a3c; font-weight: 600; }
   .card.done { background: #c9c6bd; }
   .card.done pre { color: #555; max-height: 5.6em; overflow: hidden; }
@@ -48,8 +49,9 @@
     <input type="text" id="url" placeholder="https://script.google.com/macros/s/.../exec">
     <label for="key">Passwort</label>
     <input type="password" id="key">
+    <label><input type="checkbox" id="auto" checked> Neue Bestellungen auf diesem Gerät automatisch drucken</label>
     <p><button id="btnStart" type="button">Starten</button></p>
-    <p style="font-size:13px;opacity:.8">Seite offen lassen. Neue Bestellungen werden automatisch gedruckt.</p>
+    <p style="font-size:13px;opacity:.8">Seite offen lassen. Neue Bestellungen erscheinen automatisch.</p>
   </div>
   <h2>Offen (<span id="nOpen">0</span>)</h2>
   <div id="list"></div>
@@ -66,6 +68,10 @@
   urlEl.value = localStorage.getItem('kUrl') || '';
   keyEl.value = localStorage.getItem('kKey') || '';
   if (localStorage.getItem('kLast') !== null) lastId = Number(localStorage.getItem('kLast'));
+
+  var autoEl = $('auto');
+  autoEl.checked = localStorage.getItem('kAuto') !== '0';
+  autoEl.addEventListener('change', function () { localStorage.setItem('kAuto', autoEl.checked ? '1' : '0'); });
 
   function setStatus(t, c) { statusEl.textContent = t; statusEl.className = c || ''; }
   function api(q) {
@@ -87,8 +93,38 @@
     orders = orders.filter(function (o) { return o.done ? now - o.done < 86400000 : now - new Date(o.time).getTime() < 14 * 86400000; });
     try { localStorage.setItem('kOrders', JSON.stringify(orders)); } catch (e) {}
   }
+  /* DOUBLE-TAP PROTECTION: a finished order stays in its place for 2 seconds, and  */
+  /* taps right after the list has moved are ignored, so the next order is not hit. */
+  var hold = {}, movedAt = 0;
+  function markDone(o) {
+    if (o.done || Date.now() - movedAt < 700) return;
+    o.done = Date.now(); hold[o.id] = true; save(); render(); mark('kasse', o.id, o.done);
+    setTimeout(function () { delete hold[o.id]; render(); movedAt = Date.now(); }, 2000);
+  }
+  /* MARKS: times for the Sheet (In Kasse / Gedruckt). Kept here until the Sheet has saved them. */
+  var marks = [], sending = false;
+  try {
+    var rawMarks = localStorage.getItem('kMarks');
+    if (rawMarks === null) orders.forEach(function (o) { if (o.done) marks.push({ m: 'kasse', id: o.id, at: o.done }); });
+    else marks = JSON.parse(rawMarks) || [];
+  } catch (e) { marks = []; }
+  function saveMarks() { try { localStorage.setItem('kMarks', JSON.stringify(marks)); } catch (e) {} }
+  function mark(m, id, at) {
+    marks = marks.filter(function (x) { return !(x.m === m && x.id === id); });
+    marks.push({ m: m, id: id, at: at }); saveMarks(); sendMarks();
+  }
+  function sendMarks() {
+    if (sending || !marks.length || !timer) return;
+    sending = true;
+    var x = marks[0];
+    api('&mark=' + x.m + '&id=' + x.id + '&at=' + x.at).then(function (r) {
+      sending = false;
+      if (!r.ok || r.marked === undefined) return; /* not saved: tried again with the next poll */
+      marks = marks.filter(function (y) { return y !== x; }); saveMarks(); sendMarks();
+    }).catch(function () { sending = false; });
+  }
   function known(o) { return orders.some(function (x) { return x.id === o.id && x.time === o.time; }); }
-  function addOrder(o) { orders.push({ id: o.id, time: o.time, text: o.text, done: 0 }); }
+  function addOrder(o) { orders.push({ id: o.id, time: o.time, text: o.text, done: o.done || 0 }); }
   function button(label, cls, fn) {
     var b = document.createElement('button'); b.type = 'button'; b.textContent = label; if (cls) b.className = cls;
     b.addEventListener('click', fn); return b;
@@ -104,16 +140,17 @@
     }
     var p = document.createElement('pre'); p.textContent = o.text; d.appendChild(p);
     var row = document.createElement('div'); row.className = 'row';
-    if (o.done) row.appendChild(button('Rückgängig', '', function () { o.done = 0; save(); render(); }));
-    else row.appendChild(button('✓ In Kasse eingegeben', 'ok', function () { o.done = Date.now(); save(); render(); }));
+    if (hold[o.id]) { var w = button('✓ Gespeichert', 'ok', function () {}); w.disabled = true; row.appendChild(w); }
+    else if (o.done) row.appendChild(button('Rückgängig', '', function () { o.done = 0; save(); render(); mark('kasse', o.id, 0); }));
+    else row.appendChild(button('✓ In Kasse eingegeben', 'ok', function () { markDone(o); }));
     row.appendChild(button('Nochmal drucken', '', function () { queue.push(o); runQueue(); }));
     d.appendChild(row);
     return d;
   }
   function render() {
-    var open = orders.filter(function (o) { return !o.done; }).sort(function (a, b) { return b.id - a.id; });
-    var done = orders.filter(function (o) { return o.done; }).sort(function (a, b) { return b.done - a.done; });
-    $('nOpen').textContent = open.length; $('nDone').textContent = done.length;
+    var open = orders.filter(function (o) { return !o.done || hold[o.id]; }).sort(function (a, b) { return b.id - a.id; });
+    var done = orders.filter(function (o) { return o.done && !hold[o.id]; }).sort(function (a, b) { return b.done - a.done; });
+    $('nOpen').textContent = open.filter(function (o) { return !o.done; }).length; $('nDone').textContent = done.length;
     listEl.textContent = ''; $('listDone').textContent = '';
     if (!open.length) { var e = document.createElement('p'); e.className = 'empty'; e.textContent = 'Keine offenen Bestellungen.'; listEl.appendChild(e); }
     open.forEach(function (o) { listEl.appendChild(card(o)); });
@@ -137,6 +174,7 @@
     ticket.textContent = '*** NEUE BESTELLUNG ***\n' + fmt(o.time) + '\n\n' + o.text + '\n\n--------------------';
     setTimeout(function () {
       window.print();
+      mark('gedruckt', o.id, Date.now());
       setTimeout(function () { printing = false; runQueue(); }, 1500);
     }, 200);
   }
@@ -147,11 +185,11 @@
       var fresh = r.orders.filter(function (o) { return !known(o); });
       if (fresh.length) { beep(); }
       fresh.forEach(function (o) {
-        addOrder(o); queue.push(o);
+        addOrder(o); if (autoEl.checked) queue.push(o);
         if (o.id > lastId) { lastId = o.id; localStorage.setItem('kLast', String(lastId)); }
       });
-      if (fresh.length) { save(); render(); }
-      runQueue();
+      if (fresh.length) { save(); render(); movedAt = Date.now(); }
+      runQueue(); sendMarks();
     }).catch(function () { setStatus('Keine Verbindung', 'err'); });
   }
   function start() {
@@ -165,7 +203,16 @@
         if (!r.ok) { setStatus(r.error === 'key' ? 'Passwort falsch' : 'Fehler', 'err'); $('setup').style.display = ''; return; }
         lastId = r.lastId; localStorage.setItem('kLast', String(lastId)); go();
       }).catch(function () { setStatus('Keine Verbindung', 'err'); $('setup').style.display = ''; });
-    } else { go(); }
+    } else {
+      /* If the Sheet was cleared, its numbers start again at 1: forget the old list on this device. */
+      api('&latest=1').then(function (r) {
+        if (r.ok && r.lastId < lastId) {
+          lastId = 0; localStorage.setItem('kLast', '0');
+          orders = []; marks = []; hold = {}; save(); saveMarks(); render();
+        }
+        go();
+      }).catch(go);
+    }
     if (navigator.wakeLock) { navigator.wakeLock.request('screen').catch(function () {}); }
   }
   if (hadStore) save();
