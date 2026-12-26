@@ -18,6 +18,14 @@
   button { font: inherit; padding: 8px 14px; border-radius: 8px; border: 0; background: #b8892b; color: #fff; cursor: pointer; }
   label { display: block; margin: 10px 0 4px; font-size: 14px; }
   input[type=text], input[type=password] { width: 100%; padding: 8px; border-radius: 6px; border: 0; box-sizing: border-box; font: inherit; }
+  .card .row { display: flex; gap: 10px; flex-wrap: wrap; }
+  .card button { min-height: 48px; }
+  .card .ok { background: #1e7a3c; font-weight: 600; }
+  .card.done { background: #c9c6bd; }
+  .card.done pre { color: #555; max-height: 5.6em; overflow: hidden; }
+  .badge { display: inline-block; font-size: 13px; font-weight: 600; color: #1e5a30; }
+  h2 { font-size: 16px; }
+  .empty { font-size: 14px; opacity: .75; }
   #setup { background: #0d1b33; padding: 16px; border-radius: 10px; }
   #ticket { display: none; }
   @media print {
@@ -43,8 +51,10 @@
     <p><button id="btnStart" type="button">Starten</button></p>
     <p style="font-size:13px;opacity:.8">Seite offen lassen. Neue Bestellungen werden automatisch gedruckt.</p>
   </div>
-  <h2 style="font-size:16px">Letzte Bestellungen</h2>
+  <h2>Offen (<span id="nOpen">0</span>)</h2>
   <div id="list"></div>
+  <h2>In Kasse eingegeben (<span id="nDone">0</span>)</h2>
+  <div id="listDone"></div>
 </main>
 <pre id="ticket"></pre>
 <script>
@@ -68,14 +78,57 @@
     } catch (e) {}
   }
   function fmt(iso) { var d = new Date(iso); return d.toLocaleString('de-DE'); }
-  function addCard(o) {
-    var d = document.createElement('div'); d.className = 'card';
+  /* ORDERS ON THIS DEVICE: open and done orders survive a page reload. */
+  /* Done orders are removed after 24 hours, all others after 14 days.   */
+  var orders = [], hadStore = false;
+  try { var raw = localStorage.getItem('kOrders'); hadStore = raw !== null; orders = JSON.parse(raw || '[]') || []; } catch (e) { orders = []; }
+  function save() {
+    var now = Date.now();
+    orders = orders.filter(function (o) { return o.done ? now - o.done < 86400000 : now - new Date(o.time).getTime() < 14 * 86400000; });
+    try { localStorage.setItem('kOrders', JSON.stringify(orders)); } catch (e) {}
+  }
+  function known(o) { return orders.some(function (x) { return x.id === o.id && x.time === o.time; }); }
+  function addOrder(o) { orders.push({ id: o.id, time: o.time, text: o.text, done: 0 }); }
+  function button(label, cls, fn) {
+    var b = document.createElement('button'); b.type = 'button'; b.textContent = label; if (cls) b.className = cls;
+    b.addEventListener('click', fn); return b;
+  }
+  function card(o) {
+    var d = document.createElement('div'); d.className = 'card' + (o.done ? ' done' : '');
     var t = document.createElement('div'); t.className = 't'; t.textContent = 'Nr. ' + o.id + ' · ' + fmt(o.time);
-    var p = document.createElement('pre'); p.textContent = o.text;
-    var b = document.createElement('button'); b.textContent = 'Nochmal drucken'; b.type = 'button';
-    b.addEventListener('click', function () { queue.push(o); runQueue(); });
-    d.appendChild(t); d.appendChild(p); d.appendChild(b);
-    listEl.insertBefore(d, listEl.firstChild);
+    d.appendChild(t);
+    if (o.done) {
+      var g = document.createElement('div'); g.className = 'badge';
+      g.textContent = '✓ In Kasse eingegeben um ' + new Date(o.done).toLocaleTimeString('de-DE', { hour: '2-digit', minute: '2-digit' });
+      d.appendChild(g);
+    }
+    var p = document.createElement('pre'); p.textContent = o.text; d.appendChild(p);
+    var row = document.createElement('div'); row.className = 'row';
+    if (o.done) row.appendChild(button('Rückgängig', '', function () { o.done = 0; save(); render(); }));
+    else row.appendChild(button('✓ In Kasse eingegeben', 'ok', function () { o.done = Date.now(); save(); render(); }));
+    row.appendChild(button('Nochmal drucken', '', function () { queue.push(o); runQueue(); }));
+    d.appendChild(row);
+    return d;
+  }
+  function render() {
+    var open = orders.filter(function (o) { return !o.done; }).sort(function (a, b) { return b.id - a.id; });
+    var done = orders.filter(function (o) { return o.done; }).sort(function (a, b) { return b.done - a.done; });
+    $('nOpen').textContent = open.length; $('nDone').textContent = done.length;
+    listEl.textContent = ''; $('listDone').textContent = '';
+    if (!open.length) { var e = document.createElement('p'); e.className = 'empty'; e.textContent = 'Keine offenen Bestellungen.'; listEl.appendChild(e); }
+    open.forEach(function (o) { listEl.appendChild(card(o)); });
+    done.forEach(function (o) { $('listDone').appendChild(card(o)); });
+  }
+  /* First start on this device: show today's earlier orders too (without printing them). */
+  function loadToday() {
+    if (hadStore) return Promise.resolve();
+    return api('&after=0').then(function (r) {
+      if (!r.ok) return;
+      hadStore = true;
+      var today = new Date().toDateString();
+      r.orders.forEach(function (o) { if (o.id <= lastId && new Date(o.time).toDateString() === today && !known(o)) addOrder(o); });
+      save(); render();
+    }).catch(function () {});
   }
   function runQueue() {
     if (printing || !queue.length) return;
@@ -91,11 +144,13 @@
     api('&after=' + lastId).then(function (r) {
       if (!r.ok) { setStatus(r.error === 'key' ? 'Passwort falsch' : 'Fehler', 'err'); return; }
       setStatus('Verbunden · ' + new Date().toLocaleTimeString('de-DE'), 'ok');
-      if (r.orders.length) { beep(); }
-      r.orders.forEach(function (o) {
-        addCard(o); queue.push(o);
+      var fresh = r.orders.filter(function (o) { return !known(o); });
+      if (fresh.length) { beep(); }
+      fresh.forEach(function (o) {
+        addOrder(o); queue.push(o);
         if (o.id > lastId) { lastId = o.id; localStorage.setItem('kLast', String(lastId)); }
       });
+      if (fresh.length) { save(); render(); }
       runQueue();
     }).catch(function () { setStatus('Keine Verbindung', 'err'); });
   }
@@ -104,7 +159,7 @@
     localStorage.setItem('kUrl', urlEl.value.trim()); localStorage.setItem('kKey', keyEl.value);
     $('setup').style.display = 'none';
     clearInterval(timer);
-    var go = function () { poll(); timer = setInterval(poll, 10000); };
+    var go = function () { loadToday().then(function () { poll(); clearInterval(timer); timer = setInterval(poll, 10000); }); };
     if (lastId === null) {
       api('&latest=1').then(function (r) {
         if (!r.ok) { setStatus(r.error === 'key' ? 'Passwort falsch' : 'Fehler', 'err'); $('setup').style.display = ''; return; }
@@ -113,6 +168,8 @@
     } else { go(); }
     if (navigator.wakeLock) { navigator.wakeLock.request('screen').catch(function () {}); }
   }
+  if (hadStore) save();
+  render();
   $('btnStart').addEventListener('click', start);
   $('btnSetup').addEventListener('click', function () { $('setup').style.display = ''; });
   if (urlEl.value && keyEl.value) { $('setup').style.display = 'none'; setStatus('Auf „Einstellungen → Starten“ tippen'); $('setup').style.display = ''; }
