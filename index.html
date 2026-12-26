@@ -2,7 +2,7 @@
 <html lang="de">
 
 <!-- ================================================================== -->
-<!-- FILE MAP  (index.html of Matyar Mesopotamische Küche)              -->
+<!-- FILE MAP  (index.html of Mesopotamia Küche Sehnde)              -->
 <!--                                                                    -->
 <!-- PART 1  <head>    page settings, fonts, ALL STYLES (CSS)           -->
 <!-- PART 2  <body>    visible page, top to bottom:                     -->
@@ -29,27 +29,27 @@
 <!-- TODO-FILL: if you ever use your own domain, search this file for   -->
 <!-- mesopotamia-kueche-sehnde.github.io and replace it everywhere (also robots.txt, sitemap.xml). -->
 <!-- ================================================================== -->
-<title>Matyar Mesopotamische Küche – Orientalisches Restaurant in Sehnde</title>
-<meta name="description" content="Matyar Mesopotamische Küche in Sehnde: orientalische Gerichte, vegane Optionen, Abholung und Tischreservierung. Breite Straße 35. Jetzt Speisekarte ansehen.">
+<title>Mesopotamia Küche Sehnde – Orientalisches Restaurant</title>
+<meta name="description" content="Mesopotamia Küche Sehnde: orientalische Gerichte, vegane Optionen, Abholung und Tischreservierung. Breite Straße 35. Jetzt Speisekarte ansehen.">
 <meta name="robots" content="index, follow">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <link rel="canonical" href="https://mesopotamia-kueche-sehnde.github.io/">
 
 <!-- Open Graph: preview card for WhatsApp, Facebook, Instagram -->
 <meta property="og:type" content="restaurant">
-<meta property="og:site_name" content="Matyar Mesopotamische Küche">
-<meta property="og:title" content="Matyar Mesopotamische Küche – Orientalisch essen in Sehnde">
+<meta property="og:site_name" content="Mesopotamia Küche Sehnde">
+<meta property="og:title" content="Mesopotamia Küche Sehnde – Orientalisch essen">
 <meta property="og:description" content="Orientalische Küche mitten in Sehnde: Speisekarte, Abholung, Reservierung und Anfahrt.">
 <meta property="og:url" content="https://mesopotamia-kueche-sehnde.github.io/">
 <meta property="og:image" content="https://mesopotamia-kueche-sehnde.github.io/images/og-image.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="Matyar Mesopotamische Küche, Breite Straße 35, Sehnde">
+<meta property="og:image:alt" content="Mesopotamia Küche Sehnde, Breite Straße 35, Sehnde">
 <meta property="og:locale" content="de_DE">
 
 <!-- Twitter / X card -->
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="Matyar Mesopotamische Küche – Orientalisch essen in Sehnde">
+<meta name="twitter:title" content="Mesopotamia Küche Sehnde – Orientalisch essen">
 <meta name="twitter:description" content="Orientalische Küche mitten in Sehnde: Speisekarte, Abholung, Reservierung und Anfahrt.">
 <meta name="twitter:image" content="https://mesopotamia-kueche-sehnde.github.io/images/og-image.jpg">
 
@@ -63,7 +63,7 @@
 {
   "@context": "https://schema.org",
   "@type": "Restaurant",
-  "name": "Matyar Mesopotamische Küche",
+  "name": "Mesopotamia Küche Sehnde",
   "url": "https://mesopotamia-kueche-sehnde.github.io/",
   "image": "https://mesopotamia-kueche-sehnde.github.io/images/og-image.jpg",
   "telephone": "+49 176 31500934",
@@ -178,7 +178,7 @@ img{max-width:100%}
 }
 
 * { box-sizing: border-box; }
-body {
+body { margin: 0;
   background: var(--bg); color: var(--fg);
   font-family: var(--font-body); font-size: 16px; line-height: 1.5;
   padding-bottom: 88px;
@@ -211,12 +211,16 @@ bdi, .ltr:not(.qrurl) { white-space: nowrap; }
 .brand { display: inline-flex; align-items: center; gap: 10px; font: 400 1.15rem var(--font-display); letter-spacing: 0.01em; white-space: nowrap; }
 html[lang="ar"] .brand { font-family: var(--font-ar); font-weight: 600; }
 .brand svg { flex: none; }
+.brand-n { display: inline-flex; flex-wrap: wrap; column-gap: .3em; line-height: 1.15; }
+@media (max-width: 700px) { .brand { font-size: 1rem; gap: 7px; } .brand-n { flex-direction: column; } }
 .langs { display: flex; gap: 4px; }
 .langs button {
   min-width: 42px; min-height: 36px; border-radius: 6px; border: 1px solid rgba(255,255,255,0.28);
   background: transparent; color: var(--hero-fg); font: 600 13px var(--font-body); cursor: pointer;
 }
 .langs button[aria-pressed="true"] { background: var(--accent); color: var(--on-accent); border-color: var(--accent); }
+@media (max-width: 410px) { .head-row { gap: 8px; } .langs { gap: 3px; } .langs button { min-width: 0; padding-inline: 8px; } }
+@media (max-width: 350px) { .brand { font-size: .85rem; } .brand svg { display: none; } .langs button { padding-inline: 5px; } }
 .nav { display: flex; gap: 6px; overflow-x: auto; padding-block: 4px 10px; scrollbar-width: none; }
 .nav::-webkit-scrollbar { display: none; }
 .nav button {
@@ -539,7 +543,7 @@ html[lang="zh"] body, html[lang="zh"] input, html[lang="zh"] select, html[lang="
     <div class="head-row">
       <span class="brand">
         <svg width="26" height="26" viewBox="0 0 26 26" aria-hidden="true" focusable="false"><path d="M3 21 L13 21 L8 5 Z" fill="var(--accent)"/><path d="M15 12 L24 12 L24 16 L15 16 Z" fill="var(--accent)" opacity="0.75"/></svg>
-        <span>Matyar</span>
+        <span class="brand-n"><span>Mesopotamia</span> <span>Küche Sehnde</span></span>
       </span>
       <div class="langs" role="group" aria-label="Sprache / Language">
         <button type="button" data-lang="de" aria-pressed="true">DE</button>
@@ -581,7 +585,7 @@ html[lang="zh"] body, html[lang="zh"] input, html[lang="zh"] select, html[lang="
   <img class="hero-img" onerror="this.style.display='none'" src="images/Mesopotamia.jpeg" alt="Außenansicht des Restaurants an der Breiten Straße in Sehnde" width="1024" height="744">
   <div class="wrap">
     
-    <h1>Matyar Mesopotamische Küche</h1>
+    <h1>Mesopotamia Küche Sehnde</h1>
     <p class="lead" data-i18n="lead">Orientalische Küche mitten in Sehnde. Zum Essen vor Ort, zum Mitnehmen oder zum Liefern lassen.</p>
     <div class="hero-actions">
       <button type="button" class="btn btn-primary" data-go="reserve" data-i18n="reserve">Tisch reservieren</button>
@@ -778,7 +782,7 @@ html[lang="zh"] body, html[lang="zh"] input, html[lang="zh"] select, html[lang="
         <img class="about-img" onerror="this.style.display='none'" src="images/Mesopotamia.jpeg" alt="Eingang und Terrasse des Restaurants" loading="lazy" width="1024" height="744">
         <div class="about-text">
           <h2 data-i18n="aboutTitle">Über uns</h2>
-          <p data-i18n="aboutText">Matyar liegt an der Breiten Straße im Zentrum von Sehnde. Bei uns gibt es orientalische Gerichte, vegane Optionen und Plätze im Freien.</p>
+          <p data-i18n="aboutText">Die Mesopotamia Küche liegt an der Breiten Straße im Zentrum von Sehnde. Bei uns gibt es orientalische Gerichte, vegane Optionen und Plätze im Freien.</p>
           <div class="tags">
             <span class="tag" data-i18n="tagOutdoor">Plätze im Freien</span>
             <span class="tag" data-i18n="tagVegan">Vegane Optionen</span>
@@ -919,7 +923,7 @@ html[lang="zh"] body, html[lang="zh"] input, html[lang="zh"] select, html[lang="
             </g>
           </svg>
           <div class="mapbody">
-            <div><strong>Matyar Mesopotamische Küche</strong><br>Breite Straße 35, 31319 Sehnde</div>
+            <div><strong>Mesopotamia Küche Sehnde</strong><br>Breite Straße 35, 31319 Sehnde</div>
             <div class="btnrow">
               <a class="btn btn-solid" id="mapOpen" href="#" target="_blank" rel="noopener noreferrer" data-i18n="mapOpen">In Google Maps ansehen</a>
               <a class="btn btn-line" id="mapRoute" href="#" target="_blank" rel="noopener noreferrer" data-i18n="mapRoute">Route planen</a>
@@ -1088,7 +1092,7 @@ html[lang="zh"] body, html[lang="zh"] input, html[lang="zh"] select, html[lang="
 <!-- ================================================================== -->
 <footer>
   <div class="wrap">
-    <strong>Matyar Mesopotamische Küche</strong>
+    <strong>Mesopotamia Küche Sehnde</strong>
     <p>Breite Straße 35 · 31319 Sehnde<br>Tel. <span class="ltr"><bdi>+49 176 31500934</bdi></span></p>
     <p><a href="#impressum" id="lnkImpressum">Impressum</a> · <a href="#datenschutz" id="lnkDatenschutz" data-i18n="legalPriv">Datenschutz</a></p>
   </div>
@@ -1179,7 +1183,7 @@ html[lang="zh"] body, html[lang="zh"] input, html[lang="zh"] select, html[lang="
       deliveryTitle: "Lieferung", deliveryText: "Das Essen kommt zu Ihnen nach Hause. Liefergebühren richten sich nach dem Anbieter.",
       pickupTitle: "Abholung", pickupText: "Online bestellen und im Restaurant abholen, Breite Straße 35.",
       menuTitle: "Speisekarte", menuSoon: "Unsere Speisekarte mit allen Gerichten und Preisen folgt hier in Kürze.", menuLink: "Speisekarte online ansehen",
-      aboutTitle: "Über uns", aboutText: "Matyar liegt an der Breiten Straße im Zentrum von Sehnde. Bei uns gibt es orientalische Gerichte, vegane Optionen und Plätze im Freien.",
+      aboutTitle: "Über uns", aboutText: "Die Mesopotamia Küche liegt an der Breiten Straße im Zentrum von Sehnde. Bei uns gibt es orientalische Gerichte, vegane Optionen und Plätze im Freien.",
       tagOutdoor: "Plätze im Freien", tagVegan: "Vegane Optionen", tagTakeaway: "Zum Mitnehmen", tagRoom: "Separater Raum", tagHappy: "Happy-Hour-Essen", reviews: "Bewertungen auf Google",
       resTitle: "Tisch reservieren",
       resIntro: "Füllen Sie das Formular aus. Danach senden Sie die Anfrage mit einem Tipp per WhatsApp oder SMS an das Restaurant.",
@@ -1212,7 +1216,7 @@ html[lang="zh"] body, html[lang="zh"] input, html[lang="zh"] select, html[lang="
       deliveryTitle: "Delivery", deliveryText: "Your food comes to your door. Delivery fees depend on the provider.",
       pickupTitle: "Pickup", pickupText: "Order online and collect at the restaurant, Breite Straße 35.",
       menuTitle: "Menu", menuSoon: "Our full menu with dishes and prices will appear here soon.", menuLink: "View menu online",
-      aboutTitle: "About us", aboutText: "Matyar is on Breite Straße in the centre of Sehnde. We serve oriental dishes, vegan options and have seating outdoors.",
+      aboutTitle: "About us", aboutText: "Mesopotamia Küche is on Breite Straße in the centre of Sehnde. We serve oriental dishes, vegan options and have seating outdoors.",
       tagOutdoor: "Outdoor seating", tagVegan: "Vegan options", tagTakeaway: "Takeaway", tagRoom: "Private dining room", tagHappy: "Happy-hour food", reviews: "Reviews on Google",
       resTitle: "Book a table",
       resIntro: "Fill in the form. Then send the request to the restaurant with one tap via WhatsApp or SMS.",
@@ -1245,7 +1249,7 @@ html[lang="zh"] body, html[lang="zh"] input, html[lang="zh"] select, html[lang="
       deliveryTitle: "Eve teslimat", deliveryText: "Yemeğiniz kapınıza gelir. Teslimat ücreti sağlayıcıya göre değişir.",
       pickupTitle: "Gel-al", pickupText: "Online sipariş verin, restorandan teslim alın: Breite Straße 35.",
       menuTitle: "Menü", menuSoon: "Yemeklerimizin ve fiyatların yer aldığı menümüz yakında burada olacak.", menuLink: "Menüyü online gör",
-      aboutTitle: "Hakkımızda", aboutText: "Matyar, Sehnde'nin merkezinde Breite Straße üzerindedir. Oryantal yemekler, vegan seçenekler ve açık hava oturma alanı sunuyoruz.",
+      aboutTitle: "Hakkımızda", aboutText: "Mesopotamia Küche, Sehnde'nin merkezinde Breite Straße üzerindedir. Oryantal yemekler, vegan seçenekler ve açık hava oturma alanı sunuyoruz.",
       tagOutdoor: "Açık hava oturma", tagVegan: "Vegan seçenekler", tagTakeaway: "Paket servis", tagRoom: "Özel salon", tagHappy: "Happy hour yemekleri", reviews: "Google'da yorumlar",
       resTitle: "Masa ayırtın",
       resIntro: "Formu doldurun. Sonra talebi tek dokunuşla WhatsApp veya SMS ile restorana gönderin.",
@@ -1278,7 +1282,7 @@ html[lang="zh"] body, html[lang="zh"] input, html[lang="zh"] select, html[lang="
       deliveryTitle: "التوصيل", deliveryText: "يصل الطعام إلى بابك. تعتمد رسوم التوصيل على مزود الخدمة.",
       pickupTitle: "الاستلام", pickupText: "اطلب عبر الإنترنت واستلم من المطعم، Breite Straße 35.",
       menuTitle: "القائمة", menuSoon: "ستظهر قائمتنا الكاملة بالأطباق والأسعار هنا قريبًا.", menuLink: "عرض القائمة عبر الإنترنت",
-      aboutTitle: "من نحن", aboutText: "يقع مطعم Matyar في شارع Breite Straße وسط Sehnde. نقدم أطباقًا شرقية وخيارات نباتية ومقاعد في الهواء الطلق.",
+      aboutTitle: "من نحن", aboutText: "يقع مطعم Mesopotamia Küche في شارع Breite Straße وسط Sehnde. نقدم أطباقًا شرقية وخيارات نباتية ومقاعد في الهواء الطلق.",
       tagOutdoor: "مقاعد خارجية", tagVegan: "خيارات نباتية", tagTakeaway: "طلبات خارجية", tagRoom: "غرفة خاصة", tagHappy: "أطباق الهابي آور", reviews: "التقييمات على Google",
       resTitle: "احجز طاولة",
       resIntro: "املأ النموذج، ثم أرسل الطلب إلى المطعم بضغطة واحدة عبر واتساب أو رسالة نصية.",
@@ -1306,10 +1310,10 @@ html[lang="zh"] body, html[lang="zh"] input, html[lang="zh"] select, html[lang="
   /* ================================================================== */
   /* 3.2b  EXTRA TEXTS: quick actions, share button                      */
   /* ================================================================== */
-  Object.assign(T.de, { qaCall: "Anrufen", qaRoute: "Route", qaMenu: "Speisekarte", qaReserve: "Reservieren", qaWhatsApp: "WhatsApp", share: "Teilen", shareDone: "Link kopiert!", shareText: "Matyar Mesopotamische Küche in Sehnde" });
-  Object.assign(T.en, { qaCall: "Call", qaRoute: "Directions", qaMenu: "Menu", qaReserve: "Reserve", qaWhatsApp: "WhatsApp", share: "Share", shareDone: "Link copied!", shareText: "Matyar Mesopotamian Cuisine in Sehnde", mapRoute: "Open route in Google Maps" });
-  Object.assign(T.tr, { qaCall: "Ara", qaRoute: "Yol tarifi", qaMenu: "Menü", qaReserve: "Rezervasyon", qaWhatsApp: "WhatsApp", share: "Paylaş", shareDone: "Bağlantı kopyalandı!", shareText: "Sehnde'deki Matyar Mezopotamya Mutfağı", mapRoute: "Rotayı Google Maps'te aç" });
-  Object.assign(T.ar, { qaCall: "اتصل", qaRoute: "الاتجاهات", qaMenu: "القائمة", qaReserve: "احجز", qaWhatsApp: "واتساب", share: "مشاركة", shareDone: "تم نسخ الرابط!", shareText: "مطعم Matyar للمطبخ الميزوبوتامي في Sehnde", mapRoute: "افتح الطريق في خرائط Google" });
+  Object.assign(T.de, { qaCall: "Anrufen", qaRoute: "Route", qaMenu: "Speisekarte", qaReserve: "Reservieren", qaWhatsApp: "WhatsApp", share: "Teilen", shareDone: "Link kopiert!", shareText: "Mesopotamia Küche Sehnde" });
+  Object.assign(T.en, { qaCall: "Call", qaRoute: "Directions", qaMenu: "Menu", qaReserve: "Reserve", qaWhatsApp: "WhatsApp", share: "Share", shareDone: "Link copied!", shareText: "Mesopotamia Küche Sehnde", mapRoute: "Open route in Google Maps" });
+  Object.assign(T.tr, { qaCall: "Ara", qaRoute: "Yol tarifi", qaMenu: "Menü", qaReserve: "Rezervasyon", qaWhatsApp: "WhatsApp", share: "Paylaş", shareDone: "Bağlantı kopyalandı!", shareText: "Mesopotamia Küche Sehnde", mapRoute: "Rotayı Google Maps'te aç" });
+  Object.assign(T.ar, { qaCall: "اتصل", qaRoute: "الاتجاهات", qaMenu: "القائمة", qaReserve: "احجز", qaWhatsApp: "واتساب", share: "مشاركة", shareDone: "تم نسخ الرابط!", shareText: "Mesopotamia Küche Sehnde", mapRoute: "افتح الطريق في خرائط Google" });
 
 
   /* ================================================================== */
@@ -1322,7 +1326,7 @@ html[lang="zh"] body, html[lang="zh"] input, html[lang="zh"] select, html[lang="
     addrLabel: "地址", hoursLabel: "营业时间", hoursVal: "每天 11:30 – 22:00", hoursNote: "节假日营业时间可能不同。", phoneLabel: "电话", copy: "复制", copied: "已复制",
     orderTitle: "订餐", orderIntro: "请选择外送或自取，您将直接进入合作平台的订餐页面。",
     deliveryTitle: "外送", deliveryText: "美食送到您家，配送费由平台决定。", pickupTitle: "自取", pickupText: "在线下单，到餐厅取餐，地址：Breite Straße 35。",
-    menuTitle: "菜单", aboutTitle: "关于我们", aboutText: "Matyar 位于森德市中心的 Breite Straße，提供东方菜肴、纯素选择和户外座位。",
+    menuTitle: "菜单", aboutTitle: "关于我们", aboutText: "Mesopotamia Küche 位于森德市中心的 Breite Straße，提供东方菜肴、纯素选择和户外座位。",
     tagOutdoor: "户外座位", tagVegan: "纯素选择", tagTakeaway: "可外带", tagRoom: "独立包间", tagHappy: "欢乐时光餐点", reviews: "谷歌评价",
     resTitle: "预订餐桌", resIntro: "请填写表格，然后一键通过 WhatsApp 或短信发送给餐厅。",
     fName: "姓名", fPhone: "您的电话号码", fDate: "日期", fTime: "时间", fGuests: "人数", fNotes: "备注（选填）",
@@ -1339,7 +1343,7 @@ html[lang="zh"] body, html[lang="zh"] input, html[lang="zh"] select, html[lang="
     revTitle: "评价", revIntro: "客人在谷歌上的评价。", revRead: "查看全部评价", revWrite: "写评价",
     callToast: "电话没有拨出？号码：", barCall: "致电", barOrder: "订餐", barReserve: "订座"
   });
-  Object.assign(T.zh, { qaCall: "致电", qaRoute: "路线", qaMenu: "菜单", qaReserve: "订座", qaWhatsApp: "WhatsApp", share: "分享", shareDone: "链接已复制！", shareText: "森德市 Matyar 美索不达米亚餐厅", mapRoute: "在谷歌地图中打开路线" });
+  Object.assign(T.zh, { qaCall: "致电", qaRoute: "路线", qaMenu: "菜单", qaReserve: "订座", qaWhatsApp: "WhatsApp", share: "分享", shareDone: "链接已复制！", shareText: "Mesopotamia Küche Sehnde", mapRoute: "在谷歌地图中打开路线" });
 
 
 
@@ -1441,7 +1445,7 @@ html[lang="zh"] body, html[lang="zh"] input, html[lang="zh"] select, html[lang="
   function messageText(s) {
     /* The restaurant reads German, so the request text is always German. */
     var lines = [
-      "Reservierungsanfrage Matyar Mesopotamische Küche",
+      "Reservierungsanfrage Mesopotamia Küche Sehnde",
       "Name: " + s.name, "Personen: " + s.guests,
       "Datum: " + fmtDate(s.date), "Uhrzeit: " + s.time + " Uhr", "Telefon: " + s.phone
     ];
@@ -1508,7 +1512,7 @@ html[lang="zh"] body, html[lang="zh"] input, html[lang="zh"] select, html[lang="
   $("lnkLieferando").href = LINKS.lieferando;
   $("lnkLieferandoPickup").href = LINKS.lieferandoPickup;
   $("qaRoute").href = LINKS.mapsRoute;
-  $("qaWhatsApp").href = "https://wa.me/" + WA_NUMBER + "?text=" + encodeURIComponent("Hallo Matyar, ich habe eine Frage.");
+  $("qaWhatsApp").href = "https://wa.me/" + WA_NUMBER + "?text=" + encodeURIComponent("Hallo Mesopotamia Küche, ich habe eine Frage.");
 
 
   var langBtns = document.querySelectorAll(".langs button");
