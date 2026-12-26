@@ -2351,7 +2351,7 @@
   "Direct_Order_Percent": "10",
   "Direct_Order_Scope": "takeout",
   "Allow_Stacking": "no",
-  "Round_Step": "0.50",
+  "Round_Step": "0.10",
   "Happy_Hour_Percent": "0",
   "Happy_Hour_Hours": "17:00-19:00",
   "Restaurant_Phone": "+49 176 31500934",
@@ -2376,5 +2376,5 @@
   "Hours_Sun": "11:30-22:00",
   "Special_Hours": ""
  },
- "updated": "2026-12-26T09:12:12Z"
+ "updated": "2026-12-26T15:49:09Z"
 }
