@@ -2,7 +2,7 @@ name: Sync menu from Google Sheet
 
 on:
   schedule:
-    - cron: "7,00 * * * *"   # every 30 minutes
+    - cron: "0,30 7-21 * * *"
   workflow_dispatch:          # lets you run it by hand from the Actions tab
 
 permissions:
