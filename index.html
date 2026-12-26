@@ -383,6 +383,8 @@ input[aria-invalid="true"], select[aria-invalid="true"] { border-color: var(--da
 .item { display: grid; grid-template-columns: 1fr auto auto; gap: 12px; align-items: center; background: var(--surface); border: 1px solid var(--line); border-radius: 10px; padding: 12px 14px; }
 .item-info { min-width: 0; }
 .item-name { font-weight: 600; }
+.item-size { display: block; margin-top: 8px; font-size: 14px; }
+.item-size select { display: block; margin-top: 4px; min-height: 44px; max-width: 100%; padding: 6px 4px 6px 8px; font: inherit; font-size: 16px; border: 1px solid var(--line); border-radius: 8px; background: var(--bg); color: var(--fg); }
 .item-price { font-weight: 600; font-variant-numeric: tabular-nums; }
 .stepper { display: inline-flex; align-items: center; gap: 4px; }
 .stepper button { width: 40px; height: 40px; border-radius: 8px; border: 1px solid var(--line); background: var(--bg); color: var(--fg); font: 600 20px var(--font-body); cursor: pointer; }
@@ -1548,11 +1550,11 @@ html[lang="zh"] body, html[lang="zh"] input, html[lang="zh"] select, html[lang="
     zh: ['周日', '周一', '周二', '周三', '周四', '周五', '周六']
   };
   var U = {
-    de: { stale: "Hinweis: Die Speisekarte konnte nicht live geladen werden (Stand {date}). Preise und Angebote können abweichen. Bitte rufen Sie uns im Zweifel an.", ingr: 'Zutaten', portion: 'Portion', allerg: 'Allergene', legendTitle: 'Allergene und Kennzeichnung', legendNote: 'Bei Allergien oder Unverträglichkeiten sprechen Sie uns bitte vor der Bestellung an.', menuIntro: 'Alle Preise in Euro. Allergene sind mit Buchstaben gekennzeichnet, die Erklärung steht unten.', vegan: 'Vegan', vegetarisch: 'Vegetarisch', daily: 'Tagesgericht', only: 'Nur ', midday: 'Mittagsrabatt', direct: 'Direktbestellung', instead: 'statt', pickupPrice: 'Preis bei Abholung', noMenu: 'Die Speisekarte kann gerade nicht geladen werden. Bitte rufen Sie uns an.', unavailToday: 'Heute nicht verfügbar', season: { christmas: 'Weihnachten', easter: 'Ostern', ramadan: 'Ramadan', summer: 'Sommer', winter: 'Winter', spring: 'Frühling', autumn: 'Herbst' } },
-    en: { stale: "Note: The menu could not be loaded live (as of {date}). Prices and offers may differ. If in doubt, please call us.", ingr: 'Ingredients', portion: 'Portion', allerg: 'Allergens', legendTitle: 'Allergens and labelling', legendNote: 'If you have allergies or intolerances, please tell us before you order.', menuIntro: 'All prices in euros. Allergens are marked with letters, explained below.', vegan: 'Vegan', vegetarisch: 'Vegetarian', daily: 'Dish of the day', only: 'Only ', midday: 'Lunch discount', direct: 'Direct order', instead: 'instead of', pickupPrice: 'Pickup price', noMenu: 'The menu cannot be loaded right now. Please call us.', unavailToday: 'Not available today', season: { christmas: 'Christmas', easter: 'Easter', ramadan: 'Ramadan', summer: 'Summer', winter: 'Winter', spring: 'Spring', autumn: 'Autumn' } },
-    tr: { stale: "Not: Menü canlı yüklenemedi (durum: {date}). Fiyatlar ve teklifler farklı olabilir. Şüphe halinde lütfen bizi arayın.", ingr: 'İçindekiler', portion: 'Porsiyon', allerg: 'Alerjenler', legendTitle: 'Alerjenler ve işaretler', legendNote: 'Alerjiniz veya intoleransınız varsa lütfen sipariş vermeden önce bize söyleyin.', menuIntro: 'Tüm fiyatlar euro cinsindendir. Alerjenler harflerle gösterilir, açıklaması aşağıdadır.', vegan: 'Vegan', vegetarisch: 'Vejetaryen', daily: 'Günün yemeği', only: 'Sadece ', midday: 'Öğle indirimi', direct: 'Doğrudan sipariş', instead: 'yerine', pickupPrice: 'Gel-al fiyatı', noMenu: 'Menü şu anda yüklenemiyor. Lütfen bizi arayın.', unavailToday: 'Bugün mevcut değil', season: { christmas: 'Noel', easter: 'Paskalya', ramadan: 'Ramazan', summer: 'Yaz', winter: 'Kış', spring: 'İlkbahar', autumn: 'Sonbahar' } },
-    ar: { stale: "ملاحظة: تعذّر تحميل القائمة مباشرة (آخر تحديث: {date}). قد تختلف الأسعار والعروض. عند الشك يرجى الاتصال بنا.", ingr: 'المكونات', portion: 'الحصة', allerg: 'مسببات الحساسية', legendTitle: 'مسببات الحساسية والرموز', legendNote: 'إذا كانت لديك حساسية أو عدم تحمل، يرجى إخبارنا قبل الطلب.', menuIntro: 'جميع الأسعار باليورو. مسببات الحساسية مشار إليها بحروف، وشرحها في الأسفل.', vegan: 'نباتي صرف', vegetarisch: 'نباتي', daily: 'طبق اليوم', only: 'فقط ', midday: 'خصم الغداء', direct: 'الطلب المباشر', instead: 'بدلاً من', pickupPrice: 'سعر الاستلام', noMenu: 'تعذّر تحميل القائمة حالياً. يرجى الاتصال بنا.', unavailToday: 'غير متوفر اليوم', season: { christmas: 'عيد الميلاد', easter: 'عيد الفصح', ramadan: 'رمضان', summer: 'الصيف', winter: 'الشتاء', spring: 'الربيع', autumn: 'الخريف' } },
-    zh: { stale: "提示：菜单无法实时加载（更新于 {date}），价格和优惠可能有出入，如有疑问请致电我们。", ingr: '配料', portion: '分量', allerg: '过敏原', legendTitle: '过敏原说明', legendNote: '如有过敏或不耐受，请在点餐前告知我们。', menuIntro: '价格均以欧元计。过敏原以字母标注，说明见下方。', vegan: '纯素', vegetarisch: '素食', daily: '今日特选', only: '仅限', midday: '午市优惠', direct: '直接下单', instead: '原价', pickupPrice: '自取价', noMenu: '暂时无法加载菜单，请致电我们。', unavailToday: '今日不供应', season: { christmas: '圣诞节', easter: '复活节', ramadan: '斋月', summer: '夏季', winter: '冬季', spring: '春季', autumn: '秋季' } }
+    de: { stale: "Hinweis: Die Speisekarte konnte nicht live geladen werden (Stand {date}). Preise und Angebote können abweichen. Bitte rufen Sie uns im Zweifel an.", ingr: 'Zutaten', smallP: 'Kleine Portion', smallO: 'Klein', normalP: 'Normal', portion: 'Portion', allerg: 'Allergene', legendTitle: 'Allergene und Kennzeichnung', legendNote: 'Bei Allergien oder Unverträglichkeiten sprechen Sie uns bitte vor der Bestellung an.', menuIntro: 'Alle Preise in Euro. Allergene sind mit Buchstaben gekennzeichnet, die Erklärung steht unten.', vegan: 'Vegan', vegetarisch: 'Vegetarisch', daily: 'Tagesgericht', only: 'Nur ', midday: 'Mittagsrabatt', direct: 'Direktbestellung', instead: 'statt', pickupPrice: 'Preis bei Abholung', noMenu: 'Die Speisekarte kann gerade nicht geladen werden. Bitte rufen Sie uns an.', unavailToday: 'Heute nicht verfügbar', season: { christmas: 'Weihnachten', easter: 'Ostern', ramadan: 'Ramadan', summer: 'Sommer', winter: 'Winter', spring: 'Frühling', autumn: 'Herbst' } },
+    en: { stale: "Note: The menu could not be loaded live (as of {date}). Prices and offers may differ. If in doubt, please call us.", ingr: 'Ingredients', smallP: 'Small portion', smallO: 'Small', normalP: 'Regular', portion: 'Portion', allerg: 'Allergens', legendTitle: 'Allergens and labelling', legendNote: 'If you have allergies or intolerances, please tell us before you order.', menuIntro: 'All prices in euros. Allergens are marked with letters, explained below.', vegan: 'Vegan', vegetarisch: 'Vegetarian', daily: 'Dish of the day', only: 'Only ', midday: 'Lunch discount', direct: 'Direct order', instead: 'instead of', pickupPrice: 'Pickup price', noMenu: 'The menu cannot be loaded right now. Please call us.', unavailToday: 'Not available today', season: { christmas: 'Christmas', easter: 'Easter', ramadan: 'Ramadan', summer: 'Summer', winter: 'Winter', spring: 'Spring', autumn: 'Autumn' } },
+    tr: { stale: "Not: Menü canlı yüklenemedi (durum: {date}). Fiyatlar ve teklifler farklı olabilir. Şüphe halinde lütfen bizi arayın.", ingr: 'İçindekiler', smallP: 'Küçük porsiyon', smallO: 'Küçük', normalP: 'Normal', portion: 'Porsiyon', allerg: 'Alerjenler', legendTitle: 'Alerjenler ve işaretler', legendNote: 'Alerjiniz veya intoleransınız varsa lütfen sipariş vermeden önce bize söyleyin.', menuIntro: 'Tüm fiyatlar euro cinsindendir. Alerjenler harflerle gösterilir, açıklaması aşağıdadır.', vegan: 'Vegan', vegetarisch: 'Vejetaryen', daily: 'Günün yemeği', only: 'Sadece ', midday: 'Öğle indirimi', direct: 'Doğrudan sipariş', instead: 'yerine', pickupPrice: 'Gel-al fiyatı', noMenu: 'Menü şu anda yüklenemiyor. Lütfen bizi arayın.', unavailToday: 'Bugün mevcut değil', season: { christmas: 'Noel', easter: 'Paskalya', ramadan: 'Ramazan', summer: 'Yaz', winter: 'Kış', spring: 'İlkbahar', autumn: 'Sonbahar' } },
+    ar: { stale: "ملاحظة: تعذّر تحميل القائمة مباشرة (آخر تحديث: {date}). قد تختلف الأسعار والعروض. عند الشك يرجى الاتصال بنا.", ingr: 'المكونات', smallP: 'حصة صغيرة', smallO: 'صغيرة', normalP: 'عادي', portion: 'الحصة', allerg: 'مسببات الحساسية', legendTitle: 'مسببات الحساسية والرموز', legendNote: 'إذا كانت لديك حساسية أو عدم تحمل، يرجى إخبارنا قبل الطلب.', menuIntro: 'جميع الأسعار باليورو. مسببات الحساسية مشار إليها بحروف، وشرحها في الأسفل.', vegan: 'نباتي صرف', vegetarisch: 'نباتي', daily: 'طبق اليوم', only: 'فقط ', midday: 'خصم الغداء', direct: 'الطلب المباشر', instead: 'بدلاً من', pickupPrice: 'سعر الاستلام', noMenu: 'تعذّر تحميل القائمة حالياً. يرجى الاتصال بنا.', unavailToday: 'غير متوفر اليوم', season: { christmas: 'عيد الميلاد', easter: 'عيد الفصح', ramadan: 'رمضان', summer: 'الصيف', winter: 'الشتاء', spring: 'الربيع', autumn: 'الخريف' } },
+    zh: { stale: "提示：菜单无法实时加载（更新于 {date}），价格和优惠可能有出入，如有疑问请致电我们。", ingr: '配料', smallP: '小份', smallO: '小份', normalP: '标准份', portion: '分量', allerg: '过敏原', legendTitle: '过敏原说明', legendNote: '如有过敏或不耐受，请在点餐前告知我们。', menuIntro: '价格均以欧元计。过敏原以字母标注，说明见下方。', vegan: '纯素', vegetarisch: '素食', daily: '今日特选', only: '仅限', midday: '午市优惠', direct: '直接下单', instead: '原价', pickupPrice: '自取价', noMenu: '暂时无法加载菜单，请致电我们。', unavailToday: '今日不供应', season: { christmas: '圣诞节', easter: '复活节', ramadan: '斋月', summer: '夏季', winter: '冬季', spring: '春季', autumn: '秋季' } }
   };
   /* u(k): UI text of the menu part in the current language */
   function u(k) { return (U[lang] && U[lang][k] !== undefined) ? U[lang][k] : U.en[k]; }
@@ -1621,10 +1623,10 @@ html[lang="zh"] body, html[lang="zh"] input, html[lang="zh"] select, html[lang="
   var MENU_STAMP = { source: 'builtin', time: '2026-12-22T12:00:00Z' };
   /* tolerate small spelling differences in column and setting names (case, spaces, underscores) */
   var EXPECT = {
-    menu: ["ID", "Category", "Meal_DE", "Meal_EN", "Meal_TR", "Meal_AR", "Meal_ZH", "Price", "Midday_Discount", "Direct_Order_Discount", "Daily_Special", "Season", "Valid_From", "Valid_Until", "Dietary", "Allergen_Codes", "Zutaten_Allergene_DE", "Ingredients_Allergens_EN", "Ingredients_Allergens_TR", "Ingredients_Allergens_AR", "Ingredients_Allergens_ZH", "Portion_Size", "Prep_Note", "Prep_Note_TR", "Prep_Note_AR", "Prep_Note_ZH", "Photo_Filename", "Available"],
+    menu: ["ID", "Category", "Meal_DE", "Meal_EN", "Meal_TR", "Meal_AR", "Meal_ZH", "Price", "Small_Portion", "Midday_Discount", "Direct_Order_Discount", "Daily_Special", "Season", "Valid_From", "Valid_Until", "Dietary", "Allergen_Codes", "Zutaten_Allergene_DE", "Ingredients_Allergens_EN", "Ingredients_Allergens_TR", "Ingredients_Allergens_AR", "Ingredients_Allergens_ZH", "Portion_Size", "Prep_Note", "Prep_Note_TR", "Prep_Note_AR", "Prep_Note_ZH", "Photo_Filename", "Available"],
     categories: ['Sort_Order', 'Category', 'Active', 'Category_EN', 'Category_TR', 'Category_AR', 'Category_ZH'],
     allergens: ['Code', 'German Name', 'English Name', 'Turkish Name', 'Arabic Name', 'Chinese Name'],
-    settings: ["Midday_Percent", "Midday_Hours", "Midday_Days", "Direct_Order_Percent", "Direct_Order_Scope", "Allow_Stacking", "Round_Step", "Happy_Hour_Percent", "Happy_Hour_Hours", "Announcement_Banner", "GitHub_Images_Base_URL", "Show_Lieferando"]
+    settings: ["Midday_Percent", "Midday_Hours", "Midday_Days", "Direct_Order_Percent", "Small_Direct_Percent", "Direct_Order_Scope", "Allow_Stacking", "Round_Step", "Happy_Hour_Percent", "Happy_Hour_Hours", "Announcement_Banner", "GitHub_Images_Base_URL", "Show_Lieferando"]
   };
   function nk(k) { return String(k).toLowerCase().replace(/[^a-z0-9]/g, ''); }
   function canonObj(o, list) {
@@ -1727,6 +1729,26 @@ html[lang="zh"] body, html[lang="zh"] input, html[lang="zh"] select, html[lang="
     var t = Number(hhmm.split(':')[0]) * 60 + Number(hhmm.split(':')[1]);
     return t >= Number(m[1]) * 60 + Number(m[2]) && t <= Number(m[3]) * 60 + Number(m[4]);
   }
+  /* SMALL PORTIONS (Sheet column Small_Portion): empty = none, "20%" = 20% cheaper, "15.90" = fixed price. */
+  /* Prices that are not lower than the normal price, or below 30% of it (typing mistake), are ignored.   */
+  function smallPrice(v, price) {
+    v = String(v == null ? '' : v).trim();
+    if (!v) return 0;
+    var n = Math.abs(num(v)), p = n;
+    if (v.indexOf('%') > -1) {
+      if (n >= 100) return 0;
+      p = price * (1 - n / 100);
+      var step = num(DATA.settings.Round_Step) || 0;
+      if (step > 0) p = Math.round(p / step) * step;
+    }
+    p = Math.round(p * 100) / 100;
+    return p < price && p >= price * 0.3 ? p : 0;
+  }
+  var sizeSel = {}; /* dish ID -> true if "small portion" is chosen in the dropdown */
+  /* smallItem(): the small portion as its own order item, e.g. 32 -> 32K */
+  function smallItem(it) { return { id: it.id + 'K', row: it.row, cat: it.cat, price: it.small, midday: false, direct: it.direct, isSmall: true }; }
+  function chosen(it) { return it.small && sizeSel[it.id] ? smallItem(it) : it; }
+  function sizeName(it, l) { return loc(it.row, NAME_F, l) + (it.isSmall ? (l === 'de' ? ', kleine Portion' : ', ' + (U[l] || U.en).smallP) : ''); }
   /* shopModel(): filters dishes (Available, dates) and groups them by category */
   function shopModel() {
     var today = todayIso(), cats = [], byCat = {}, seen = [];
@@ -1742,6 +1764,7 @@ html[lang="zh"] body, html[lang="zh"] input, html[lang="zh"] select, html[lang="
         special: r.Daily_Special || '', season: (r.Season || '').trim(), diet: (r.Dietary || '').trim(),
         codes: String(r.Allergen_Codes || '').split(/[,;\s]+/).filter(Boolean).map(function (x) { return x.toUpperCase(); }), photo: r.Photo_Filename || ''
       };
+      it.small = smallPrice(r.Small_Portion, it.price);
       if (!byCat[it.cat]) { byCat[it.cat] = []; cats.push({ Category: it.cat }); }
       byCat[it.cat].push(it);
     });
@@ -1760,7 +1783,7 @@ html[lang="zh"] body, html[lang="zh"] input, html[lang="zh"] select, html[lang="
   function pricing(it, hhmm) {
     var S = DATA.settings, base = it.price;
     var scope = String(S.Direct_Order_Scope || 'off').toLowerCase();
-    var d = (it.direct && (scope === 'takeout' || scope === 'both')) ? num(S.Direct_Order_Percent) : 0;
+    var d = (it.direct && (scope === 'takeout' || scope === 'both')) ? num(it.isSmall ? S.Small_Direct_Percent : S.Direct_Order_Percent) : 0;
     var m = (it.midday && dayAllowed(S.Midday_Days, new Date().getDay()) && inWindow(S.Midday_Hours, hhmm)) ? num(S.Midday_Percent) : 0;
     var p = base, kind = '';
     if (d && m && isYes(S.Allow_Stacking)) { p = base * (1 - d / 100) * (1 - m / 100); kind = 'both'; }
@@ -1821,17 +1844,23 @@ html[lang="zh"] body, html[lang="zh"] input, html[lang="zh"] select, html[lang="
     model.forEach(function (g) {
       html += '<div class="menu-cat"><h3>' + esc(loc(g.cat, CAT_F, lang)) + '</h3>';
       g.items.forEach(function (it) {
-        var name = loc(it.row, NAME_F, lang), pr = pricing(it, hhmm), open = itemOpenToday(it), dis = open ? '' : ' disabled';
+        var name = loc(it.row, NAME_F, lang), v = chosen(it), pr = pricing(v, hhmm), open = itemOpenToday(it), dis = open ? '' : ' disabled';
         var price = pr.label ? '<s>' + money(pr.base) + '</s> ' + money(pr.price) : money(pr.price);
         var meta = [loc(it.row, INGR_F, lang)];
         if (it.row.Portion_Size) meta.push(it.row.Portion_Size);
         var codes = it.codes.length ? '<span class="codes">' + esc(it.codes.join(', ')) + '</span>' : '';
+        var size = '';
+        if (it.small) {
+          size = '<label class="item-size">' + esc(u('portion')) + '<select data-size="' + esc(it.id) + '"' + dis + ' aria-label="' + esc(u('portion') + ': ' + name) + '">' +
+            '<option value="">' + esc(u('normalP')) + ' – ' + money(pricing(it, hhmm).price) + '</option>' +
+            '<option value="K"' + (sizeSel[it.id] ? ' selected' : '') + '>' + esc(u('smallO')) + ' – ' + money(pricing(smallItem(it), hhmm).price) + '</option></select></label>';
+        }
         html += '<div class="item"><div class="item-info"><div class="item-name">' + esc(name) + '</div><div class="small">' + esc(meta.filter(Boolean).join(' · ')) + '</div>' +
           (codes ? '<div class="small">' + esc(u('allerg')) + ': ' + codes + '</div>' : '') +
           (pr.label ? '<div class="small disc">' + esc(pr.label) + '</div>' : '') +
-          (open ? '' : '<div class="small disc">' + esc(specialBadge(it)) + ' · ' + esc(u('unavailToday')) + '</div>') + '</div>' +
+          (open ? '' : '<div class="small disc">' + esc(specialBadge(it)) + ' · ' + esc(u('unavailToday')) + '</div>') + size + '</div>' +
           '<div class="item-price">' + price + '</div>' +
-          '<div class="stepper"><button type="button" data-id="' + esc(it.id) + '" data-d="-1"' + dis + ' aria-label="− ' + esc(name) + '">−</button><span id="q-' + esc(it.id) + '">' + (cart[it.id] || 0) + '</span><button type="button" data-id="' + esc(it.id) + '" data-d="1"' + dis + ' aria-label="+ ' + esc(name) + '">+</button></div></div>';
+          '<div class="stepper"><button type="button" data-id="' + esc(v.id) + '" data-d="-1"' + dis + ' aria-label="− ' + esc(name) + '">−</button><span id="q-' + esc(it.id) + '">' + (cart[v.id] || 0) + '</span><button type="button" data-id="' + esc(v.id) + '" data-d="1"' + dis + ' aria-label="+ ' + esc(name) + '">+</button></div></div>';
       });
       html += '</div>';
     });
@@ -1857,6 +1886,7 @@ html[lang="zh"] body, html[lang="zh"] input, html[lang="zh"] select, html[lang="
           (ingr ? '<p class="small"><strong>' + esc(u('ingr')) + ':</strong> ' + esc(ingr) + '</p>' : '') +
           (prep ? '<p class="small">' + esc(prep) + '</p>' : '') +
           (it.row.Portion_Size ? '<p class="small"><strong>' + esc(u('portion')) + ':</strong> ' + esc(it.row.Portion_Size) + '</p>' : '') +
+          (it.small ? '<p class="small"><strong>' + esc(u('smallP')) + ':</strong> ' + money(it.small) + '</p>' : '') +
           (al ? '<p class="small"><strong>' + esc(u('allerg')) + ':</strong> ' + al + ' <span>' + esc(alNames) + '</span></p>' : '') +
           '</div></article>';
       });
@@ -1890,11 +1920,13 @@ html[lang="zh"] body, html[lang="zh"] input, html[lang="zh"] select, html[lang="
   /* cartItems(): dishes in the cart with the price valid for the pickup time */
   function cartItems() {
     var out = [], hhmm = pickupTime();
-    flatItems().forEach(function (it) {
-      if (cart[it.id]) {
-        var pr = pricing(it, hhmm);
-        out.push({ it: { id: it.id, ref: it, price: pr.price, base: pr.base, pr: pr }, q: cart[it.id] });
-      }
+    flatItems().forEach(function (dish) {
+      (dish.small ? [dish, smallItem(dish)] : [dish]).forEach(function (it) {
+        if (cart[it.id]) {
+          var pr = pricing(it, hhmm);
+          out.push({ it: { id: it.id, ref: it, price: pr.price, base: pr.base, pr: pr }, q: cart[it.id] });
+        }
+      });
     });
     return out;
   }
@@ -1903,7 +1935,7 @@ html[lang="zh"] body, html[lang="zh"] input, html[lang="zh"] select, html[lang="
 
   /* renderCart(): redraws the cart box and the total */
   function renderCart() {
-    flatItems().forEach(function (it) { var q = $('q-' + it.id); if (q) q.textContent = cart[it.id] || 0; });
+    flatItems().forEach(function (it) { var q = $('q-' + it.id); if (q) q.textContent = cart[chosen(it).id] || 0; });
     var ul = $('cartLines');
     ul.innerHTML = '';
     var items = cartItems();
@@ -1912,7 +1944,7 @@ html[lang="zh"] body, html[lang="zh"] input, html[lang="zh"] select, html[lang="
     }
     items.forEach(function (x) {
       var li = document.createElement('li');
-      var a = document.createElement('span'); a.textContent = x.q + ' × ' + loc(x.it.ref.row, NAME_F, lang);
+      var a = document.createElement('span'); a.textContent = x.q + ' × ' + sizeName(x.it.ref, lang);
       var b = document.createElement('span'); b.textContent = money(x.it.price * x.q);
       li.appendChild(a); li.appendChild(b); ul.appendChild(li);
     });
@@ -1963,7 +1995,7 @@ html[lang="zh"] body, html[lang="zh"] input, html[lang="zh"] select, html[lang="
     ];
     o.items.forEach(function (x) {
       var l = x.it.pr && x.it.pr.kind ? ' [' + discLabel(x.it.pr, 'de') + ', Normalpreis ' + money(x.it.base) + ']' : '';
-      lines.push(x.q + ' x ' + loc(x.it.ref.row, NAME_F, 'de') + ' (' + x.it.id + ') je ' + money(x.it.price) + l + ' = ' + money(x.it.price * x.q));
+      lines.push(x.q + ' x ' + sizeName(x.it.ref, 'de').replace(', kleine Portion', ', KLEINE PORTION') + ' (' + x.it.id + ') je ' + money(x.it.price) + l + ' = ' + money(x.it.price * x.q));
     });
     lines.push('----------');
     lines.push('Gesamt: ' + money(o.total));
@@ -1979,7 +2011,7 @@ html[lang="zh"] body, html[lang="zh"] input, html[lang="zh"] select, html[lang="
     var o = lastOrder, t = T[lang], dl = $('osList');
     dl.innerHTML = '';
     var rows = [[t.osNr, o.id], [t.kName, o.name], [t.kPhone, o.phone], [t.oTime, o.time]];
-    o.items.forEach(function (x) { rows.push([x.q + ' ×', loc(x.it.ref.row, NAME_F, lang) + ' · ' + money(x.it.price * x.q)]); });
+    o.items.forEach(function (x) { rows.push([x.q + ' ×', sizeName(x.it.ref, lang) + ' · ' + money(x.it.price * x.q)]); });
     rows.push([t.total, money(o.total)]);
     if (o.notes) rows.push([t.kNotes, o.notes]);
     rows.forEach(function (r) {
@@ -2000,6 +2032,16 @@ html[lang="zh"] body, html[lang="zh"] input, html[lang="zh"] select, html[lang="
   /* ================================================================== */
   loadSheet();
   $('oTime').addEventListener('change', function () { buildMenuViews(); renderCart(); });
+  /* portion dropdown: price and + / - then belong to the chosen size */
+  $('menuList').addEventListener('change', function (ev) {
+    var s = ev.target.closest('select[data-size]');
+    if (!s) return;
+    var id = s.getAttribute('data-size');
+    if (s.value) sizeSel[id] = true; else delete sizeSel[id];
+    buildMenuViews(); renderCart();
+    var again = document.querySelectorAll('select[data-size]');
+    for (var i = 0; i < again.length; i++) if (again[i].getAttribute('data-size') === id) again[i].focus({ preventScroll: true });
+  });
   $('menuList').addEventListener('click', function (ev) {
     var b = ev.target.closest('button[data-id]');
     if (!b) return;
