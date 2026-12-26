@@ -939,7 +939,7 @@
    "Meal_AR": "Köfte (كفتة لحم ضأن وبقر مشوية)",
    "Meal_ZH": "Köfte (烤羊牛肉丸)",
    "Price": "19.90 €",
-   "Small_Portion": "20%",
+   "Small_Portion": "17.50€",
    "Midday_Discount": "no",
    "Direct_Order_Discount": "no",
    "Daily_Special": "",
@@ -2443,5 +2443,5 @@
   "Special_Hours": "",
   "Small_Direct_Percent": "0"
  },
- "updated": "2026-12-26T17:13:24Z"
+ "updated": "2026-12-26T18:04:16Z"
 }
