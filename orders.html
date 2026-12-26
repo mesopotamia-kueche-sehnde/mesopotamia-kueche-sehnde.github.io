@@ -20,7 +20,7 @@
   input[type=text], input[type=password] { width: 100%; padding: 8px; border-radius: 6px; border: 0; box-sizing: border-box; font: inherit; }
   .card .row { display: flex; gap: 10px; flex-wrap: wrap; }
   .card button { min-height: 48px; }
-  .card a.btn { display: inline-flex; align-items: center; min-height: 48px; box-sizing: border-box; padding: 8px 14px; border-radius: 8px; background: #14284b; color: #fff; text-decoration: none; }
+  a.btn { display: inline-flex; align-items: center; min-height: 48px; box-sizing: border-box; padding: 8px 14px; border-radius: 8px; background: #14284b; color: #fff; text-decoration: none; }
   .card .red { background: #fff; color: #a02020; border: 1px solid #a02020; }
   .card .redfull { background: #a02020; }
   .card.cancelled { background: #ecd9d5; }
@@ -28,6 +28,7 @@
   .badge.no { color: #a02020; }
   .danger { margin-top: 14px; padding-top: 12px; border-top: 1px solid #cfc6b0; }
   .danger p { margin: 0 0 8px; font-size: 14px; }
+  #setup a.btn { background: #1e7a3c; }
   .confirm { margin-top: 14px; padding-top: 12px; border-top: 1px solid #cfc6b0; }
   .confirm p { margin: 0 0 8px; font-size: 14px; }
   .card button:disabled { opacity: .7; }
@@ -61,6 +62,10 @@
     <input type="password" id="key">
     <label><input type="checkbox" id="auto" checked> Neue Bestellungen auf diesem Gerät automatisch drucken</label>
     <p><button id="btnStart" type="button">Starten</button></p>
+    <div id="waTest" hidden>
+      <p style="font-size:14px;margin-bottom:8px">WhatsApp auf diesem PC: Der Test öffnet einen Chat mit der Restaurantnummer. Erscheint ein QR-Code, bitte mit dem Restaurant-Handy verknüpfen.</p>
+      <p><a id="waTestLink" class="btn" target="_blank" rel="noopener">WhatsApp testen</a></p>
+    </div>
     <p style="font-size:13px;opacity:.8">Seite offen lassen. Neue Bestellungen erscheinen automatisch.</p>
   </div>
   <h2>Offen (<span id="nOpen">0</span>)</h2>
@@ -97,12 +102,14 @@
   }
   function fmt(iso) { var d = new Date(iso); return d.toLocaleString('de-DE'); }
   /* ORDERS ON THIS DEVICE: open and done orders survive a page reload. */
-  /* Done orders are removed after 24 hours, all others after 14 days.   */
+  /* Done and cancelled orders are shown until midnight, open ones until  */
+  /* they are dealt with (at most 14 days). The Sheet is not affected.    */
+  function sameDay(a, b) { return new Date(a).toDateString() === new Date(b).toDateString(); }
   var orders = [], hadStore = false;
   try { var raw = localStorage.getItem('kOrders'); hadStore = raw !== null; orders = JSON.parse(raw || '[]') || []; } catch (e) { orders = []; }
   function save() {
     var now = Date.now();
-    orders = orders.filter(function (o) { var end = o.cancel ? o.cancel.at : o.done; return end ? now - end < 86400000 : now - new Date(o.time).getTime() < 14 * 86400000; });
+    orders = orders.filter(function (o) { var end = o.cancel ? o.cancel.at : o.done; return end ? sameDay(end, now) : now - new Date(o.time).getTime() < 14 * 86400000; });
     try { localStorage.setItem('kOrders', JSON.stringify(orders)); } catch (e) {}
   }
   /* DOUBLE-TAP PROTECTION: a finished order stays in its place for 2 seconds, and  */
@@ -143,6 +150,13 @@
   }
   /* CONFIRMATION to the customer: opens WhatsApp or SMS with the finished text. Staff taps Send. */
   var SHOP_NAME = 'Matyar Mesopotamische Küche';
+  /* A PC cannot send SMS: only phones and tablets get the SMS button. */
+  var IS_PC = !/Android|iPhone|iPad|iPod|Mobile/i.test(navigator.userAgent) && !(/Macintosh/.test(navigator.userAgent) && navigator.maxTouchPoints > 1);
+  var SHOP_WA = '4917631500934';
+  if (IS_PC) {
+    $('waTest').hidden = false;
+    $('waTestLink').href = 'https://wa.me/' + SHOP_WA + '?text=' + encodeURIComponent('Test von der Küchenseite');
+  }
   var SHOP_INFO = 'Breite Str. 35, 31319 Sehnde\nTel. +49 176 31500934';
   function field(text, name) { var m = new RegExp('^' + name + ': (.*)$', 'm').exec(text); return m ? m[1].trim() : ''; }
   /* phone(): 0157..., 157..., 0049157..., +49 (0)157... -> 49157...; '' if the number looks wrong */
@@ -216,7 +230,9 @@
     if (!n) return box;
     var row = document.createElement('div'); row.className = 'row'; row.style.marginBottom = '0';
     var t = encodeURIComponent(c ? cancelText(o) : confirmText(o.text));
-    [['WhatsApp', 'https://wa.me/' + n + '?text=' + t], ['SMS', 'sms:+' + n + '?&body=' + t]].forEach(function (x) {
+    var ways = [['WhatsApp', 'https://wa.me/' + n + '?text=' + t]];
+    if (!IS_PC) ways.push(['SMS', 'sms:+' + n + '?&body=' + t]);
+    ways.forEach(function (x) {
       var a = document.createElement('a'); a.className = 'btn'; a.href = x[1]; a.textContent = word + ' per ' + x[0];
       if (x[0] === 'WhatsApp') { a.target = '_blank'; a.rel = 'noopener'; }
       a.addEventListener('click', function (ev) {
@@ -226,6 +242,10 @@
       row.appendChild(a);
     });
     box.appendChild(row);
+    if (IS_PC) {
+      var alt = document.createElement('p'); alt.style.margin = '10px 0 0';
+      alt.textContent = 'Kunde ohne WhatsApp? Bitte anrufen: +' + n; box.appendChild(alt);
+    }
     return box;
   }
   function card(o) {
@@ -288,7 +308,13 @@
       setTimeout(function () { printing = false; runQueue(); }, 1500);
     }, 200);
   }
+  var shownDay = Date.now();
+  function newDay() { /* after midnight: clear finished and cancelled orders from the screen */
+    if (sameDay(shownDay, Date.now())) return;
+    shownDay = Date.now(); save(); render(); movedAt = Date.now();
+  }
   function poll() {
+    newDay();
     api('&after=' + lastId).then(function (r) {
       if (!r.ok) { setStatus(r.error === 'key' ? 'Passwort falsch' : 'Fehler', 'err'); return; }
       setStatus('Verbunden · ' + new Date().toLocaleTimeString('de-DE'), 'ok');
