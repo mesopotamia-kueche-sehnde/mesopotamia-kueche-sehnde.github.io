@@ -40,7 +40,10 @@
   .empty { font-size: 14px; opacity: .75; }
   #setup { background: #0d1b33; padding: 16px; border-radius: 10px; }
   #ticket { display: none; }
+  #qrView svg { display: block; width: 100%; }
   @media print {
+    #ticket svg { display: block; width: 62mm; height: 62mm; }
+    #ticket.qr { font-family: system-ui, Arial, sans-serif; }
     body { background: #fff; color: #000; }
     header, main { display: none !important; }
     #ticket { display: block; font-family: ui-monospace, Menlo, Consolas, monospace; font-size: 13pt; white-space: pre-wrap; margin: 0; padding: 0; }
@@ -66,6 +69,11 @@
       <p style="font-size:14px;margin-bottom:8px">WhatsApp auf diesem PC: Der Test öffnet einen Chat mit der Restaurantnummer. Erscheint ein QR-Code, bitte mit dem Restaurant-Handy verknüpfen.</p>
       <p><a id="waTestLink" class="btn" target="_blank" rel="noopener">WhatsApp testen</a></p>
     </div>
+    <div id="qrBox" style="margin:16px 0;padding-top:12px;border-top:1px solid #3a4c70">
+      <p style="font-size:14px;margin:0 0 8px">Handy oder Tablet anmelden: Der QR-Code enthält das Passwort. Wer ihn scannt, sieht alle Bestellungen. Nur in der Küche aufhängen.</p>
+      <p><button id="btnQr" type="button">QR-Code für das Team</button> <button id="btnQrPrint" type="button" hidden>QR-Code drucken</button></p>
+      <div id="qrView" style="background:#fff;border-radius:8px;max-width:300px" hidden></div>
+    </div>
     <p style="font-size:13px;opacity:.8">Seite offen lassen. Neue Bestellungen erscheinen automatisch.</p>
   </div>
   <h2>Offen (<span id="nOpen">0</span>)</h2>
@@ -82,7 +90,19 @@
   var urlEl = $('url'), keyEl = $('key'), statusEl = $('status'), listEl = $('list'), ticket = $('ticket');
   var lastId = null, timer = null, queue = [], printing = false;
 
-  urlEl.value = localStorage.getItem('kUrl') || '';
+  /* Address of the Google script (the same one as PRINT_URL in index.html). */
+  var DEF_URL = 'https://script.google.com/macros/s/AKfycbyjUALudI7YHU3bDbX0Cta1OCYGfzOBWwtFBNCTkFwS19Q-1DlrD_mEhxplTYA9T8rwOw/exec';
+  /* Opened with the team QR code: orders.html#k=password. The part after # is never sent to a server. */
+  var viaQr = false, hk = location.hash.match(/^#k=(.+)$/);
+  if (hk) {
+    try {
+      localStorage.setItem('kKey', decodeURIComponent(hk[1])); localStorage.setItem('kUrl', DEF_URL);
+      if (localStorage.getItem('kAuto') === null) localStorage.setItem('kAuto', '0'); /* new phone: do not print */
+      viaQr = true;
+    } catch (e) {}
+    history.replaceState(null, '', location.pathname); /* take the password out of the address bar */
+  }
+  urlEl.value = localStorage.getItem('kUrl') || DEF_URL;
   keyEl.value = localStorage.getItem('kKey') || '';
   if (localStorage.getItem('kLast') !== null) lastId = Number(localStorage.getItem('kLast'));
 
@@ -130,7 +150,7 @@
   function saveMarks() { try { localStorage.setItem('kMarks', JSON.stringify(marks)); } catch (e) {} }
   function mark(m, id, at, reason) {
     marks = marks.filter(function (x) { return !(x.m === m && x.id === id); });
-    marks.push({ m: m, id: id, at: at, r: reason || '' }); saveMarks(); sendMarks();
+    marks.push({ m: m, id: id, at: at, r: reason || '' }); touched[id] = Date.now(); saveMarks(); sendMarks();
   }
   function sendMarks() {
     if (sending || !marks.length || !timer) return;
@@ -139,8 +159,25 @@
     api('&mark=' + x.m + '&id=' + x.id + '&at=' + x.at + (x.r ? '&reason=' + encodeURIComponent(x.r) : '')).then(function (r) {
       sending = false;
       if (!r.ok || r.marked === undefined) return; /* not saved: tried again with the next poll */
+      touched[x.id] = Date.now();
       marks = marks.filter(function (y) { return y !== x; }); saveMarks(); sendMarks();
     }).catch(function () { sending = false; });
+  }
+  /* SEVERAL DEVICES: takes over what another device has marked (In Kasse / Storniert / Rückgängig). */
+  /* Changes made here that the Sheet has not saved yet always win. */
+  var touched = {};
+  function pollFrom() { return orders.reduce(function (a, o) { return Math.min(a, o.id - 1); }, lastId); }
+  function syncOrders(list, asked) {
+    var changed = false;
+    list.forEach(function (s) {
+      if (s.storno === undefined || touched[s.id] >= asked || hold[s.id] || marks.some(function (x) { return x.id === s.id && x.m !== 'gedruckt'; })) return;
+      orders.forEach(function (o) {
+        if (o.id !== s.id || o.time !== s.time) return;
+        if (!!o.done !== !!s.done) { o.done = s.done || 0; changed = true; }
+        if (!!o.cancel !== !!s.storno) { o.cancel = s.storno ? { at: Date.now(), reason: s.storno } : null; changed = true; }
+      });
+    });
+    return changed;
   }
   function known(o) { return orders.some(function (x) { return x.id === o.id && x.time === o.time; }); }
   function addOrder(o) { orders.push({ id: o.id, time: o.time, text: o.text, done: o.done || 0, cancel: o.storno ? { at: Date.now(), reason: o.storno } : null }); }
@@ -315,23 +352,24 @@
   }
   function poll() {
     newDay();
-    api('&after=' + lastId).then(function (r) {
+    var asked = Date.now();
+    api('&after=' + pollFrom()).then(function (r) {
       if (!r.ok) { setStatus(r.error === 'key' ? 'Passwort falsch' : 'Fehler', 'err'); return; }
       setStatus('Verbunden · ' + new Date().toLocaleTimeString('de-DE'), 'ok');
-      var fresh = r.orders.filter(function (o) { return !known(o); });
+      var fresh = r.orders.filter(function (o) { return o.id > lastId && !known(o); });
       if (fresh.length) { beep(); }
       fresh.forEach(function (o) {
         addOrder(o); if (autoEl.checked) queue.push(o);
         if (o.id > lastId) { lastId = o.id; localStorage.setItem('kLast', String(lastId)); }
       });
-      if (fresh.length) { save(); render(); movedAt = Date.now(); }
+      if (syncOrders(r.orders, asked) || fresh.length) { save(); render(); movedAt = Date.now(); }
       runQueue(); sendMarks();
     }).catch(function () { setStatus('Keine Verbindung', 'err'); });
   }
   function start() {
     if (!urlEl.value || !keyEl.value) { setStatus('URL und Passwort eintragen', 'err'); return; }
     localStorage.setItem('kUrl', urlEl.value.trim()); localStorage.setItem('kKey', keyEl.value);
-    $('setup').style.display = 'none';
+    $('setup').style.display = 'none'; hideQr();
     clearInterval(timer);
     var go = function () { loadToday().then(function () { poll(); clearInterval(timer); timer = setInterval(poll, 10000); }); };
     if (lastId === null) {
@@ -351,11 +389,70 @@
     }
     if (navigator.wakeLock) { navigator.wakeLock.request('screen').catch(function () {}); }
   }
+  /* qrSvg(): QR code (byte mode, error correction M, versions 1-10), drawn here so the password stays on this device. */
+  function qrSvg(text) {
+    var E = [0, 10, 16, 26, 18, 24, 16, 18, 22, 22, 26], B = [0, 1, 1, 1, 2, 2, 4, 4, 4, 5, 5], T = [0, 26, 44, 70, 100, 134, 172, 196, 242, 292, 346];
+    var AL = [0, 0, [6, 18], [6, 22], [6, 26], [6, 30], [6, 34], [6, 22, 38], [6, 24, 42], [6, 26, 46], [6, 28, 50]];
+    var d = Array.prototype.slice.call(new TextEncoder().encode(text)), v = 1, i, j, x, y;
+    while (v < 11 && d.length + (v > 9 ? 3 : 2) > T[v] - E[v] * B[v]) v++;
+    if (v > 10) return '';
+    var cap = T[v] - E[v] * B[v], bits = '', bin = function (n, l) { var z = n.toString(2); while (z.length < l) z = '0' + z; return z; };
+    bits = '0100' + bin(d.length, v > 9 ? 16 : 8) + d.map(function (b) { return bin(b, 8); }).join('');
+    bits += '0000'.slice(0, Math.max(0, cap * 8 - bits.length)); while (bits.length % 8) bits += '0';
+    var cw = bits.match(/.{8}/g).map(function (b) { return parseInt(b, 2); });
+    for (i = 0; cw.length < cap; i++) cw.push(i % 2 ? 17 : 236);
+    var ex = [], lg = []; for (i = 0, x = 1; i < 255; i++) { ex[i] = x; lg[x] = i; x <<= 1; if (x & 256) x ^= 285; }
+    var mul = function (a, b) { return a && b ? ex[(lg[a] + lg[b]) % 255] : 0; };
+    var g = [1]; for (i = 0; i < E[v]; i++) { var h = g.concat(0); for (j = 0; j < g.length; j++) h[j + 1] ^= mul(g[j], ex[i]); g = h; }
+    var bl = [], ec = [], pos = 0, short = Math.floor(cap / B[v]), nShort = B[v] - cap % B[v];
+    for (i = 0; i < B[v]; i++) {
+      var part = cw.slice(pos, pos += short + (i < nShort ? 0 : 1)), rem = part.concat(g.slice(1).map(function () { return 0; }));
+      for (j = 0; j < part.length; j++) { var f = rem[j]; if (f) for (x = 0; x < g.length; x++) rem[j + x] ^= mul(g[x], f); }
+      bl.push(part); ec.push(rem.slice(part.length));
+    }
+    var out = []; for (i = 0; i <= short; i++) bl.forEach(function (b) { if (i < b.length) out.push(b[i]); });
+    for (i = 0; i < E[v]; i++) ec.forEach(function (b) { out.push(b[i]); });
+    var n = v * 4 + 17, m = [], fx = []; for (y = 0; y < n; y++) { m.push([]); fx.push([]); }
+    var set = function (r, c, b) { if (r >= 0 && c >= 0 && r < n && c < n) { m[r][c] = b ? 1 : 0; fx[r][c] = 1; } };
+    [[0, 0], [0, n - 7], [n - 7, 0]].forEach(function (o) { for (var r = -1; r < 8; r++) for (var c = -1; c < 8; c++) { var q = Math.max(Math.abs(r - 3), Math.abs(c - 3)); set(o[0] + r, o[1] + c, q !== 2 && q < 4); } });
+    (AL[v] || []).forEach(function (r) { AL[v].forEach(function (c) { if (fx[r][c]) return; for (var a = -2; a < 3; a++) for (var b = -2; b < 3; b++) set(r + a, c + b, Math.max(Math.abs(a), Math.abs(b)) !== 1); }); });
+    for (i = 8; i < n - 8; i++) { set(6, i, i % 2 === 0); set(i, 6, i % 2 === 0); }
+    if (v > 6) { var w = v; for (i = 0; i < 12; i++) w = (w << 1) ^ ((w >> 11) * 0x1F25); w = v << 12 | w; for (i = 0; i < 18; i++) { set(Math.floor(i / 3), n - 11 + i % 3, w >> i & 1); set(n - 11 + i % 3, Math.floor(i / 3), w >> i & 1); } }
+    var F = 0x5412; /* error correction M, mask 0 */
+    for (i = 0; i < 15; i++) {
+      var k = F >> i & 1;
+      if (i < 6) set(i, 8, k); else if (i < 8) set(i + 1, 8, k); else set(n - 15 + i, 8, k);
+      if (i < 8) set(8, n - 1 - i, k); else if (i === 8) set(8, 7, k); else set(8, 14 - i, k);
+    }
+    set(n - 8, 8, 1);
+    var all = out.map(function (b) { return bin(b, 8); }).join(''), p = 0, up = true;
+    for (x = n - 1; x > 0; x -= 2) { if (x === 6) x--; for (i = 0; i < n; i++) { y = up ? n - 1 - i : i; for (j = 0; j < 2; j++) if (!fx[y][x - j]) m[y][x - j] = (all[p++] === '1' ? 1 : 0) ^ ((y + x - j) % 2 === 0 ? 1 : 0); } up = !up; }
+    var path = ''; for (y = 0; y < n; y++) for (x = 0; x < n; x++) if (m[y][x]) path += 'M' + (x + 4) + ' ' + (y + 4) + 'h1v1h-1z';
+    return '<svg viewBox="0 0 ' + (n + 8) + ' ' + (n + 8) + '" shape-rendering="crispEdges" xmlns="http://www.w3.org/2000/svg"><rect width="100%" height="100%" fill="#fff"/><path d="' + path + '"/></svg>';
+  }
+  function hideQr() { $('qrView').hidden = true; $('qrView').textContent = ''; $('btnQrPrint').hidden = true; $('btnQr').textContent = 'QR-Code für das Team'; }
+  $('btnQr').addEventListener('click', function () {
+    if (!$('qrView').hidden) { hideQr(); return; }
+    if (!keyEl.value) { setStatus('Erst das Passwort eintragen', 'err'); return; }
+    /* check the password first, so that no wrong code is printed */
+    fetch(DEF_URL + '?key=' + encodeURIComponent(keyEl.value) + '&latest=1').then(function (r) { return r.json(); }).then(function (r) {
+      if (!r.ok) { setStatus(r.error === 'key' ? 'Passwort falsch' : 'Fehler', 'err'); return; }
+      $('qrView').innerHTML = qrSvg(location.origin + location.pathname + '#k=' + encodeURIComponent(keyEl.value));
+      setStatus('Passwort stimmt', 'ok'); $('qrView').hidden = false; $('btnQrPrint').hidden = false; $('btnQr').textContent = 'QR-Code ausblenden';
+    }).catch(function () { setStatus('Keine Verbindung', 'err'); });
+  });
+  keyEl.addEventListener('input', hideQr);
+  $('btnQrPrint').addEventListener('click', function () {
+    if (printing) return;
+    printing = true; ticket.className = 'qr';
+    ticket.innerHTML = '<b>Küchenseite</b>\n' + $('qrView').innerHTML + '1. Mit Handy oder Tablet scannen\n2. Auf „Starten“ tippen\n\n<b>Nur für das Team!</b>\nNicht im Gastraum aufhängen\nund nicht fotografieren.';
+    setTimeout(function () { window.print(); setTimeout(function () { ticket.className = ''; ticket.textContent = ''; printing = false; runQueue(); }, 1500); }, 200);
+  });
   if (hadStore) save();
   render();
   $('btnStart').addEventListener('click', start);
   $('btnSetup').addEventListener('click', function () { $('setup').style.display = ''; });
-  if (urlEl.value && keyEl.value) { $('setup').style.display = 'none'; setStatus('Auf „Einstellungen → Starten“ tippen'); $('setup').style.display = ''; }
+  if (urlEl.value && keyEl.value) { $('setup').style.display = 'none'; setStatus(viaQr ? 'Angemeldet. Jetzt auf „Starten“ tippen' : 'Auf „Einstellungen → Starten“ tippen'); $('setup').style.display = ''; }
 })();
 </script>
 </body>
