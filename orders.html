@@ -63,7 +63,6 @@
     <input type="text" id="url" placeholder="https://script.google.com/macros/s/.../exec">
     <label for="key">Passwort</label>
     <input type="password" id="key">
-    <label><input type="checkbox" id="auto" checked> Neue Bestellungen auf diesem Gerät automatisch drucken</label>
     <p><button id="btnStart" type="button">Starten</button></p>
     <div id="waTest" hidden>
       <p style="font-size:14px;margin-bottom:8px">WhatsApp auf diesem PC: Der Test öffnet einen Chat mit der Restaurantnummer. Erscheint ein QR-Code, bitte mit dem Restaurant-Handy verknüpfen.</p>
@@ -97,7 +96,6 @@
   if (hk) {
     try {
       localStorage.setItem('kKey', decodeURIComponent(hk[1])); localStorage.setItem('kUrl', DEF_URL);
-      if (localStorage.getItem('kAuto') === null) localStorage.setItem('kAuto', '0'); /* new phone: do not print */
       viaQr = true;
     } catch (e) {}
     history.replaceState(null, '', location.pathname); /* take the password out of the address bar */
@@ -106,9 +104,7 @@
   keyEl.value = localStorage.getItem('kKey') || '';
   if (localStorage.getItem('kLast') !== null) lastId = Number(localStorage.getItem('kLast'));
 
-  var autoEl = $('auto');
-  autoEl.checked = localStorage.getItem('kAuto') !== '0';
-  autoEl.addEventListener('change', function () { localStorage.setItem('kAuto', autoEl.checked ? '1' : '0'); });
+  /* PRINTING: never by itself. Staff taps "Drucken" on an order; the time goes into the Sheet (Gedruckt). */
 
   function setStatus(t, c) { statusEl.textContent = t; statusEl.className = c || ''; }
   function api(q) {
@@ -305,7 +301,7 @@
     else if (hold[o.id]) { var w = button('✓ Gespeichert', 'ok', function () {}); w.disabled = true; row.appendChild(w); }
     else if (o.done) row.appendChild(button('Rückgängig', '', function () { o.done = 0; save(); render(); mark('kasse', o.id, 0); }));
     else row.appendChild(button('✓ In Kasse eingegeben', 'ok', function () { markDone(o); }));
-    if (!o.cancel) row.appendChild(button('Nochmal drucken', '', function () { queue.push(o); runQueue(); }));
+    if (!o.cancel) row.appendChild(button(o.printed ? 'Nochmal drucken' : 'Drucken', '', function () { queue.push(o); runQueue(); }));
     d.appendChild(row);
     d.appendChild(confirmRow(o));
     if (!o.cancel && !hold[o.id]) d.appendChild(cancelRow(o));
@@ -341,7 +337,7 @@
     ticket.textContent = '*** NEUE BESTELLUNG ***\n' + fmt(o.time) + '\n\n' + o.text + '\n\n--------------------';
     setTimeout(function () {
       window.print();
-      mark('gedruckt', o.id, Date.now());
+      o.printed = Date.now(); save(); render(); mark('gedruckt', o.id, o.printed);
       setTimeout(function () { printing = false; runQueue(); }, 1500);
     }, 200);
   }
@@ -359,7 +355,7 @@
       var fresh = r.orders.filter(function (o) { return o.id > lastId && !known(o); });
       if (fresh.length) { beep(); }
       fresh.forEach(function (o) {
-        addOrder(o); if (autoEl.checked) queue.push(o);
+        addOrder(o);
         if (o.id > lastId) { lastId = o.id; localStorage.setItem('kLast', String(lastId)); }
       });
       if (syncOrders(r.orders, asked) || fresh.length) { save(); render(); movedAt = Date.now(); }
