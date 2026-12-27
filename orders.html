@@ -200,7 +200,15 @@
     b.addEventListener('click', fn); return b;
   }
   /* CONFIRMATION to the customer: opens WhatsApp or SMS with the finished text. Staff taps Send. */
-  var SHOP_NAME = 'Mesopotamia Küche Sehnde';
+  /* RESTAURANT DETAILS for the confirmation and the printed order. Change them here (keep them the same as in the Impressum of index.html) */
+  var SHOP = {
+    name: 'Mesopotamia Küche Sehnde',
+    address: 'Breite Straße 35, 31319 Sehnde', tel: '+49 176 31500934', mail: 'Blogug@gmx.de', web: 'mesopotamia-kueche-sehnde.github.io',
+    owner: 'Blog UG (haftungsbeschränkt), Lavesplatz 1, 30159 Hannover',
+    /* Printed order: it is NOT an invoice, the receipt from the till (Kassenbon) is. A second invoice for the same order could mean paying the VAT twice (§ 14c UStG). */
+    legal: 'Preise inkl. MwSt. Ihre Rechnung ist der Kassenbon.'
+  };
+  var SHOP_NAME = SHOP.name;
   /* A PC cannot send SMS: only phones and tablets get the SMS button. */
   var IS_PC = !/Android|iPhone|iPad|iPod|Mobile/i.test(navigator.userAgent) && !(/Macintosh/.test(navigator.userAgent) && navigator.maxTouchPoints > 1);
   var SHOP_WA = '4917631500934';
@@ -208,7 +216,7 @@
     $('waTest').hidden = false;
     $('waTestLink').href = 'https://wa.me/' + SHOP_WA + '?text=' + encodeURIComponent('Test von der Küchenseite');
   }
-  var SHOP_INFO = 'Breite Str. 35, 31319 Sehnde\nTel. +49 176 31500934';
+  var SHOP_INFO = SHOP.address + '\nTel. ' + SHOP.tel;
   function field(text, name) { var m = new RegExp('^' + name + ': (.*)$', 'm').exec(text); return m ? m[1].trim() : ''; }
   /* phone(): 0157..., 157..., 0049157..., +49 (0)157... -> 49157...; '' if the number looks wrong */
   function phone(raw) {
@@ -237,6 +245,31 @@
       ['Personen', 'Datum', 'Uhrzeit'].forEach(function (k) { if (field(main, k)) l.push(k + ': ' + field(main, k)); });
     }
     l.push('', SHOP_INFO);
+    return l.join('\n');
+  }
+  /* orderItems(): dish lines as [all, quantity, name, single price, discount text, line total]; null if a line cannot be read */
+  function orderItems(text) {
+    var L = String(text).split(/^Hinweis: /m)[0].split('\n').filter(function (l) { return /^\d+ x /.test(l); });
+    var out = L.map(function (l) { return /^(\d+) x (.+) je ([\d.,]+) €(?: \[(.*)\])? = ([\d.,]+) €$/.exec(l); });
+    return out.length && out.every(Boolean) ? out : null;
+  }
+  function itemSum(items) { return items.reduce(function (a, x) { return a + Number(x[5].replace(/\./g, '').replace(',', '.')); }, 0).toFixed(2).replace('.', ',') + ' €'; }
+  /* orderText(): full confirmation for WhatsApp, the same content as the printed order. *text* = bold in WhatsApp */
+  function orderText(text) {
+    var main = text.split(/^Hinweis: /m)[0], items = orderItems(text), code = /Nr\. (\w+)/.exec(main);
+    if (!/^BESTELLUNG/.test(main) || !items) return confirmText(text);
+    var way = isDelivery(main) ? 'Lieferung' : 'Abholung', fee = field(main, 'Liefergebühr'), hint = field(text, 'Hinweis'), l = [
+      '*' + SHOP.name + '*', SHOP.address, 'Tel. ' + SHOP.tel, SHOP.mail, '',
+      'Hallo ' + field(main, 'Kunde') + ',', 'vielen Dank! Hiermit bestätigen wir Ihre Bestellung.', '',
+      '*Ihre Bestellung' + (code ? ' ' + code[1] : '') + '*', '*' + way + ': ' + field(main, way) + '*'];
+    if (way === 'Lieferung') l.push('Adresse: ' + field(main, 'Adresse'));
+    l.push('Bestellt: ' + field(main, 'Eingegangen'), 'Zahlung: ' + (field(main, 'Zahlung') || 'bei Abholung'));
+    if (hint) l.push('Ihr Hinweis: ' + hint);
+    l.push('');
+    items.forEach(function (x) { l.push(x[1] + ' × ' + x[2].replace(/ \([^()]*\)$/, '') + (x[1] === '1' ? '' : ' (je ' + x[3] + ' €)') + ': ' + x[5] + ' €'); });
+    l.push('');
+    if (fee) l.push('Zwischensumme: ' + itemSum(items), 'Liefergebühr: ' + fee);
+    l.push('*Gesamt: ' + field(main, 'Gesamt') + '*', 'Preise inkl. MwSt.', '', 'Guten Appetit!', 'https://' + SHOP.web);
     return l.join('\n');
   }
   /* CANCEL: choose a reason first; the order stays saved here and in the Sheet. */
@@ -283,8 +316,9 @@
     box.appendChild(info);
     if (!n) return box;
     var row = document.createElement('div'); row.className = 'row'; row.style.marginBottom = '0';
+    /* WhatsApp gets the full order, SMS the short text */
     var t = encodeURIComponent(c ? cancelText(o) : confirmText(o.text));
-    var ways = [['WhatsApp', 'https://wa.me/' + n + '?text=' + t]];
+    var ways = [['WhatsApp', 'https://wa.me/' + n + '?text=' + (c ? t : encodeURIComponent(orderText(o.text)))]];
     if (!IS_PC) ways.push(['SMS', 'sms:+' + n + '?&body=' + t]);
     ways.forEach(function (x) {
       var a = document.createElement('a'); a.className = 'btn'; a.href = x[1]; a.textContent = word + ' per ' + x[0];
@@ -352,32 +386,20 @@
       save(); render();
     }).catch(function () {});
   }
-  /* PRINTED SLIP: change the restaurant's details here (keep them the same as in the Impressum of index.html) */
-  var SHOP = {
-    name: 'Mesopotamia Küche Sehnde',
-    lines: ['Breite Straße 35, 31319 Sehnde', 'Tel. +49 176 31500934', 'Blogug@gmx.de', 'mesopotamia-kueche-sehnde.github.io'],
-    owner: 'Blog UG (haftungsbeschränkt), Lavesplatz 1, 30159 Hannover',
-    /* The slip is NOT an invoice: the receipt from the till (Kassenbon) is. A second invoice for the same order could mean paying the VAT twice (§ 14c UStG). */
-    legal: 'Preise inkl. MwSt. Dies ist keine Rechnung. Maßgeblich ist der Kassenbon.'
-  };
   function hx(t) { return String(t).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;'); }
   /* slipHtml(): turns the order text into a slip. Anything it does not know (for example a reservation) is printed as it came */
   function slipHtml(o) {
     var L = String(o.text).split('\n'), get = function (k) { for (var i = 0; i < L.length; i++) if (L[i].indexOf(k + ': ') === 0) return L[i].slice(k.length + 2); return ''; };
-    var top = "<div class='sh'><svg viewBox='2 4 23 18' aria-hidden='true'><path d='M3 21 L13 21 L8 5 Z'/><path d='M15 12 L24 12 L24 16 L15 16 Z'/></svg><b>" + hx(SHOP.name) + '</b>' + SHOP.lines.map(hx).join('<br>') + '</div>';
-    var m = /^BESTELLUNG zur (Lieferung|Abholung), Nr\. (\S+)/.exec(L[0]), sum = 0, items = [], num = function (t) { return Number(t.replace(/\./g, '').replace(',', '.')); };
-    L.forEach(function (l) {
-      var x = /^(\d+) x (.+) je ([\d.,]+) €(?: \[(.*)\])? = ([\d.,]+) €$/.exec(l);
-      if (x) { sum += num(x[5]); items.push(x); }
-    });
-    if (!m || !items.length || L.filter(function (l) { return /^\d+ x /.test(l); }).length !== items.length || !get('Gesamt')) return top + "<div style='white-space:pre-wrap'>" + hx(o.text) + '</div>';
-    var del = m[1] === 'Lieferung', fee = get('Liefergebühr'), row = function (a, b, c) { return '<tr' + (c ? " class='" + c + "'" : '') + '><td>' + a + '</td><td>' + b + '</td></tr>'; };
+    var top = "<div class='sh'><svg viewBox='2 4 23 18' aria-hidden='true'><path d='M3 21 L13 21 L8 5 Z'/><path d='M15 12 L24 12 L24 16 L15 16 Z'/></svg><b>" + hx(SHOP.name) + '</b>' + [SHOP.address, 'Tel. ' + SHOP.tel, SHOP.mail, SHOP.web].map(hx).join('<br>') + '</div>';
+    var m = /^BESTELLUNG zur (Lieferung|Abholung), Nr\. (\S+)/.exec(L[0]), items = orderItems(o.text);
+    if (!m || !items || !get('Gesamt')) return top + "<div style='white-space:pre-wrap'>" + hx(o.text) + '</div>';
+    var fee = get('Liefergebühr'), row = function (a, b, c) { return '<tr' + (c ? " class='" + c + "'" : '') + '><td>' + a + '</td><td>' + b + '</td></tr>'; };
     var info = [['Bestellt', get('Eingegangen')], ['Kunde', get('Kunde')], ['Telefon', get('Telefon')], ['Adresse', get('Adresse')], ['Zahlung', get('Zahlung')]].filter(function (x) { return x[1]; });
-    return top + '<h1>' + (del ? 'Lieferschein' : 'Abholschein') + ' Nr. ' + hx(m[2]) + "</h1><div class='when'>" + m[1] + ': ' + hx(get(m[1])) + '</div>' +
+    return top + '<h1>Ihre Bestellung ' + hx(m[2]) + "</h1><div class='when'>" + m[1] + ': ' + hx(get(m[1])) + '</div>' +
       '<dl>' + info.map(function (x) { return '<dt>' + x[0] + '</dt><dd>' + hx(x[1]) + '</dd>'; }).join('') + '</dl>' +
       (get('Hinweis') ? "<div class='note'>Hinweis: " + hx(get('Hinweis')) + '</div>' : '') +
       '<table>' + items.map(function (x) { return row('<b>' + x[1] + ' × ' + hx(x[2]) + '</b><small>je ' + x[3] + ' €' + (x[4] ? ' · ' + hx(x[4]) : '') + '</small>', x[5] + ' €'); }).join('') +
-      (fee ? row('Zwischensumme', sum.toFixed(2).replace('.', ',') + ' €') + row('Liefergebühr', hx(fee)) : '') + row('Gesamt', hx(get('Gesamt')), 'tot') + '</table>' +
+      (fee ? row('Zwischensumme', itemSum(items)) + row('Liefergebühr', hx(fee)) : '') + row('Gesamt', hx(get('Gesamt')), 'tot') + '</table>' +
       "<div class='sf'><b>Vielen Dank für Ihre Bestellung!</b><br>" + hx(SHOP.legal) + '<br>' + hx(SHOP.owner) + '<br>Gedruckt: ' + hx(fmt(new Date())) + '</div>';
   }
   function runQueue() {
