@@ -1890,7 +1890,7 @@ html[lang="zh"] body, html[lang="zh"] input, html[lang="zh"] select, html[lang="
     menu: ["ID", "Category", "Meal_DE", "Meal_EN", "Meal_TR", "Meal_AR", "Meal_ZH", "Price", "Small_Portion", "Midday_Discount", "Happy_Hour", "Direct_Order_Discount", "Daily_Special", "Season", "Valid_From", "Valid_Until", "Dietary", "Allergen_Codes", "Zutaten_Allergene_DE", "Ingredients_Allergens_EN", "Ingredients_Allergens_TR", "Ingredients_Allergens_AR", "Ingredients_Allergens_ZH", "Portion_Size", "Prep_Note", "Prep_Note_TR", "Prep_Note_AR", "Prep_Note_ZH", "Photo_Filename", "Available"],
     categories: ['Sort_Order', 'Category', 'Active', 'Category_EN', 'Category_TR', 'Category_AR', 'Category_ZH'],
     allergens: ['Code', 'German Name', 'English Name', 'Turkish Name', 'Arabic Name', 'Chinese Name'],
-    settings: ["Midday_Percent", "Midday_Hours", "Midday_Days", "Direct_Order_Percent", "Small_Direct_Percent", "Direct_Order_Scope", "Allow_Stacking", "Round_Step", "Happy_Hour_Percent", "Happy_Hour_Hours", "Happy_Hour_Days", "Hours_Mon", "Hours_Tue", "Hours_Wed", "Hours_Thu", "Hours_Fri", "Hours_Sat", "Hours_Sun", "Special_Hours", "Announcement_Banner", "Announcement_Banner_EN", "Announcement_Banner_TR", "Announcement_Banner_AR", "Announcement_Banner_ZH", "GitHub_Images_Base_URL", "Show_Lieferando", "Show_UberEats", "Show_Direct_Order", "Show_Wolt", "Wolt_Link", "Show_Direct_Delivery", "Delivery_Km", "Delivery_Places", "Delivery_Min_Order", "Delivery_Fee", "Delivery_Fee_Km", "Delivery_Free_From", "Delivery_Hours", "Delivery_Minutes", "Delivery_Pay_Cash", "Delivery_Pay_Card"]
+    settings: ["Midday_Percent", "Midday_Hours", "Midday_Days", "Direct_Order_Percent", "Small_Direct_Percent", "Direct_Order_Scope", "Allow_Stacking", "Round_Step", "Happy_Hour_Percent", "Happy_Hour_Hours", "Happy_Hour_Days", "Hours_Mon", "Hours_Tue", "Hours_Wed", "Hours_Thu", "Hours_Fri", "Hours_Sat", "Hours_Sun", "Special_Hours", "Announcement_Banner", "Announcement_Banner_EN", "Announcement_Banner_TR", "Announcement_Banner_AR", "Announcement_Banner_ZH", "GitHub_Images_Base_URL", "Show_Lieferando", "Show_UberEats", "Show_Direct_Order", "Direct_Order_Test_Only", "Show_Wolt", "Wolt_Link", "Show_Direct_Delivery", "Delivery_Km", "Delivery_Places", "Delivery_Min_Order", "Delivery_Fee", "Delivery_Fee_Km", "Delivery_Free_From", "Delivery_Hours", "Delivery_Minutes", "Delivery_Pay_Cash", "Delivery_Pay_Card"]
   };
   function nk(k) { return String(k).toLowerCase().replace(/[^a-z0-9]/g, ''); }
   function canonObj(o, list) {
@@ -2081,9 +2081,37 @@ html[lang="zh"] body, html[lang="zh"] input, html[lang="zh"] select, html[lang="
     if (isYes(S.Delivery_Pay_Card)) out.push('card');
     return out;
   }
-  function pickupOn() { return !isOff(DATA.settings.Show_Direct_Order || 'yes'); }
+  /* TEST MODE: Sheet, tab Settings, row Direct_Order_Test_Only. "no" = everybody can order directly.     */
+  /* Anything else = only devices that were opened once with the private test link. The link is not in   */
+  /* this file, only its SHA-256 check value. Lieferando, Uber Eats and Wolt are not affected.           */
+  var TEST_HASH = 'dc5502ba8aa2532e14c47e3ea9d09876704bb74318dd716eae93fe4c7c7fa6d8', testDevice = false;
+  function orderOpen() { return testDevice || isOff(DATA.settings.Direct_Order_Test_Only || 'yes'); }
+  function testMark() {
+    var on = testDevice && !isOff(DATA.settings.Direct_Order_Test_Only || 'yes'), m = $('testMark');
+    if (on && !m) {
+      m = document.createElement('p'); m.id = 'testMark'; m.className = 'notice'; m.lang = 'de'; m.dir = 'ltr';
+      m.textContent = 'Testgerät: Direkt bestellen ist nur für freigeschaltete Geräte offen. Gäste sehen es noch nicht.';
+      $('order').querySelector('.cards').before(m);
+    }
+    if (m) m.hidden = !on;
+  }
+  function checkTestDevice() {
+    var m = /^#test-([a-z0-9]+)$/.exec(location.hash), c = m ? m[1] : '';
+    if (m) { try { history.replaceState(null, '', location.pathname + location.search); } catch (e) {} }
+    try { c = c || localStorage.getItem('mk-test') || ''; } catch (e) {}
+    if (!c || !window.crypto || !crypto.subtle) return;
+    crypto.subtle.digest('SHA-256', new TextEncoder().encode(c)).then(function (b) {
+      var x = Array.prototype.map.call(new Uint8Array(b), function (n) { return ('0' + n.toString(16)).slice(-2); }).join('');
+      if (x !== TEST_HASH) return;
+      testDevice = true;
+      try { localStorage.setItem('mk-test', c); } catch (e) {}
+      buildMenuViews(); renderCart();
+      if (m) $('order').scrollIntoView();
+    }).catch(function () {});
+  }
+  function pickupOn() { return orderOpen() && !isOff(DATA.settings.Show_Direct_Order || 'yes'); }
   /* deliveryOn(): needs the switch, at least one place in range and one way to pay */
-  function deliveryOn() { return isYes(DATA.settings.Show_Direct_Delivery) && delPlaces().length > 0 && delPays().length > 0; }
+  function deliveryOn() { return orderOpen() && isYes(DATA.settings.Show_Direct_Delivery) && delPlaces().length > 0 && delPays().length > 0; }
   /* feeTable(): Delivery_Fee_Km, e.g. "3 = 0; 5 = 1.50; 6 = 2.50" = up to 3 km free, up to 5 km 1.50, up to 6 km 2.50. Empty = Delivery_Fee for every place */
   function feeTable() {
     var out = [];
@@ -2142,6 +2170,7 @@ html[lang="zh"] body, html[lang="zh"] input, html[lang="zh"] select, html[lang="
   /* applyMode(): shows or hides the delivery parts and sets the texts for pickup or delivery */
   function applyMode() {
     var p = pickupOn(), d = deliveryOn(), t = T[lang];
+    testMark();
     if (isDel() && !d) orderMode = 'pickup';
     if (!isDel() && !p && d) orderMode = 'delivery';
     var del = isDel(), S = DATA.settings;
@@ -2759,7 +2788,8 @@ html[lang="zh"] body, html[lang="zh"] input, html[lang="zh"] select, html[lang="
     var b = ev.target.closest && ev.target.closest('[data-go]');
     if (b && (!$('story').hidden || !$('legal').hidden || !$('privacy').hidden)) { showView('main'); setHash(''); }
   }, true);
-  window.addEventListener('hashchange', routeFromHash);
+  window.addEventListener('hashchange', function () { checkTestDevice(); routeFromHash(); });
+  checkTestDevice();
   routeFromHash();
 
 
