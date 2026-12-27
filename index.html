@@ -465,9 +465,17 @@ footer a { color: var(--hero-fg); }
 .banner { background: var(--accent); color: var(--on-accent); font-weight: 600; text-align: center; padding: 8px 0; }
 .dishes { display: grid; gap: 14px; grid-template-columns: 1fr; }
 @media (min-width: 760px) { .dishes { grid-template-columns: 1fr 1fr; } }
-.dish { background: var(--surface); border: 1px solid var(--line); border-radius: 12px; overflow: hidden; display: flex; flex-direction: column; }
-.dish-img { width: 100%; height: auto; max-height: 440px; object-fit: contain; display: block; background: var(--surface); }
-.dish-body { padding: 14px 16px 16px; display: flex; flex-direction: column; gap: 8px; }
+.dish { background: var(--surface); border: 1px solid var(--line); border-radius: 12px; overflow: hidden; display: flex; }
+/* PHOTO beside the text; a tap opens it large (#photoBox). */
+.dish-ph { flex: 0 0 clamp(112px, 34%, 190px); min-height: 150px; position: relative; padding: 0; border: 0; background: none; cursor: zoom-in; }
+.dish-img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; display: block; }
+.dish-ph:focus-visible { outline: 3px solid var(--accent); outline-offset: -3px; }
+#photoBox { border: 0; padding: 0; margin: auto; background: transparent; max-width: 96vw; max-height: 94vh; color: #fff; text-align: center; }
+#photoBox::backdrop { background: rgba(6, 14, 22, .88); }
+#photoBox img { display: block; margin: 0 auto; max-width: 96vw; max-height: 80vh; width: auto; height: auto; border-radius: 12px; }
+#photoBox p { margin: 10px 0; font-weight: 600; }
+#photoBox button { font: inherit; font-weight: 700; padding: 10px 26px; border: 0; border-radius: 10px; background: var(--accent); color: var(--on-accent); cursor: pointer; }
+.dish-body { flex: 1 1 0; min-width: 0; padding: 14px 16px 16px; display: flex; flex-direction: column; gap: 8px; }
 .dish-head { display: flex; justify-content: space-between; gap: 12px; align-items: baseline; }
 .dish-head h4 { margin: 0; font: 400 1.2rem var(--font-display); }
 html[lang="ar"] .dish-head h4 { font-family: var(--font-ar); font-weight: 600; }
@@ -1134,6 +1142,7 @@ html[lang="zh"] body, html[lang="zh"] input, html[lang="zh"] select, html[lang="
 <!-- PART 3 / SCRIPT  -  ALL BEHAVIOUR                                  -->
 <!-- No external scripts are loaded. Only our own code runs here.     -->
 <!-- ================================================================== -->
+<dialog id="photoBox"><img id="photoBig" alt=""><p id="photoName"></p><button type="button" id="photoClose">Schließen</button></dialog>
 <script>
 
 /* ================================================================== */
@@ -1955,7 +1964,7 @@ html[lang="zh"] body, html[lang="zh"] input, html[lang="zh"] select, html[lang="
         var prep = loc(it.row, PREP_F, lang, lang === 'en'), ingr = loc(it.row, INGR_F, lang);
         var al = it.codes.map(function (c) { return '<span class="chip" title="' + esc(allergenName(c)) + '">' + esc(c) + '</span>'; }).join('');
         var alNames = it.codes.map(function (c) { return c + ' ' + allergenName(c); }).join(', ');
-        d += '<article class="dish">' + (src ? '<img class="dish-img" src="' + esc(src) + '" alt="' + esc(photoAlt(name)) + '" width="1200" height="800" loading="lazy" decoding="async" onerror="this.style.display=\'none\'">' : '') +
+        d += '<article class="dish">' + (src ? '<button type="button" class="dish-ph" data-name="' + esc(name) + '"><img class="dish-img" src="' + esc(src) + '" alt="' + esc(photoAlt(name)) + '" width="800" height="990" loading="lazy" decoding="async" onerror="this.parentNode.style.display=\'none\'"></button>' : '') +
           '<div class="dish-body"><div class="dish-head"><h4>' + esc(name) + '</h4><div class="dish-price">' + money(it.price) + '</div></div>' +
           (badges.length ? '<div class="badges">' + badges.join('') + '</div>' : '') +
           (ingr ? '<p class="small"><strong>' + esc(u('ingr')) + ':</strong> ' + esc(ingr) + '</p>' : '') +
@@ -1968,6 +1977,7 @@ html[lang="zh"] body, html[lang="zh"] input, html[lang="zh"] select, html[lang="
       d += '</div></div>';
     });
     $('menuDetail').innerHTML = d;
+    $('photoClose').textContent = { de: 'Schließen', en: 'Close', tr: 'Kapat', ar: 'إغلاق', zh: '关闭' }[lang] || 'Close';
     $('menuIntro').textContent = u('menuIntro');
     var sn = staleNotice();
     ['menuStale', 'shopStale'].forEach(function (id) { $(id).textContent = sn; $(id).hidden = !sn; });
@@ -2386,5 +2396,18 @@ html[lang="zh"] body, html[lang="zh"] input, html[lang="zh"] select, html[lang="
 })();
 </script>
 
+<script>
+/* Meal photo: tap to open it large; close with the button, a tap outside or Esc. */
+(function () {
+  var box = document.getElementById('photoBox'), big = document.getElementById('photoBig');
+  if (!box.showModal) return;
+  document.getElementById('menuDetail').addEventListener('click', function (e) {
+    var b = e.target.closest('.dish-ph'); if (!b) return;
+    var i = b.querySelector('img'); big.src = i.src; big.alt = i.alt;
+    document.getElementById('photoName').textContent = b.getAttribute('data-name'); box.showModal();
+  });
+  box.addEventListener('click', function (e) { if (e.target !== big) box.close(); });
+})();
+</script>
 </body>
 </html>
