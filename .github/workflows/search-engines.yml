@@ -1,0 +1,29 @@
+name: Tell search engines
+
+# Tells Bing and the other IndexNow search engines that the website changed.
+# Google does not use IndexNow: Google needs the Search Console.
+on:
+  push:
+    branches: [main]
+    paths: ["index.html", "kueche.json", "sitemap.xml"]
+  workflow_dispatch:
+
+permissions: {}
+
+concurrency:
+  group: indexnow
+  cancel-in-progress: true
+
+jobs:
+  ping:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Wait for the website, then report it
+        run: |
+          H=https://mesopotamia-kueche-sehnde.github.io
+          K=b3bb46849558a6924ae7c151f7fcd91c
+          sleep 120
+          curl -fsS --retry 5 --retry-all-errors --retry-delay 20 "$H/$K.txt" | grep -qx "$K"
+          curl -sS -o /tmp/r -w "%{http_code}\n" "https://api.indexnow.org/indexnow?url=$H/&key=$K" | tee /tmp/c
+          cat /tmp/r
+          grep -Eq "^(200|202)$" /tmp/c
