@@ -470,6 +470,8 @@ footer a { color: var(--hero-fg); }
 .dish-ph { flex: 0 0 clamp(118px, 39%, 200px); align-self: flex-start; box-sizing: border-box; margin: 0; padding: 12px 0 12px 12px; border: 0; background: none; cursor: zoom-in; }
 html[dir="rtl"] .dish-ph { padding: 12px 12px 12px 0; }
 .dish-img { width: 100%; height: auto; display: block; border-radius: 10px; } /* whole photo, never cropped */
+/* order options switched off in the Sheet */
+.no-direct #shop, .no-direct [data-go="shop"], .no-order #order, .no-order [data-go="order"] { display: none !important; }
 .dish-ph:focus-visible { outline: 3px solid var(--accent); outline-offset: -3px; border-radius: 12px; }
 #photoBox { border: 0; padding: 0; margin: auto; background: transparent; max-width: 96vw; max-height: 94vh; color: #fff; text-align: center; }
 #photoBox::backdrop { background: rgba(6, 14, 22, .88); }
@@ -1712,7 +1714,7 @@ html[lang="zh"] body, html[lang="zh"] input, html[lang="zh"] select, html[lang="
     menu: ["ID", "Category", "Meal_DE", "Meal_EN", "Meal_TR", "Meal_AR", "Meal_ZH", "Price", "Small_Portion", "Midday_Discount", "Happy_Hour", "Direct_Order_Discount", "Daily_Special", "Season", "Valid_From", "Valid_Until", "Dietary", "Allergen_Codes", "Zutaten_Allergene_DE", "Ingredients_Allergens_EN", "Ingredients_Allergens_TR", "Ingredients_Allergens_AR", "Ingredients_Allergens_ZH", "Portion_Size", "Prep_Note", "Prep_Note_TR", "Prep_Note_AR", "Prep_Note_ZH", "Photo_Filename", "Available"],
     categories: ['Sort_Order', 'Category', 'Active', 'Category_EN', 'Category_TR', 'Category_AR', 'Category_ZH'],
     allergens: ['Code', 'German Name', 'English Name', 'Turkish Name', 'Arabic Name', 'Chinese Name'],
-    settings: ["Midday_Percent", "Midday_Hours", "Midday_Days", "Direct_Order_Percent", "Small_Direct_Percent", "Direct_Order_Scope", "Allow_Stacking", "Round_Step", "Happy_Hour_Percent", "Happy_Hour_Hours", "Happy_Hour_Days", "Hours_Mon", "Hours_Tue", "Hours_Wed", "Hours_Thu", "Hours_Fri", "Hours_Sat", "Hours_Sun", "Special_Hours", "Announcement_Banner", "GitHub_Images_Base_URL", "Show_Lieferando", "Show_UberEats"]
+    settings: ["Midday_Percent", "Midday_Hours", "Midday_Days", "Direct_Order_Percent", "Small_Direct_Percent", "Direct_Order_Scope", "Allow_Stacking", "Round_Step", "Happy_Hour_Percent", "Happy_Hour_Hours", "Happy_Hour_Days", "Hours_Mon", "Hours_Tue", "Hours_Wed", "Hours_Thu", "Hours_Fri", "Hours_Sat", "Hours_Sun", "Special_Hours", "Announcement_Banner", "GitHub_Images_Base_URL", "Show_Lieferando", "Show_UberEats", "Show_Direct_Order"]
   };
   function nk(k) { return String(k).toLowerCase().replace(/[^a-z0-9]/g, ''); }
   function canonObj(o, list) {
@@ -1865,6 +1867,8 @@ html[lang="zh"] body, html[lang="zh"] input, html[lang="zh"] select, html[lang="
   }
   /* pickupTime(): chosen pickup time, otherwise the current time */
   function pickupTime() { var s = $('oTime'); if (s && s.value) return s.value; var n = new Date(); return pad2(n.getHours()) + ':' + pad2(n.getMinutes()); }
+  /* isOff(): Sheet switch set to no / off */
+  function isOff(v) { return ['no', 'nein', 'off', 'false', '0', 'hide'].indexOf(String(v).trim().toLowerCase()) >= 0; }
   /* pricing(): PRICE RULES = midday discount, happy hour, direct-order discount, stacking, rounding */
   /* Midday and happy hour are both time offers: if both fit, the higher one counts.             */
   function pricing(it, hhmm) {
@@ -1923,7 +1927,7 @@ html[lang="zh"] body, html[lang="zh"] input, html[lang="zh"] select, html[lang="
     if (it.midday && num(S.Midday_Percent) > 0) out.push('-' + num(S.Midday_Percent) + '% ' + u('midday') + ' (' + S.Midday_Days + ' ' + S.Midday_Hours + ')');
     if (it.happy && num(S.Happy_Hour_Percent) > 0) out.push('-' + num(S.Happy_Hour_Percent) + '% ' + u('happy') + ' (' + (S.Happy_Hour_Days || 'Mon-Sun') + ' ' + S.Happy_Hour_Hours + ')');
     var scope = String(S.Direct_Order_Scope || '').toLowerCase();
-    if (it.direct && num(S.Direct_Order_Percent) > 0 && (scope === 'takeout' || scope === 'both')) out.push('-' + num(S.Direct_Order_Percent) + '% ' + u('direct'));
+    if (it.direct && !isOff(S.Show_Direct_Order || 'yes') && num(S.Direct_Order_Percent) > 0 && (scope === 'takeout' || scope === 'both')) out.push('-' + num(S.Direct_Order_Percent) + '% ' + u('direct'));
     return out;
   }
 
@@ -1999,13 +2003,16 @@ html[lang="zh"] body, html[lang="zh"] input, html[lang="zh"] select, html[lang="
     var bn = (DATA.settings.Announcement_Banner || '').trim();
     $('bannerText').textContent = bn; $('banner').hidden = !bn || !$('legal').hidden || !$('privacy').hidden || !$('story').hidden;
 
-    /* Partner buttons: shown or hidden by the Sheet settings Show_Lieferando and Show_UberEats (yes/no). */
-    /* The delivery card and the intro text are hidden only when both partners are off. */
-    var isOff = function (v) { return ['no', 'nein', 'off', 'false', '0', 'hide'].indexOf(String(v).trim().toLowerCase()) >= 0; };
-    var hideL = isOff(DATA.settings.Show_Lieferando || 'yes'), hideU = isOff(DATA.settings.Show_UberEats || 'no');
+    /* ORDER OPTIONS: each one is switched in the Sheet (tab Settings, yes/no): */
+    /* Show_Lieferando, Show_UberEats, Show_Direct_Order.                       */
+    /* A card without any option disappears by itself, and so does the whole order section. */
+    var S = DATA.settings;
+    var hideL = isOff(S.Show_Lieferando || 'yes'), hideU = isOff(S.Show_UberEats || 'no'), hideD = isOff(S.Show_Direct_Order || 'yes');
     $('lnkLieferando').style.display = $('lnkLieferandoPickup').style.display = hideL ? 'none' : '';
     $('lnkUberEats').style.display = $('lnkUberEatsPickup').style.display = hideU ? 'none' : '';
     $('lnkLieferando').closest('.card').style.display = hideL && hideU ? 'none' : '';
+    document.body.classList.toggle('no-direct', hideD);
+    document.body.classList.toggle('no-order', hideL && hideU && hideD);
     var oi = document.querySelector('#order .sec-intro');
     if (oi) oi.style.display = hideL && hideU ? 'none' : '';
   }
