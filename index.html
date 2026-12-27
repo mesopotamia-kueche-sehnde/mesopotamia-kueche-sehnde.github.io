@@ -247,6 +247,14 @@ html[lang="ar"] .brand { font-family: var(--font-ar); font-weight: 600; }
 .hero h1 { font-size: clamp(2.2rem, 9vw, 4rem); line-height: 1.04; max-width: 18ch; }
 .hero .lead { color: #d3e0e8; max-width: 38ch; font-size: 1.05rem; }
 .hero-actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 4px; }
+/* Computers and wide tablets: photo on the left, title and buttons on the right. Phones keep the text over the photo. */
+@media (min-width: 900px) {
+  .hero { background: #050b14; }
+  .hero-img { inset: 0 auto 0 0; width: 62%; object-position: 50% 3%; -webkit-mask-image: linear-gradient(to right, #000 72%, transparent); mask-image: linear-gradient(to right, #000 72%, transparent); }
+  .hero::after { background: linear-gradient(to top, rgba(5,11,20,0.55), rgba(5,11,20,0) 30%); }
+  .hero .wrap { min-height: max(480px, 34vw); padding-block: 40px; justify-content: center; }
+  .hero .wrap > * { width: 400px; margin-left: auto; margin-right: 0; }
+}
 .btn {
   display: inline-flex; align-items: center; justify-content: center; gap: 8px;
   min-height: 48px; padding: 0 20px; border-radius: 8px; border: 1px solid transparent;
