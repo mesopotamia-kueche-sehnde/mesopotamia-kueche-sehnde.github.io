@@ -303,6 +303,14 @@ h2 { font-size: clamp(1.7rem, 6vw, 2.4rem); margin-bottom: 8px; }
 .card h3 { font-size: 1.45rem; }
 .card .links { display: flex; flex-direction: column; gap: 10px; margin-top: auto; }
 .card .links .btn { justify-content: space-between; }
+/* Direct order = calm navy (same as the icon tiles), partners = the same navy, a shade lighter. Change the colours here. */
+.card .links { --order-btn: #12344f; --order-btn-hover: #1b4668; --partner-btn: #3f6483; --partner-btn-hover: #355773; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .card .links { --order-btn: #24557c; --order-btn-hover: #2e668f; --partner-btn: #42708f; --partner-btn-hover: #38627f; } }
+:root[data-theme="dark"] .card .links { --order-btn: #24557c; --order-btn-hover: #2e668f; --partner-btn: #42708f; --partner-btn-hover: #38627f; }
+.card .links .btn-primary { background: var(--order-btn); color: #fff; }
+.card .links .btn-primary:hover { background: var(--order-btn-hover); }
+.card .links .btn-line { background: var(--partner-btn); color: #fff; border-color: transparent; }
+.card .links .btn-line:hover { background: var(--partner-btn-hover); }
 .arrow { font-size: 18px; }
 html[dir="rtl"] .arrow { transform: scaleX(-1); display: inline-block; }
 
@@ -693,9 +701,9 @@ html[lang="zh"] body, html[lang="zh"] input, html[lang="zh"] select, html[lang="
           <div class="links">
             <button type='button' class='btn btn-primary' id='btnDirectDelivery' data-go='shop' data-mode='delivery' style='display:none'><span data-i18n='directOrder'>Direkt bestellen</span><span class='arrow' aria-hidden='true'>→</span></button>
             <p class='small' id='directDelInfo' hidden></p>
-            <a class="btn btn-primary" id="lnkLieferando" href="#" target="_blank" rel="noopener noreferrer"><span>Lieferando</span><span class="arrow" aria-hidden="true">→</span></a>
-            <a class="btn btn-primary" id="lnkUberEats" href="#" target="_blank" rel="noopener noreferrer" style="display:none"><span>Uber Eats</span><span class="arrow" aria-hidden="true">→</span></a>
-            <a class="btn btn-primary" id="lnkWolt" href="#" target="_blank" rel="noopener noreferrer" style="display:none"><span>Wolt</span><span class="arrow" aria-hidden="true">→</span></a>
+            <a class="btn btn-line" id="lnkLieferando" href="#" target="_blank" rel="noopener noreferrer"><span>Lieferando</span><span class="arrow" aria-hidden="true">→</span></a>
+            <a class="btn btn-line" id="lnkUberEats" href="#" target="_blank" rel="noopener noreferrer" style="display:none"><span>Uber Eats</span><span class="arrow" aria-hidden="true">→</span></a>
+            <a class="btn btn-line" id="lnkWolt" href="#" target="_blank" rel="noopener noreferrer" style="display:none"><span>Wolt</span><span class="arrow" aria-hidden="true">→</span></a>
           </div>
         </div>
         <div class="card">
