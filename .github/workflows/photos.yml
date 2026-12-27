@@ -1,0 +1,35 @@
+name: Make small photos
+
+on:
+  push:
+    branches: [main]
+    paths: ["images/*", "scripts/make_photos.py"]
+  workflow_dispatch:          # lets you run it by hand from the Actions tab
+
+permissions:
+  contents: write
+
+concurrency: photos
+
+jobs:
+  photos:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+      - name: Make small versions
+        run: |
+          python3 -m venv /tmp/v
+          /tmp/v/bin/pip install --quiet pillow
+          /tmp/v/bin/python scripts/make_photos.py
+      - name: Commit if something changed
+        run: |
+          if [ -n "$(git status --porcelain images photos.json)" ]; then
+            git config user.name "photo-sync"
+            git config user.email "photo-sync@users.noreply.github.com"
+            git add -A images photos.json
+            git commit -m "Update small photos"
+            git pull --rebase
+            git push
+          else
+            echo "Nothing to commit."
+          fi
