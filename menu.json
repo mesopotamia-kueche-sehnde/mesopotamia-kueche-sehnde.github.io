@@ -2503,6 +2503,16 @@
   "Show_Direct_Order": "yes",
   "Show_Wolt": "no",
   "Wolt_Link": "",
+  "Show_Direct_Delivery": "no",
+  "Delivery_Km": "5",
+  "Delivery_Places": "31319 Sehnde = 0; 31319 Gretenberg = 2.3; 31319 Bolzum = 2.4; 31319 Rethmar = 2.5; 31319 Wassel = 2.5; 31319 Wehmingen = 3.5; 31191 Ummeln = 3.5; 31319 Evern = 3.8; 31319 Wirringen = 3.9; 31191 Lühnde = 4.4; 31319 Ilten = 4.4; 31319 Müllingen = 4.5; 31319 Klein Lobke = 4.5; 31319 Bilm = 4.8; 31319 Haimar = 5.5; 31191 Groß Lobke = 5.5; 31319 Dolgen = 5.7; 30880 Ingeln-Oesselse = 6.2; 31191 Algermissen = 6.6; 31275 Lehrte = 6.7; 31319 Höver = 6.7; 31275 Ahlten = 7.3; 31249 Harber = 7.4",
+  "Delivery_Min_Order": "20",
+  "Delivery_Fee": "0",
+  "Delivery_Free_From": "",
+  "Delivery_Hours": "12:00-22:00",
+  "Delivery_Minutes": "35-50",
+  "Delivery_Pay_Cash": "yes",
+  "Delivery_Pay_Card": "no",
   "Hours_Mon": "11:30-22:00",
   "Hours_Tue": "11:30-22:00",
   "Hours_Wed": "11:30-22:00",
@@ -2514,5 +2524,5 @@
   "Small_Direct_Percent": "0",
   "Happy_Hour_Days": "Mon-Sun"
  },
- "updated": "2026-12-27T12:45:49Z"
+ "updated": "2026-12-27T13:16:48Z"
 }
