@@ -2499,7 +2499,8 @@
   "Supported_Languages": "de,en,tr,ar,zh",
   "Active_Languages": "de,en,tr,ar,zh",
   "RTL_Languages": "ar",
-  "Show_Lieferando": "no",
+  "Show_Lieferando": "yes",
+  "Show_Direct_Order": "yes",
   "Hours_Mon": "11:30-22:00",
   "Hours_Tue": "11:30-22:00",
   "Hours_Wed": "11:30-22:00",
@@ -2511,5 +2512,5 @@
   "Small_Direct_Percent": "0",
   "Happy_Hour_Days": "Mon-Sun"
  },
- "updated": "2026-12-27T12:13:48Z"
+ "updated": "2026-12-27T12:19:56Z"
 }
