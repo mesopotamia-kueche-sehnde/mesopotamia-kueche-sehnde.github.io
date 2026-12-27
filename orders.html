@@ -25,6 +25,7 @@
   .card .redfull { background: #a02020; }
   .card.cancelled { background: #ecd9d5; }
   .card.cancelled pre { color: #555; max-height: 5.6em; overflow: hidden; }
+  .delivery { display: inline-block; margin: 4px 0; padding: 3px 10px; border-radius: 6px; background: #b35c00; color: #fff; font-weight: 700; font-size: 14px; letter-spacing: .04em; }
   .badge.no { color: #a02020; }
   .danger { margin-top: 14px; padding-top: 12px; border-top: 1px solid #cfc6b0; }
   .danger p { margin: 0 0 8px; font-size: 14px; }
@@ -204,13 +205,16 @@
     if (n.indexOf('490') === 0) n = '49' + n.slice(3);
     return /^\d{9,15}$/.test(n) ? n : '';
   }
+  function isDelivery(text) { return /^BESTELLUNG zur Lieferung/.test(text); }
   function confirmText(text) {
     var main = text.split(/^Hinweis: /m)[0], l = [];
     if (/^BESTELLUNG/.test(main)) {
       var code = /Nr\. (\w+)/.exec(main);
       l.push(SHOP_NAME + ': Ihre Bestellung' + (code ? ' ' + code[1] : '') + ' ist eingegangen.', '');
       main.split('\n').forEach(function (x) { if (/^\d+ x .+ je /.test(x)) l.push(x.split(' je ')[0].replace(/ \([^()]*\)$/, '') + ': ' + x.split(' = ').pop()); });
-      l.push('Gesamt: ' + field(main, 'Gesamt'), 'Abholung: ' + field(main, 'Abholung'), 'Zahlung: bei Abholung');
+      l.push('Gesamt: ' + field(main, 'Gesamt'), isDelivery(main) ? 'Lieferung: ' + field(main, 'Lieferung') : 'Abholung: ' + field(main, 'Abholung'));
+      if (isDelivery(main)) l.push('Adresse: ' + field(main, 'Adresse'));
+      l.push('Zahlung: ' + (field(main, 'Zahlung') || 'bei Abholung'));
     } else {
       l.push(SHOP_NAME + ': Ihre Reservierungsanfrage ist eingegangen.', '');
       ['Personen', 'Datum', 'Uhrzeit'].forEach(function (k) { if (field(main, k)) l.push(k + ': ' + field(main, k)); });
@@ -285,6 +289,7 @@
     var d = document.createElement('div'); d.className = 'card' + (o.cancel ? ' cancelled' : o.done ? ' done' : '');
     var t = document.createElement('div'); t.className = 't'; t.textContent = 'Nr. ' + o.id + ' · ' + fmt(o.time);
     d.appendChild(t);
+    if (isDelivery(o.text)) { var lf = document.createElement('div'); lf.className = 'delivery'; lf.textContent = 'LIEFERUNG'; d.appendChild(lf); }
     if (o.cancel) {
       var x = document.createElement('div'); x.className = 'badge no';
       x.textContent = '✕ Storniert um ' + new Date(o.cancel.at).toLocaleTimeString('de-DE', { hour: '2-digit', minute: '2-digit' }) + ': ' + o.cancel.reason

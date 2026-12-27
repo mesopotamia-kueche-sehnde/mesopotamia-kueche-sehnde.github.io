@@ -401,6 +401,12 @@ input[aria-invalid="true"], select[aria-invalid="true"] { border-color: var(--da
 .cartlines li { display: flex; justify-content: space-between; gap: 12px; font-variant-numeric: tabular-nums; }
 .cartlines .empty { color: var(--muted); }
 .cart-total { display: flex; justify-content: space-between; font-size: 1.15rem; border-top: 1px solid var(--line); padding-top: 12px; font-variant-numeric: tabular-nums; }
+.cart-fee { display: flex; justify-content: space-between; border-top: 1px solid var(--line); padding: 10px 0; font-size: 14px; font-variant-numeric: tabular-nums; }
+.cart-fee[hidden], #delFields[hidden] { display: none; }
+#delFields { display: grid; gap: inherit; }
+.modes { display: flex; gap: 10px; flex-wrap: wrap; }
+.modes label { flex: 1 1 130px; display: flex; align-items: center; gap: 8px; min-height: 48px; padding: 8px 12px; border: 1px solid var(--line); border-radius: 8px; cursor: pointer; }
+.modes input { width: 20px; min-height: 20px; height: 20px; margin: 0; flex: none; }
 .check { display: flex; gap: 10px; align-items: flex-start; }
 .check input { width: 22px; min-height: 22px; height: 22px; flex: none; margin-top: 2px; }
 .check label { font-weight: 400; font-size: 14px; }
@@ -680,6 +686,8 @@ html[lang="zh"] body, html[lang="zh"] input, html[lang="zh"] select, html[lang="
           <h3 data-i18n="deliveryTitle">Lieferung</h3>
           <p class="small" data-i18n="deliveryText">Das Essen kommt zu Ihnen nach Hause. Liefergebühren richten sich nach dem Anbieter.</p>
           <div class="links">
+            <button type='button' class='btn btn-primary' id='btnDirectDelivery' data-go='shop' data-mode='delivery' style='display:none'><span data-i18n='directOrder'>Direkt bestellen</span><span class='arrow' aria-hidden='true'>→</span></button>
+            <p class='small' id='directDelInfo' hidden></p>
             <a class="btn btn-primary" id="lnkLieferando" href="#" target="_blank" rel="noopener noreferrer"><span>Lieferando</span><span class="arrow" aria-hidden="true">→</span></a>
             <a class="btn btn-primary" id="lnkUberEats" href="#" target="_blank" rel="noopener noreferrer" style="display:none"><span>Uber Eats</span><span class="arrow" aria-hidden="true">→</span></a>
             <a class="btn btn-primary" id="lnkWolt" href="#" target="_blank" rel="noopener noreferrer" style="display:none"><span>Wolt</span><span class="arrow" aria-hidden="true">→</span></a>
@@ -692,7 +700,7 @@ html[lang="zh"] body, html[lang="zh"] input, html[lang="zh"] select, html[lang="
           <h3 data-i18n="pickupTitle">Abholung</h3>
           <p class="small" data-i18n="pickupText">Online bestellen und im Restaurant abholen, Breite Straße 35.</p>
           <div class="links">
-            <button type='button' class='btn btn-primary' data-go='shop'><span data-i18n='directOrder'>Direkt bestellen</span><span class='arrow' aria-hidden='true'>→</span></button>
+            <button type='button' class='btn btn-primary' id='btnDirectPickup' data-go='shop' data-mode='pickup'><span data-i18n='directOrder'>Direkt bestellen</span><span class='arrow' aria-hidden='true'>→</span></button>
             <a class='btn btn-line' id='lnkLieferandoPickup' href="#" target="_blank" rel="noopener noreferrer"><span>Lieferando</span><span class="arrow" aria-hidden="true">→</span></a>
             <a class='btn btn-line' id='lnkUberEatsPickup' href="#" target="_blank" rel="noopener noreferrer" style="display:none"><span>Uber Eats</span><span class="arrow" aria-hidden="true">→</span></a>
             <a class='btn btn-line' id='lnkWoltPickup' href="#" target="_blank" rel="noopener noreferrer" style="display:none"><span>Wolt</span><span class="arrow" aria-hidden="true">→</span></a>
@@ -714,7 +722,7 @@ html[lang="zh"] body, html[lang="zh"] input, html[lang="zh"] select, html[lang="
   <section id='shop'>
     <div class='wrap'>
       <h2 data-i18n='shopTitle'>Direkt bestellen</h2>
-      <p class='sec-intro' data-i18n='shopIntro'>Wählen Sie Ihre Gerichte und holen Sie sie im Restaurant ab. Die Bestellung geht per WhatsApp an uns und gilt, sobald wir sie bestätigen. Bezahlt wird bei Abholung.</p>
+      <p class='sec-intro' id='shopIntro' data-i18n='shopIntro'>Wählen Sie Ihre Gerichte und holen Sie sie im Restaurant ab. Die Bestellung geht per WhatsApp an uns und gilt, sobald wir sie bestätigen. Bezahlt wird bei Abholung.</p>
       <p class='notice' id='shopStale' hidden></p>
       <p class='notice' id='menuExample' data-i18n='shopExample'>Beispielmenü: Gerichte und Preise werden durch die echte Speisekarte ersetzt.</p>
       <div class='shop'>
@@ -723,8 +731,16 @@ html[lang="zh"] body, html[lang="zh"] input, html[lang="zh"] select, html[lang="
           <h3 data-i18n='cartTitle'>Ihre Bestellung</h3>
           <ul class='cartlines' id='cartLines'></ul>
           <div class='err' id='eoCart' role='alert'></div>
+          <div class='cart-fee' id='feeRow' hidden><span id='feeLabel'></span><span id='feeValue'></span></div>
           <div class='cart-total'><span data-i18n='total'>Gesamt</span><strong id='cartTotal'>0,00 €</strong></div>
+          <p class='hint' id='delNote' hidden></p>
           <form id='orderForm' novalidate>
+            <div class='field' id='modeField' role='radiogroup' hidden>
+              <div class='modes'>
+                <label><input type='radio' name='mode' value='pickup' checked> <span data-i18n='pickupTitle'>Abholung</span></label>
+                <label><input type='radio' name='mode' value='delivery'> <span data-i18n='deliveryTitle'>Lieferung</span></label>
+              </div>
+            </div>
             <div class='field'>
               <label for='oName' data-i18n='fName'>Name</label>
               <input id='oName' name='name' type='text' autocomplete='name' required>
@@ -735,8 +751,24 @@ html[lang="zh"] body, html[lang="zh"] input, html[lang="zh"] select, html[lang="
               <input id='oPhone' name='tel' type='tel' inputmode='tel' autocomplete='tel' placeholder='+49 ...' required>
               <div class='err' id='eoPhone' role='alert'></div>
             </div>
+            <div id='delFields' hidden>
+              <div class='field'>
+                <label for='oStreet' id='lblStreet'></label>
+                <input id='oStreet' name='street' type='text' autocomplete='street-address' maxlength='80'>
+                <div class='err' id='eoStreet' role='alert'></div>
+              </div>
+              <div class='field'>
+                <label for='oPlace' id='lblPlace'></label>
+                <select id='oPlace' name='place'></select>
+                <div class='err' id='eoPlace' role='alert'></div>
+              </div>
+              <div class='field'>
+                <label for='oPay' id='lblPay'></label>
+                <select id='oPay' name='pay'></select>
+              </div>
+            </div>
             <div class='field'>
-              <label for='oTime' data-i18n='oTime'>Abholzeit (heute)</label>
+              <label for='oTime' id='lblTime' data-i18n='oTime'>Abholzeit (heute)</label>
               <select id='oTime' name='time' required></select>
               <div class='hint' id='slotNote'></div>
               <div class='err' id='eoTime' role='alert'></div>
@@ -746,7 +778,7 @@ html[lang="zh"] body, html[lang="zh"] input, html[lang="zh"] select, html[lang="
               <textarea id='oNotes' name='notes' maxlength='300'></textarea>
             </div>
             <div class='field'>
-              <div class='check'><input type='checkbox' id='oTerms'><label for='oTerms' data-i18n='oTerms'>Ich bestelle verbindlich zur Abholung. Wird die Bestellung nicht abgeholt, darf das Restaurant den Bestellwert verlangen.</label></div>
+              <div class='check'><input type='checkbox' id='oTerms'><label for='oTerms' id='lblTerms' data-i18n='oTerms'>Ich bestelle verbindlich zur Abholung. Wird die Bestellung nicht abgeholt, darf das Restaurant den Bestellwert verlangen.</label></div>
               <div class='err' id='eoTerms' role='alert'></div>
             </div>
             <button type='submit' class='btn btn-primary' data-i18n='oSubmit'>Bestellung prüfen</button>
@@ -1084,7 +1116,7 @@ html[lang="zh"] body, html[lang="zh"] input, html[lang="zh"] select, html[lang="
     <div class="lbox"><h3>4. Spracheinstellung und Speisekarte im Browser</h3>
     <p>Wenn Sie die Sprache wechseln, speichert Ihr Browser diese Auswahl lokal auf Ihrem Gerät (localStorage). Außerdem kann der Browser eine Kopie der Speisekarte lokal speichern, damit sie auch bei schlechter Verbindung angezeigt wird. Diese Informationen verlassen Ihr Gerät nicht und enthalten keine personenbezogenen Daten. Sie sind für den von Ihnen gewünschten Dienst erforderlich (§ 25 Abs. 2 Nr. 2 TDDDG).</p></div>
     <div class="lbox"><h3>5. Reservierung und Bestellung</h3>
-    <p>Die Formulare für Tischreservierung und Abholbestellung senden keine Daten an einen Server dieser Website. Ihre Angaben (Name, Telefonnummer, Datum, Uhrzeit, Personenzahl, bestellte Gerichte, Hinweise) werden im Browser zu einem Nachrichtentext zusammengestellt. Erst wenn Sie selbst auf „Per WhatsApp senden“ oder „Per SMS senden“ tippen, öffnet sich Ihre App, und Sie versenden die Nachricht an das Restaurant. Beim Tippen auf diese Schaltflächen wird derselbe Nachrichtentext zusätzlich an einen Druckdienst des Restaurants übermittelt (Google Apps Script, Google Ireland Limited, Gordon House, Barrow Street, Dublin 4, Irland), damit die Bestellung oder Reservierung in der Küche ausgedruckt werden kann. Die Daten werden dort in einer nicht öffentlichen Tabelle gespeichert und regelmäßig gelöscht. Wir verwenden die Angaben ausschließlich, um Ihre Reservierung bzw. Bestellung zu bearbeiten. Rechtsgrundlage ist Art. 6 Abs. 1 lit. b DSGVO. Bei Versand über WhatsApp gelten zusätzlich die Datenschutzbestimmungen von WhatsApp (WhatsApp Ireland Limited, Dublin, Irland), bei SMS die Ihres Mobilfunkanbieters.</p></div>
+    <p>Die Formulare für Tischreservierung und Bestellung (Abholung oder Lieferung) senden keine Daten an einen Server dieser Website. Ihre Angaben (Name, Telefonnummer, bei Lieferung die Lieferadresse, Datum, Uhrzeit, Personenzahl, bestellte Gerichte, Hinweise) werden im Browser zu einem Nachrichtentext zusammengestellt. Erst wenn Sie selbst auf „Per WhatsApp senden“ oder „Per SMS senden“ tippen, öffnet sich Ihre App, und Sie versenden die Nachricht an das Restaurant. Beim Tippen auf diese Schaltflächen wird derselbe Nachrichtentext zusätzlich an einen Druckdienst des Restaurants übermittelt (Google Apps Script, Google Ireland Limited, Gordon House, Barrow Street, Dublin 4, Irland), damit die Bestellung oder Reservierung in der Küche ausgedruckt werden kann. Die Daten werden dort in einer nicht öffentlichen Tabelle gespeichert und regelmäßig gelöscht. Wir verwenden die Angaben ausschließlich, um Ihre Reservierung bzw. Bestellung zu bearbeiten. Rechtsgrundlage ist Art. 6 Abs. 1 lit. b DSGVO. Bei Versand über WhatsApp gelten zusätzlich die Datenschutzbestimmungen von WhatsApp (WhatsApp Ireland Limited, Dublin, Irland), bei SMS die Ihres Mobilfunkanbieters.</p></div>
     <div class="lbox"><h3>6. Externe Links</h3>
     <p>Diese Website enthält Links zu externen Diensten, zum Beispiel Google Maps und Google-Bewertungen (Google Ireland Limited), WhatsApp (WhatsApp Ireland Limited), Lieferando (Just Eat Takeaway.com), Uber Eats (Uber), Wolt (Wolt Enterprises) sowie gegebenenfalls Social-Media-Profile wie Instagram oder Facebook (Meta Platforms Ireland Limited). Mit dem Anklicken eines Links verlassen Sie diese Website. Erst dann werden Daten (zum Beispiel Ihre IP-Adresse) an den jeweiligen Anbieter übertragen. Auf die dortige Datenverarbeitung haben wir keinen Einfluss; es gelten die Datenschutzerklärungen der Anbieter. Karten werden nicht eingebettet. Die Kartenskizze auf dieser Seite ist eine eigene Grafik. Die Links zu externen Seiten werden mit „noopener noreferrer“ geöffnet, sodass keine Referrer-Information an die Zielseite übergeben wird.</p></div>
     <div class="lbox"><h3>7. Kontaktaufnahme</h3>
@@ -1716,7 +1748,7 @@ html[lang="zh"] body, html[lang="zh"] input, html[lang="zh"] select, html[lang="
     menu: ["ID", "Category", "Meal_DE", "Meal_EN", "Meal_TR", "Meal_AR", "Meal_ZH", "Price", "Small_Portion", "Midday_Discount", "Happy_Hour", "Direct_Order_Discount", "Daily_Special", "Season", "Valid_From", "Valid_Until", "Dietary", "Allergen_Codes", "Zutaten_Allergene_DE", "Ingredients_Allergens_EN", "Ingredients_Allergens_TR", "Ingredients_Allergens_AR", "Ingredients_Allergens_ZH", "Portion_Size", "Prep_Note", "Prep_Note_TR", "Prep_Note_AR", "Prep_Note_ZH", "Photo_Filename", "Available"],
     categories: ['Sort_Order', 'Category', 'Active', 'Category_EN', 'Category_TR', 'Category_AR', 'Category_ZH'],
     allergens: ['Code', 'German Name', 'English Name', 'Turkish Name', 'Arabic Name', 'Chinese Name'],
-    settings: ["Midday_Percent", "Midday_Hours", "Midday_Days", "Direct_Order_Percent", "Small_Direct_Percent", "Direct_Order_Scope", "Allow_Stacking", "Round_Step", "Happy_Hour_Percent", "Happy_Hour_Hours", "Happy_Hour_Days", "Hours_Mon", "Hours_Tue", "Hours_Wed", "Hours_Thu", "Hours_Fri", "Hours_Sat", "Hours_Sun", "Special_Hours", "Announcement_Banner", "GitHub_Images_Base_URL", "Show_Lieferando", "Show_UberEats", "Show_Direct_Order", "Show_Wolt", "Wolt_Link"]
+    settings: ["Midday_Percent", "Midday_Hours", "Midday_Days", "Direct_Order_Percent", "Small_Direct_Percent", "Direct_Order_Scope", "Allow_Stacking", "Round_Step", "Happy_Hour_Percent", "Happy_Hour_Hours", "Happy_Hour_Days", "Hours_Mon", "Hours_Tue", "Hours_Wed", "Hours_Thu", "Hours_Fri", "Hours_Sat", "Hours_Sun", "Special_Hours", "Announcement_Banner", "GitHub_Images_Base_URL", "Show_Lieferando", "Show_UberEats", "Show_Direct_Order", "Show_Wolt", "Wolt_Link", "Show_Direct_Delivery", "Delivery_Km", "Delivery_Places", "Delivery_Min_Order", "Delivery_Fee", "Delivery_Free_From", "Delivery_Hours", "Delivery_Minutes", "Delivery_Pay_Cash", "Delivery_Pay_Card"]
   };
   function nk(k) { return String(k).toLowerCase().replace(/[^a-z0-9]/g, ''); }
   function canonObj(o, list) {
@@ -1871,12 +1903,112 @@ html[lang="zh"] body, html[lang="zh"] input, html[lang="zh"] select, html[lang="
   function pickupTime() { var s = $('oTime'); if (s && s.value) return s.value; var n = new Date(); return pad2(n.getHours()) + ':' + pad2(n.getMinutes()); }
   /* isOff(): Sheet switch set to no / off */
   function isOff(v) { return ['no', 'nein', 'off', 'false', '0', 'hide'].indexOf(String(v).trim().toLowerCase()) >= 0; }
+  /* ---------------- OWN DELIVERY (Sheet: Show_Direct_Delivery and Delivery_...) ---------------- */
+  /* orderMode: 'pickup' or 'delivery'. The guest's address is not sent to any map service:       */
+  /* the distance comes from the list Delivery_Places, e.g. "31319 Rethmar = 2.5; 31319 Ilten = 4.5". */
+  var orderMode = 'pickup';
+  var D = {
+    de: { street: 'Straße und Hausnummer', place: 'Ort', pay: 'Zahlung bei Lieferung', cash: 'Bar', card: 'Karte', choose: 'Bitte wählen', time: 'Lieferzeit (heute)', fee: 'Liefergebühr', free: 'kostenlos', min: 'Mindestbestellwert {x}', miss: 'Noch {x} bis zum Mindestbestellwert.', from: 'Ab {x} liefern wir kostenlos.', dur: 'ca. {x} Min.', address: 'Adresse', payK: 'Zahlung',
+      eStreet: 'Bitte geben Sie Straße und Hausnummer ein.', ePlace: 'Bitte wählen Sie Ihren Ort. Ist er nicht in der Liste, liefern wir dort leider nicht.', eMin: 'Für eine Lieferung fehlen noch {x} bis zum Mindestbestellwert.', eLate: 'Bitte wählen Sie eine spätere Lieferzeit.', noSlot: 'Heute sind keine Lieferzeiten mehr frei. Bitte rufen Sie uns an.', terms: 'Ich bestelle verbindlich zur Lieferung. Wird die Bestellung nicht angenommen, darf das Restaurant den Bestellwert verlangen.', intro: 'Wählen Sie Ihre Gerichte. Sie holen sie im Restaurant ab, oder wir liefern sie zu Ihnen. Die Bestellung geht per WhatsApp an uns und gilt, sobald wir sie bestätigen. Bezahlt wird bei Abholung oder Lieferung.', introD: 'Wählen Sie Ihre Gerichte, wir liefern sie zu Ihnen. Die Bestellung geht per WhatsApp an uns und gilt, sobald wir sie bestätigen. Bezahlt wird bei Lieferung.' },
+    en: { street: 'Street and house number', place: 'Town', pay: 'Payment on delivery', cash: 'Cash', card: 'Card', choose: 'Please choose', time: 'Delivery time (today)', fee: 'Delivery fee', free: 'free', min: 'Minimum order {x}', miss: '{x} more to reach the minimum order.', from: 'Free delivery from {x}.', dur: 'about {x} min', address: 'Address', payK: 'Payment',
+      eStreet: 'Please enter your street and house number.', ePlace: 'Please choose your town. If it is not in the list, we cannot deliver there.', eMin: 'You need {x} more to reach the minimum order for delivery.', eLate: 'Please choose a later delivery time.', noSlot: 'No delivery times are left today. Please call us.', terms: 'I am placing a binding order for delivery. If the order is not accepted at the door, the restaurant may charge the order value.', intro: 'Choose your dishes. Collect them at the restaurant or have them delivered by us. The order reaches us by WhatsApp and counts once we confirm it. You pay on pickup or delivery.', introD: 'Choose your dishes and we deliver them to you. The order reaches us by WhatsApp and counts once we confirm it. You pay on delivery.' },
+    tr: { street: 'Sokak ve kapı numarası', place: 'Yer', pay: 'Teslimatta ödeme', cash: 'Nakit', card: 'Kart', choose: 'Lütfen seçin', time: 'Teslimat saati (bugün)', fee: 'Teslimat ücreti', free: 'ücretsiz', min: 'Minimum sipariş {x}', miss: 'Minimum siparişe {x} kaldı.', from: '{x} ve üzeri siparişlerde teslimat ücretsiz.', dur: 'yaklaşık {x} dk.', address: 'Adres', payK: 'Ödeme',
+      eStreet: 'Lütfen sokak ve kapı numarasını girin.', ePlace: 'Lütfen yerinizi seçin. Listede yoksa oraya teslimat yapamıyoruz.', eMin: 'Teslimat için minimum siparişe {x} kaldı.', eLate: 'Lütfen daha geç bir teslimat saati seçin.', noSlot: 'Bugün için boş teslimat saati kalmadı. Lütfen bizi arayın.', terms: 'Eve teslimat için bağlayıcı sipariş veriyorum. Sipariş kapıda kabul edilmezse restoran sipariş bedelini talep edebilir.', intro: 'Yemeklerinizi seçin. Restorandan alın veya biz size getirelim. Sipariş WhatsApp ile bize ulaşır ve biz onayladığımızda geçerli olur. Ödeme teslim alırken yapılır.', introD: 'Yemeklerinizi seçin, biz size getirelim. Sipariş WhatsApp ile bize ulaşır ve biz onayladığımızda geçerli olur. Ödeme teslimatta yapılır.' },
+    ar: { street: 'الشارع ورقم المنزل', place: 'البلدة', pay: 'الدفع عند التوصيل', cash: 'نقدًا', card: 'بطاقة', choose: 'يرجى الاختيار', time: 'وقت التوصيل (اليوم)', fee: 'رسوم التوصيل', free: 'مجاني', min: 'الحد الأدنى للطلب {x}', miss: 'يتبقى {x} للوصول إلى الحد الأدنى للطلب.', from: 'التوصيل مجاني ابتداءً من {x}.', dur: 'حوالي {x} دقيقة', address: 'العنوان', payK: 'الدفع',
+      eStreet: 'يرجى إدخال الشارع ورقم المنزل.', ePlace: 'يرجى اختيار بلدتك. إذا لم تكن في القائمة فلا يمكننا التوصيل إليها.', eMin: 'يتبقى {x} للوصول إلى الحد الأدنى لطلب التوصيل.', eLate: 'يرجى اختيار وقت توصيل لاحق.', noSlot: 'لا توجد أوقات توصيل متاحة اليوم. يرجى الاتصال بنا.', terms: 'أطلب بشكل ملزم للتوصيل. إذا لم يُستلم الطلب عند الباب فيحق للمطعم المطالبة بقيمته.', intro: 'اختر أطباقك. استلمها من المطعم أو نوصلها إليك. يصلنا الطلب عبر واتساب ويُعتبر مؤكدًا عندما نؤكده. الدفع عند الاستلام أو التوصيل.', introD: 'اختر أطباقك ونوصلها إليك. يصلنا الطلب عبر واتساب ويُعتبر مؤكدًا عندما نؤكده. الدفع عند التوصيل.' },
+    zh: { street: '街道和门牌号', place: '地点', pay: '送达时付款方式', cash: '现金', card: '刷卡', choose: '请选择', time: '送达时间（今天）', fee: '配送费', free: '免费', min: '最低订餐金额 {x}', miss: '距最低订餐金额还差 {x}。', from: '满 {x} 免配送费。', dur: '约 {x} 分钟', address: '地址', payK: '付款',
+      eStreet: '请输入街道和门牌号。', ePlace: '请选择您所在的地点。如不在列表中，我们无法配送。', eMin: '外送订单距最低金额还差 {x}。', eLate: '请选择更晚的送达时间。', noSlot: '今天已无可选送达时间，请致电我们。', terms: '我确认下单并要求外送。如送达时拒收，餐厅可收取订单金额。', intro: '选择菜品，可到餐厅自取，也可由我们送餐。订单通过 WhatsApp 发送给我们，经我们确认后生效，取餐或送达时付款。', introD: '选择菜品，由我们送到您家。订单通过 WhatsApp 发送给我们，经我们确认后生效，送达时付款。' }
+  };
+  function dt(k, x) { return (D[lang] || D.en)[k].replace('{x}', x === undefined ? '' : x); }
+  function isDel() { return orderMode === 'delivery'; }
+  /* delPlaces(): places within Delivery_Km, nearest first */
+  function delPlaces() {
+    var km = num(DATA.settings.Delivery_Km), out = [];
+    String(DATA.settings.Delivery_Places || '').split(/[;\n]+/).forEach(function (x) {
+      var m = /^\s*(.+?)\s*=\s*(\d+(?:[.,]\d+)?)\s*(?:km)?\s*$/i.exec(x);
+      if (m && num(m[2]) <= km) out.push({ name: m[1], km: num(m[2]) });
+    });
+    return out.sort(function (a, b) { return a.km - b.km; });
+  }
+  /* delPays(): ways to pay at the door */
+  function delPays() {
+    var S = DATA.settings, out = [];
+    if (isYes(S.Delivery_Pay_Cash)) out.push('cash');
+    if (isYes(S.Delivery_Pay_Card)) out.push('card');
+    return out;
+  }
+  function pickupOn() { return !isOff(DATA.settings.Show_Direct_Order || 'yes'); }
+  /* deliveryOn(): needs the switch, at least one place in range and one way to pay */
+  function deliveryOn() { return isYes(DATA.settings.Show_Direct_Delivery) && delPlaces().length > 0 && delPays().length > 0; }
+  /* delFee(): Delivery_Fee, free from Delivery_Free_From (0 or empty fee = always free, empty amount = never free) */
+  function delFee(sum) {
+    var f = num(DATA.settings.Delivery_Fee) || 0, from = num(DATA.settings.Delivery_Free_From) || 0;
+    return f > 0 && !(from > 0 && sum >= from) ? f : 0;
+  }
+  function delLead() { var m = String(DATA.settings.Delivery_Minutes || '').match(/\d+/g); return m ? Number(m[m.length - 1]) : 50; }
+  /* orderSlots(): today's times. Pickup: 15 min after opening until 15 min before closing, 30 min ahead. */
+  /* Delivery: inside Delivery_Hours and the opening hours, as far ahead as Delivery_Minutes says.       */
+  function orderSlots() {
+    var n = new Date(), now = n.getHours() * 60 + n.getMinutes(), out = [], open = hoursOn(todayIso());
+    if (!isDel()) {
+      open.forEach(function (p) { for (var m = Math.ceil(p[0] / 15) * 15 + 15; m <= p[1] - 15; m += 15) if (m >= now + 30) out.push(m); });
+      return out;
+    }
+    var win = [], re = /(\d{1,2})[:.](\d{2})\s*[-–]\s*(\d{1,2})[:.](\d{2})/g, h = String(DATA.settings.Delivery_Hours || ''), x;
+    while ((x = re.exec(h))) win.push([x[1] * 60 + +x[2], x[3] * 60 + +x[4]]);
+    open.forEach(function (p) {
+      (win.length ? win : [p]).forEach(function (w) {
+        var a = Math.max(p[0] + 30, w[0]), b = Math.min(p[1], w[1]);
+        for (var m = Math.ceil(a / 15) * 15; m <= b; m += 15) if (m >= now + delLead() && out.indexOf(m) < 0) out.push(m);
+      });
+    });
+    return out.sort(function (a, b) { return a - b; });
+  }
+  /* directDisc(): does the direct-order discount count? Direct_Order_Scope: takeout = pickup only, delivery, both, off */
+  function directDisc() {
+    var sc = String(DATA.settings.Direct_Order_Scope || 'off').toLowerCase();
+    return sc === 'both' || sc === (isDel() ? 'delivery' : 'takeout');
+  }
+  /* applyMode(): shows or hides the delivery parts and sets the texts for pickup or delivery */
+  function applyMode() {
+    var p = pickupOn(), d = deliveryOn(), t = T[lang];
+    if (isDel() && !d) orderMode = 'pickup';
+    if (!isDel() && !p && d) orderMode = 'delivery';
+    var del = isDel(), S = DATA.settings;
+    $('btnDirectPickup').style.display = p ? '' : 'none';
+    $('btnDirectDelivery').style.display = d ? '' : 'none';
+    var min = num(S.Delivery_Min_Order) || 0, fee = num(S.Delivery_Fee) || 0, from = num(S.Delivery_Free_From) || 0, mins = String(S.Delivery_Minutes || '').trim();
+    var pays = delPays().map(function (k) { return dt(k); }).join(' / '), info = [];
+    if (min > 0) info.push(dt('min', money(min)));
+    info.push(dt('fee') + ': ' + (fee > 0 ? money(fee) : dt('free')));
+    if (mins) info.push(dt('dur', mins));
+    info.push(pays);
+    $('directDelInfo').textContent = info.join(' · ') + (fee > 0 && from > 0 ? '. ' + dt('from', money(from)) : '');
+    $('directDelInfo').hidden = !d;
+    $('modeField').hidden = !(p && d);
+    var rad = document.querySelectorAll('#modeField input');
+    for (var i = 0; i < rad.length; i++) rad[i].checked = rad[i].value === orderMode;
+    $('shopIntro').textContent = d ? dt(p ? 'intro' : 'introD') : t.shopIntro;
+    $('delFields').hidden = !del;
+    $('lblTime').textContent = del ? dt('time') : t.oTime;
+    $('lblTerms').textContent = del ? dt('terms') : t.oTerms;
+    $('lblStreet').textContent = dt('street'); $('lblPlace').textContent = dt('place'); $('lblPay').textContent = dt('pay');
+    var fill = function (id, list, first) {
+      var sel = $(id), cur = sel.value; sel.innerHTML = '';
+      if (first) list = [['', first]].concat(list);
+      list.forEach(function (x) { var o = document.createElement('option'); o.value = x[0]; o.textContent = x[1]; sel.appendChild(o); });
+      if (list.some(function (x) { return x[0] === cur; })) sel.value = cur;
+    };
+    fill('oPlace', delPlaces().map(function (x) { return [x.name, x.name]; }), dt('choose'));
+    fill('oPay', delPays().map(function (k) { return [k, dt(k)]; }));
+  }
+  function setMode(m) { orderMode = m; applyMode(); buildOrderTimes(); buildMenuViews(); renderCart(); }
+
   /* pricing(): PRICE RULES = midday discount, happy hour, direct-order discount, stacking, rounding */
   /* Midday and happy hour are both time offers: if both fit, the higher one counts.             */
   function pricing(it, hhmm) {
     var S = DATA.settings, base = it.price;
-    var scope = String(S.Direct_Order_Scope || 'off').toLowerCase();
-    var d = (it.direct && (scope === 'takeout' || scope === 'both')) ? num(it.isSmall ? S.Small_Direct_Percent : S.Direct_Order_Percent) : 0;
+    var d = (it.direct && directDisc()) ? num(it.isSmall ? S.Small_Direct_Percent : S.Direct_Order_Percent) : 0;
     var m = (it.midday && dayAllowed(S.Midday_Days, new Date().getDay()) && inWindow(S.Midday_Hours, hhmm)) ? num(S.Midday_Percent) : 0;
     var h = (it.happy && dayAllowed(S.Happy_Hour_Days || 'Mon-Sun', new Date().getDay()) && inWindow(S.Happy_Hour_Hours, hhmm)) ? num(S.Happy_Hour_Percent) : 0;
     var offer = 'midday';
@@ -1928,13 +2060,13 @@ html[lang="zh"] body, html[lang="zh"] input, html[lang="zh"] select, html[lang="
     var S = DATA.settings, out = [];
     if (it.midday && num(S.Midday_Percent) > 0) out.push('-' + num(S.Midday_Percent) + '% ' + u('midday') + ' (' + S.Midday_Days + ' ' + S.Midday_Hours + ')');
     if (it.happy && num(S.Happy_Hour_Percent) > 0) out.push('-' + num(S.Happy_Hour_Percent) + '% ' + u('happy') + ' (' + (S.Happy_Hour_Days || 'Mon-Sun') + ' ' + S.Happy_Hour_Hours + ')');
-    var scope = String(S.Direct_Order_Scope || '').toLowerCase();
-    if (it.direct && !isOff(S.Show_Direct_Order || 'yes') && num(S.Direct_Order_Percent) > 0 && (scope === 'takeout' || scope === 'both')) out.push('-' + num(S.Direct_Order_Percent) + '% ' + u('direct'));
+    if (it.direct && (pickupOn() || deliveryOn()) && num(S.Direct_Order_Percent) > 0 && directDisc()) out.push('-' + num(S.Direct_Order_Percent) + '% ' + u('direct'));
     return out;
   }
 
   /* buildMenuViews(): DRAWS everything from the Sheet: order list, dish cards, legend, banner */
   function buildMenuViews() {
+    applyMode();
     var model = shopModel(), t = U[lang] ? lang : 'en';
     /* order list */
     var hhmm = pickupTime(), html = '';
@@ -2006,18 +2138,20 @@ html[lang="zh"] body, html[lang="zh"] input, html[lang="zh"] select, html[lang="
     $('bannerText').textContent = bn; $('banner').hidden = !bn || !$('legal').hidden || !$('privacy').hidden || !$('story').hidden;
 
     /* ORDER OPTIONS: each one is switched in the Sheet (tab Settings, yes/no): */
-    /* Show_Lieferando, Show_UberEats, Show_Wolt, Show_Direct_Order.            */
+    /* Show_Lieferando, Show_UberEats, Show_Wolt, Show_Direct_Order (pickup),   */
+    /* Show_Direct_Delivery (own delivery).                                     */
     /* Wolt also needs the address of the restaurant's Wolt page in Wolt_Link.  */
     /* A card without any option disappears by itself, and so does the whole order section. */
     var S = DATA.settings;
-    var hideL = isOff(S.Show_Lieferando || 'yes'), hideU = isOff(S.Show_UberEats || 'no'), hideD = isOff(S.Show_Direct_Order || 'yes');
+    var hideL = isOff(S.Show_Lieferando || 'yes'), hideU = isOff(S.Show_UberEats || 'no'), hideP = !pickupOn(), hideE = !deliveryOn(), hideD = hideP && hideE;
     $('lnkLieferando').style.display = $('lnkLieferandoPickup').style.display = hideL ? 'none' : '';
     var woltUrl = String(S.Wolt_Link || '').trim();
     var hideW = isOff(S.Show_Wolt || 'no') || !/^https:\/\/(www\.)?wolt\.com\/\S+$/i.test(woltUrl);
     $('lnkWolt').href = $('lnkWoltPickup').href = hideW ? '#' : woltUrl;
     $('lnkWolt').style.display = $('lnkWoltPickup').style.display = hideW ? 'none' : '';
     $('lnkUberEats').style.display = $('lnkUberEatsPickup').style.display = hideU ? 'none' : '';
-    $('lnkLieferando').closest('.card').style.display = hideL && hideU && hideW ? 'none' : '';
+    $('lnkLieferando').closest('.card').style.display = hideL && hideU && hideW && hideE ? 'none' : '';
+    $('btnDirectPickup').closest('.card').style.display = hideL && hideU && hideW && hideP ? 'none' : '';
     document.body.classList.toggle('no-direct', hideD);
     document.body.classList.toggle('no-order', hideL && hideU && hideW && hideD);
     var oi = document.querySelector('#order .sec-intro');
@@ -2038,7 +2172,11 @@ html[lang="zh"] body, html[lang="zh"] input, html[lang="zh"] select, html[lang="
     return out;
   }
   /* cartTotal(): sum of the cart */
-  function cartTotal() { return Math.round(cartItems().reduce(function (s, x) { return s + x.it.price * x.q; }, 0) * 100) / 100; }
+  function goodsTotal() { return Math.round(cartItems().reduce(function (s, x) { return s + x.it.price * x.q; }, 0) * 100) / 100; }
+  function cartFee() { var g = goodsTotal(); return isDel() && g > 0 ? delFee(g) : 0; }
+  function cartTotal() { return Math.round((goodsTotal() + cartFee()) * 100) / 100; }
+  /* minMissing(): amount still missing for the minimum order (delivery only) */
+  function minMissing() { return isDel() ? Math.max(0, Math.round(((num(DATA.settings.Delivery_Min_Order) || 0) - goodsTotal()) * 100) / 100) : 0; }
 
   /* renderCart(): redraws the cart box and the total */
   function renderCart() {
@@ -2056,28 +2194,30 @@ html[lang="zh"] body, html[lang="zh"] input, html[lang="zh"] select, html[lang="
       li.appendChild(a); li.appendChild(b); ul.appendChild(li);
     });
     $('cartTotal').textContent = money(cartTotal());
+    var g = goodsTotal(), fee = cartFee(), from = num(DATA.settings.Delivery_Free_From) || 0, note = [];
+    $('feeRow').hidden = !isDel() || !g;
+    $('feeLabel').textContent = dt('fee'); $('feeValue').textContent = fee ? money(fee) : dt('free');
+    if (isDel() && g) {
+      if (minMissing()) note.push(dt('miss', money(minMissing())));
+      if (fee && from > 0) note.push(dt('from', money(from)));
+    }
+    $('delNote').textContent = note.join(' '); $('delNote').hidden = !note.length;
   }
 
-    /* buildOrderTimes(): pickup times every 15 min, at least 30 min from now */
+    /* buildOrderTimes(): fills the time list (every 15 min), see orderSlots() */
     function buildOrderTimes() {
     var sel = $('oTime'), cur = sel.value;
     sel.innerHTML = '';
     var ph = document.createElement('option'); ph.value = ''; ph.textContent = T[lang].pickTime; sel.appendChild(ph);
-    var n = new Date(), min = n.getHours() * 60 + n.getMinutes() + 30, count = 0;
-    var open = hoursOn(todayIso()); /* pickup from 15 min after opening until 15 min before closing */
-    open.forEach(function (p) {
-      for (var m = Math.ceil(p[0] / 15) * 15 + 15; m <= p[1] - 15; m += 15) {
-        if (m < min) continue;
-        var v = minText(m), o = document.createElement('option'); o.value = v; o.textContent = v; sel.appendChild(o); count++;
-      }
-    });
-    if (cur) sel.value = cur;
-    $('slotNote').textContent = count ? '' : (open.length ? T[lang].eoNoSlot : u('closedToday'));
+    var open = hoursOn(todayIso()), slots = orderSlots(), count = slots.length;
+    slots.forEach(function (m) { var v = minText(m), o = document.createElement('option'); o.value = v; o.textContent = v; sel.appendChild(o); });
+    sel.value = cur && slots.map(minText).indexOf(cur) >= 0 ? cur : '';
+    $('slotNote').textContent = count ? '' : (open.length ? (isDel() ? dt('noSlot') : T[lang].eoNoSlot) : u('closedToday'));
   }
 
   /* clearOrderErrors() / failO(): remove / show form error messages */
   function clearOrderErrors() {
-    ['Name', 'Phone', 'Time', 'Terms', 'Cart'].forEach(function (k) {
+    ['Name', 'Phone', 'Street', 'Place', 'Time', 'Terms', 'Cart'].forEach(function (k) {
       $('eo' + k).textContent = '';
       var f = $('o' + k); if (f) f.removeAttribute('aria-invalid');
     });
@@ -2095,23 +2235,25 @@ html[lang="zh"] body, html[lang="zh"] input, html[lang="zh"] select, html[lang="
   function orderText(o) {
     /* The restaurant reads German, so the order text is always German. */
     var lines = [
-      'BESTELLUNG zur Abholung, Nr. ' + o.id,
+      'BESTELLUNG zur ' + (o.del ? 'Lieferung' : 'Abholung') + ', Nr. ' + o.id,
       'Eingegangen: ' + o.created,
       'Kunde: ' + o.name,
       'Telefon: ' + o.phone,
-      'Abholung: heute um ' + o.time + ' Uhr',
-      '----------'
+      (o.del ? 'Lieferung' : 'Abholung') + ': heute um ' + o.time + ' Uhr'
     ];
+    if (o.del) lines.push('Adresse: ' + o.del.street + ', ' + o.del.place);
+    lines.push('----------');
     o.items.forEach(function (x) {
       var l = x.it.pr && x.it.pr.kind ? ' [' + discLabel(x.it.pr, 'de') + ', Normalpreis ' + money(x.it.base) + ']' : '';
       lines.push(x.q + ' x ' + sizeName(x.it.ref, 'de').replace(', kleine Portion', ', KLEINE PORTION') + ' (' + x.it.id + ') je ' + money(x.it.price) + l + ' = ' + money(x.it.price * x.q));
     });
     lines.push('----------');
+    if (o.del) lines.push('Liefergebühr: ' + (o.del.fee ? money(o.del.fee) : 'kostenlos'));
     lines.push('Gesamt: ' + money(o.total));
-    lines.push('Zahlung: bei Abholung');
+    lines.push('Zahlung: ' + (o.del ? (o.del.pay === 'card' ? 'mit Karte' : 'bar') + ' bei Lieferung' : 'bei Abholung'));
     if (o.notes) lines.push('Hinweis: ' + o.notes);
-    lines.push('Der Kunde hat zugestimmt: verbindliche Bestellung, bei Nichtabholung kann der Bestellwert berechnet werden.');
-    lines.push('Bitte mit Bestätigung und Abholzeit antworten.');
+    lines.push('Der Kunde hat zugestimmt: verbindliche Bestellung, bei ' + (o.del ? 'Nichtannahme' : 'Nichtabholung') + ' kann der Bestellwert berechnet werden.');
+    lines.push('Bitte mit Bestätigung und ' + (o.del ? 'Lieferzeit' : 'Abholzeit') + ' antworten.');
     return lines.join('\n');
   }
 
@@ -2119,9 +2261,12 @@ html[lang="zh"] body, html[lang="zh"] input, html[lang="zh"] select, html[lang="
   function renderOrderSummary() {
     var o = lastOrder, t = T[lang], dl = $('osList');
     dl.innerHTML = '';
-    var rows = [[t.osNr, o.id], [t.kName, o.name], [t.kPhone, o.phone], [t.oTime, o.time]];
+    var rows = [[t.osNr, o.id], [t.kName, o.name], [t.kPhone, o.phone], [o.del ? dt('time') : t.oTime, o.time]];
+    if (o.del) rows.push([dt('address'), o.del.street + ', ' + o.del.place]);
     o.items.forEach(function (x) { rows.push([x.q + ' ×', sizeName(x.it.ref, lang) + ' · ' + money(x.it.price * x.q)]); });
+    if (o.del) rows.push([dt('fee'), o.del.fee ? money(o.del.fee) : dt('free')]);
     rows.push([t.total, money(o.total)]);
+    if (o.del) rows.push([dt('payK'), dt(o.del.pay)]);
     if (o.notes) rows.push([t.kNotes, o.notes]);
     rows.forEach(function (r) {
       var dt = document.createElement('dt'); dt.textContent = r[0];
@@ -2141,6 +2286,14 @@ html[lang="zh"] body, html[lang="zh"] input, html[lang="zh"] select, html[lang="
   /* ================================================================== */
   loadSheet();
   $('oTime').addEventListener('change', function () { buildMenuViews(); renderCart(); });
+  /* pickup or delivery: chosen in the form or with the button in the order section */
+  $('modeField').addEventListener('change', function (ev) { clearOrderErrors(); setMode(ev.target.value); });
+  ['btnDirectPickup', 'btnDirectDelivery'].forEach(function (id) {
+    $(id).addEventListener('click', function () {
+      if (!$('orderSummary').hidden) { $('orderSummary').hidden = true; $('orderForm').hidden = false; }
+      clearOrderErrors(); setMode(this.getAttribute('data-mode'));
+    });
+  });
   /* portion dropdown: price and + / - then belong to the chosen size */
   $('menuList').addEventListener('change', function (ev) {
     var s = ev.target.closest('select[data-size]');
@@ -2166,13 +2319,19 @@ html[lang="zh"] body, html[lang="zh"] input, html[lang="zh"] select, html[lang="
     var t = T[lang], ok = true;
     var name = $('oName').value.trim(), phone = $('oPhone').value.trim(), time = $('oTime').value;
     if (!cartItems().length) { failO('Cart', t.eoCart); ok = false; }
+    else if (minMissing()) { failO('Cart', dt('eMin', money(minMissing()))); ok = false; }
     if (name.length < 2) { failO('Name', t.eName); ok = false; }
     if (phone.replace(/\D/g, '').length < 6) { failO('Phone', t.ePhone); ok = false; }
+    var street = $('oStreet').value.trim(), place = $('oPlace').value;
+    if (isDel()) {
+      if (street.length < 4 || !/\d/.test(street)) { failO('Street', dt('eStreet')); ok = false; }
+      if (!place) { failO('Place', dt('ePlace')); ok = false; }
+    }
     if (!time) { failO('Time', t.eTime); ok = false; }
     else {
-      var p = time.split(':'), n = new Date();
-      if (Number(p[0]) * 60 + Number(p[1]) < n.getHours() * 60 + n.getMinutes() + 20) { failO('Time', t.eoLate); ok = false; }
-      else if (!hoursOn(todayIso()).some(function (x) { var q = Number(p[0]) * 60 + Number(p[1]); return q >= x[0] && q <= x[1]; })) { failO('Time', u('closedToday')); ok = false; }
+      var p = time.split(':'), n = new Date(), q = Number(p[0]) * 60 + Number(p[1]);
+      if (!hoursOn(todayIso()).some(function (x) { return q >= x[0] && q <= x[1]; })) { failO('Time', u('closedToday')); ok = false; }
+      else if (q < n.getHours() * 60 + n.getMinutes() + (isDel() ? delLead() - 10 : 20)) { failO('Time', isDel() ? dt('eLate') : t.eoLate); ok = false; }
     }
     if (!$('oTerms').checked) { failO('Terms', t.eoTerms); ok = false; }
     if (!ok) {
@@ -2185,7 +2344,8 @@ html[lang="zh"] body, html[lang="zh"] input, html[lang="zh"] select, html[lang="
       id: newOrderId(),
       created: pad2(d.getDate()) + '.' + pad2(d.getMonth() + 1) + '.' + d.getFullYear() + ', ' + pad2(d.getHours()) + ':' + pad2(d.getMinutes()) + ' Uhr',
       name: name, phone: phone, time: time, notes: $('oNotes').value.trim(),
-      items: cartItems(), total: cartTotal()
+      items: cartItems(), total: cartTotal(),
+      del: isDel() ? { street: street, place: place, pay: $('oPay').value, fee: cartFee() } : null
     };
     renderOrderSummary();
     $('orderForm').hidden = true;
