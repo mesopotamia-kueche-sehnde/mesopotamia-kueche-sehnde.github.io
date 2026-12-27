@@ -390,27 +390,58 @@ input[aria-invalid="true"], select[aria-invalid="true"] { border-color: var(--da
 
 /* ================================================================== */
 /* CSS 11  DIRECT ORDER                                               */
-/* Dish rows with + / - buttons, cart box, total.                     */
+/* View switch, category buttons, + / - buttons, cart box, total.     */
 /* ================================================================== */
 /* direct order */
 .notice { background: color-mix(in srgb, var(--accent) 22%, transparent); border: 1px solid var(--accent); border-radius: 8px; padding: 10px 14px; font-size: 14px; margin-bottom: 20px; }
 .shop { display: grid; gap: 24px; grid-template-columns: 1fr; align-items: start; }
-@media (min-width: 900px) { .shop { grid-template-columns: 1.3fr 1fr; } .cart { position: sticky; top: 130px; } }
+@media (min-width: 900px) { .shop { grid-template-columns: 1.5fr 1fr; } .shop .dishes { grid-template-columns: 1fr; } .cart { position: sticky; top: 130px; max-height: calc(100vh - 150px); overflow-y: auto; } }
+/* view "in the restaurant": full width, no order box */
+.shop.dine { grid-template-columns: 1fr; }
+@media (min-width: 900px) { .shop.dine .dishes { grid-template-columns: 1fr 1fr; } }
+.shop.dine .cart { display: none; }
+/* switch: in the restaurant / pickup / delivery */
+.views { display: flex; width: 100%; max-width: 560px; gap: 4px; padding: 4px; margin: 6px 0 14px; background: var(--surface); border: 1px solid var(--line); border-radius: 12px; }
+.views[hidden] { display: none; }
+.views button { flex: 1 1 0; min-width: 0; min-height: 46px; padding: 6px 8px; border: 0; border-radius: 9px; background: transparent; color: var(--fg); font: 600 15px var(--font-body); cursor: pointer; }
+.views button:hover { background: var(--bg); }
+.views button[aria-pressed="true"] { background: var(--main-btn); color: #fff; }
+/* jump buttons per category: one row to swipe on phones */
+.cats { display: flex; gap: 8px; margin-bottom: 24px; overflow-x: auto; scrollbar-width: none; }
+.cats::-webkit-scrollbar { display: none; }
+@media (min-width: 760px) { .cats { flex-wrap: wrap; } }
+.cats button { flex: none; min-height: 40px; padding: 0 14px; border-radius: 999px; border: 1px solid var(--line); background: var(--surface); color: var(--fg); font: 600 14px var(--font-body); cursor: pointer; }
+.cats button:hover { border-color: var(--second-btn); }
+.menu-cat, .cart { scroll-margin-top: 124px; }
+/* order row at the bottom of a dish card */
+.dish-order { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 10px; margin-top: auto; }
+.dish-order .item-size { margin-top: 0; }
+.dish-order .stepper { margin-inline-start: auto; }
+.dish-price s { color: var(--muted); font-weight: 400; }
+/* phones: button to the order box while the list is on screen */
+#cartGo { position: fixed; z-index: 29; left: 16px; right: 16px; bottom: calc(78px + env(safe-area-inset-bottom, 0px)); min-height: 50px; padding: 0 18px; display: flex; justify-content: space-between; align-items: center; border: 0; border-radius: 12px; background: var(--main-btn); color: #fff; font: 600 16px var(--font-body); box-shadow: 0 6px 20px rgba(0,0,0,.28); cursor: pointer; }
+#cartGo[hidden] { display: none; }
+@media (min-width: 900px) { #cartGo { display: none; } }
 #menuList { min-width: 0; }
 .menu-cat { display: flex; flex-direction: column; gap: 8px; margin-bottom: 22px; }
 .menu-cat h3 { font-size: 1.4rem; margin-bottom: 4px; }
-.item { display: grid; grid-template-columns: 1fr auto auto; gap: 12px; align-items: center; background: var(--surface); border: 1px solid var(--line); border-radius: 10px; padding: 12px 14px; }
-.item-info { min-width: 0; }
-.item-name { font-weight: 600; }
 .hours-special { margin-top: 6px; font-weight: 600; color: var(--fg); background: color-mix(in srgb, var(--accent) 22%, transparent); border-radius: 6px; padding: 4px 8px; }
 .item-size { display: block; margin-top: 8px; font-size: 14px; }
 .item-size select { display: block; margin-top: 4px; min-height: 44px; max-width: 100%; padding: 6px 4px 6px 8px; font: inherit; font-size: 16px; border: 1px solid var(--line); border-radius: 8px; background: var(--bg); color: var(--fg); }
-.item-price { font-weight: 600; font-variant-numeric: tabular-nums; }
 .stepper { display: inline-flex; align-items: center; gap: 4px; }
 .stepper button { width: 40px; height: 40px; border-radius: 8px; border: 1px solid var(--line); background: var(--bg); color: var(--fg); font: 600 20px var(--font-body); cursor: pointer; }
 .stepper span { min-width: 24px; text-align: center; font-weight: 600; font-variant-numeric: tabular-nums; }
-@media (max-width: 460px) { .item { grid-template-columns: 1fr auto; } .item-price { grid-column: 1; } .stepper { grid-row: 1 / span 2; grid-column: 2; } }
 .cart { background: var(--surface); border: 1px solid var(--line); border-radius: 12px; padding: 18px; display: flex; flex-direction: column; gap: 14px; min-width: 0; }
+.cart-head { display: flex; align-items: center; flex-wrap: wrap; gap: 10px 12px; margin: -18px -18px 0; padding: 14px 18px; border-radius: 11px 11px 0 0; background: var(--main-btn); color: #fff; }
+@media (min-width: 900px) { .cart-head { position: sticky; top: -18px; z-index: 6; } }
+.cart-ico { display: grid; place-items: center; color: var(--accent); }
+.cart-ico[hidden], #cartSwitch[hidden] { display: none; }
+.cart-what { flex: 1 1 120px; min-width: 0; }
+.cart-what h3 { margin: 0; font-size: 1.35rem; line-height: 1.2; }
+.cart-what span { font-size: 14px; opacity: .88; }
+#cartSwitch { min-height: 44px; padding: 6px 12px; border-radius: 8px; border: 1px solid rgba(255,255,255,.5); background: transparent; color: #fff; font: 600 14px var(--font-body); cursor: pointer; }
+#cartSwitch:hover { background: rgba(255,255,255,.12); }
+.cart h4 { margin: 0; font-size: 1rem; }
 .cart form { border: 0; padding: 0; background: transparent; }
 .cartlines { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 6px; }
 .cartlines li { display: flex; justify-content: space-between; gap: 12px; font-variant-numeric: tabular-nums; }
@@ -424,9 +455,6 @@ input[aria-invalid="true"], select[aria-invalid="true"] { border-color: var(--da
 #streetList[hidden] { display: none; }
 #streetList li { padding: 12px 10px; min-height: 44px; border-radius: 6px; cursor: pointer; }
 #streetList li[aria-selected="true"], #streetList li:hover { background: var(--bg); }
-.modes { display: flex; gap: 10px; flex-wrap: wrap; }
-.modes label { flex: 1 1 130px; display: flex; align-items: center; gap: 8px; min-height: 48px; padding: 8px 12px; border: 1px solid var(--line); border-radius: 8px; cursor: pointer; }
-.modes input { width: 20px; min-height: 20px; height: 20px; margin: 0; flex: none; }
 .check { display: flex; gap: 10px; align-items: flex-start; }
 .check input { width: 22px; min-height: 22px; height: 22px; flex: none; margin-top: 2px; }
 .check label { font-weight: 400; font-size: 14px; }
@@ -497,7 +525,7 @@ footer a { color: var(--hero-fg); }
 html[dir="rtl"] .dish-ph { padding: 12px 12px 12px 0; }
 .dish-img { width: 100%; height: auto; display: block; border-radius: 10px; } /* whole photo, never cropped */
 /* order options switched off in the Sheet */
-.no-direct #shop, .no-direct [data-go="shop"], .no-order #order, .no-order [data-go="order"] { display: none !important; }
+.no-order #order, .no-order [data-go="order"] { display: none !important; }
 .dish-ph:focus-visible { outline: 3px solid var(--accent); outline-offset: -3px; border-radius: 12px; }
 #photoBox { border: 0; padding: 0; margin: auto; background: transparent; max-width: 96vw; max-height: 94vh; color: #fff; text-align: center; }
 #photoBox::backdrop { background: rgba(6, 14, 22, .88); }
@@ -516,7 +544,6 @@ html[lang="ar"] .dish-head h4 { font-family: var(--font-ar); font-weight: 600; }
 .chip { display: inline-block; min-width: 22px; text-align: center; font-weight: 700; font-size: 13px; padding: 1px 6px; border-radius: 6px; background: var(--hero); color: var(--hero-fg); }
 .allerg-legend { margin-top: 28px; background: var(--surface); border: 1px solid var(--line); border-radius: 12px; padding: 18px 20px; }
 .legend { list-style: none; padding: 0; margin: 10px 0; display: grid; gap: 6px 18px; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); }
-.item s { color: var(--muted); font-weight: 400; }
 .disc { color: var(--danger); font-weight: 600; }
 .codes { font-weight: 700; }
 html[lang="zh"] body, html[lang="zh"] input, html[lang="zh"] select, html[lang="zh"] textarea, html[lang="zh"] button { font-family: var(--font-body), "PingFang SC", "Microsoft YaHei", "Noto Sans SC", sans-serif; }
@@ -593,7 +620,6 @@ html[lang="zh"] body, html[lang="zh"] input, html[lang="zh"] select, html[lang="
     <nav class="nav view-main" aria-label="Navigation">
       <button type="button" data-go="top" data-i18n="nHome" aria-current="true">Start</button>
       <button type="button" data-go="order" data-i18n="nOrder">Bestellen</button>
-      <button type='button' data-go='shop' data-i18n='nShop'>Direkt bestellen</button>
       <button type="button" data-go="menu" data-i18n="nMenu">Speisekarte</button>
       <button type="button" data-go="about" data-i18n="nAbout">Über uns</button>
       <button type='button' data-story='1' data-i18n='nStory'>Unsere Küche</button>
@@ -707,7 +733,7 @@ html[lang="zh"] body, html[lang="zh"] input, html[lang="zh"] select, html[lang="
           <h3 data-i18n="deliveryTitle">Lieferung</h3>
           <p class="small" data-i18n="deliveryText">Das Essen kommt zu Ihnen nach Hause. Liefergebühren richten sich nach dem Anbieter.</p>
           <div class="links">
-            <button type='button' class='btn btn-primary' id='btnDirectDelivery' data-go='shop' data-mode='delivery' style='display:none'><span data-i18n='directOrder'>Direkt bestellen</span><span class='arrow' aria-hidden='true'>→</span></button>
+            <button type='button' class='btn btn-primary' id='btnDirectDelivery' data-go='menu' data-mode='delivery' style='display:none'><span data-i18n='directOrder'>Direkt bestellen</span><span class='arrow' aria-hidden='true'>→</span></button>
             <p class='small' id='directDelInfo' hidden></p>
             <a class="btn btn-line" id="lnkLieferando" href="#" target="_blank" rel="noopener noreferrer"><span>Lieferando</span><span class="arrow" aria-hidden="true">→</span></a>
             <a class="btn btn-line" id="lnkUberEats" href="#" target="_blank" rel="noopener noreferrer" style="display:none"><span>Uber Eats</span><span class="arrow" aria-hidden="true">→</span></a>
@@ -721,7 +747,7 @@ html[lang="zh"] body, html[lang="zh"] input, html[lang="zh"] select, html[lang="
           <h3 data-i18n="pickupTitle">Abholung</h3>
           <p class="small" data-i18n="pickupText">Online bestellen und im Restaurant abholen, Breite Straße 35.</p>
           <div class="links">
-            <button type='button' class='btn btn-primary' id='btnDirectPickup' data-go='shop' data-mode='pickup'><span data-i18n='directOrder'>Direkt bestellen</span><span class='arrow' aria-hidden='true'>→</span></button>
+            <button type='button' class='btn btn-primary' id='btnDirectPickup' data-go='menu' data-mode='pickup'><span data-i18n='directOrder'>Direkt bestellen</span><span class='arrow' aria-hidden='true'>→</span></button>
             <a class='btn btn-line' id='lnkLieferandoPickup' href="#" target="_blank" rel="noopener noreferrer"><span>Lieferando</span><span class="arrow" aria-hidden="true">→</span></a>
             <a class='btn btn-line' id='lnkUberEatsPickup' href="#" target="_blank" rel="noopener noreferrer" style="display:none"><span>Uber Eats</span><span class="arrow" aria-hidden="true">→</span></a>
             <a class='btn btn-line' id='lnkWoltPickup' href="#" target="_blank" rel="noopener noreferrer" style="display:none"><span>Wolt</span><span class="arrow" aria-hidden="true">→</span></a>
@@ -734,22 +760,38 @@ html[lang="zh"] body, html[lang="zh"] input, html[lang="zh"] select, html[lang="
 
 
   <!-- ================================================================== -->
-  <!-- SECTION DIRECT ORDER  (id=shop)                                    -->
-  <!-- menuList  = dish rows with + / - (filled by script from the Sheet) -->
+  <!-- SECTION MENU + DIRECT ORDER  (id=menu)                             -->
+  <!-- ONE menu, three views (menuViews): in the restaurant / pickup /    -->
+  <!-- delivery. Only pickup and delivery show + / - and the order box.   -->
+  <!-- menuCats  = jump buttons per category                              -->
+  <!-- menuList  = dish cards (filled by script from the Sheet)           -->
   <!-- cartLines = cart,  orderForm = name, phone, pickup time, terms     -->
   <!-- orderSummary = review screen with WhatsApp / SMS / copy buttons    -->
+  <!-- allergLegend = A-N explanation, menuStale = "not live" notice      -->
   <!-- Prices and discounts are calculated in the script, block 3.5/3.6.  -->
   <!-- ================================================================== -->
-  <section id='shop'>
+  <section id='menu'>
     <div class='wrap'>
-      <h2 data-i18n='shopTitle'>Direkt bestellen</h2>
-      <p class='sec-intro' id='shopIntro' data-i18n='shopIntro'>Wählen Sie Ihre Gerichte und holen Sie sie im Restaurant ab. Die Bestellung geht per WhatsApp an uns und gilt, sobald wir sie bestätigen. Bezahlt wird bei Abholung.</p>
-      <p class='notice' id='shopStale' hidden></p>
-      <p class='notice' id='menuExample' data-i18n='shopExample'>Beispielmenü: Gerichte und Preise werden durch die echte Speisekarte ersetzt.</p>
-      <div class='shop'>
+      <h2 data-i18n='menuTitle'>Speisekarte</h2>
+      <div class='views' id='menuViews' role='group' hidden>
+        <button type='button' data-view='dine'></button>
+        <button type='button' data-view='pickup'></button>
+        <button type='button' data-view='delivery'></button>
+      </div>
+      <p class='sec-intro' id='menuIntro' aria-live='polite'></p>
+      <p class='notice' id='menuStale' hidden></p>
+      <div class='cats' id='menuCats' role='group'></div>
+      <div class='shop' id='shop'>
         <div id='menuList'></div>
         <div class='cart'>
-          <h3 data-i18n='cartTitle'>Ihre Bestellung</h3>
+          <!-- header: shows clearly whether this order is for pickup or delivery, with a button to change it -->
+          <div class='cart-head' id='cartHead'>
+            <span class='cart-ico' id='icoPickup' aria-hidden='true'><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 8h14l-1 12H6L5 8Z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/></svg></span>
+            <span class='cart-ico' id='icoDelivery' aria-hidden='true' hidden><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="6" cy="17" r="3"/><circle cx="18" cy="17" r="3"/><path d="M9 17h6M6 14l3-7h4M13 7l3 10M16 7h3"/></svg></span>
+            <div class='cart-what'><h3 id='cartMode' aria-live='polite'></h3><span id='cartSub'></span></div>
+            <button type='button' id='cartSwitch'></button>
+          </div>
+          <h4 data-i18n='cartTitle'>Ihre Bestellung</h4>
           <ul class='cartlines' id='cartLines'></ul>
           <div class='err' id='eoCart' role='alert'></div>
           <div class='cart-fee' id='feeRow' hidden><span id='feeLabel'></span><span id='feeValue'></span></div>
@@ -757,12 +799,6 @@ html[lang="zh"] body, html[lang="zh"] input, html[lang="zh"] select, html[lang="
           <p class='hint' id='delNote' hidden></p>
           <form id='orderForm' novalidate>
             <p class='notice' id='farNote' role='status' tabindex='-1' hidden></p>
-            <div class='field' id='modeField' role='radiogroup' hidden>
-              <div class='modes'>
-                <label><input type='radio' name='mode' value='pickup' checked> <span data-i18n='pickupTitle'>Abholung</span></label>
-                <label><input type='radio' name='mode' value='delivery'> <span data-i18n='deliveryTitle'>Lieferung</span></label>
-              </div>
-            </div>
             <div class='field'>
               <label for='oName' data-i18n='fName'>Name</label>
               <input id='oName' name='name' type='text' autocomplete='name' required>
@@ -819,25 +855,9 @@ html[lang="zh"] body, html[lang="zh"] input, html[lang="zh"] select, html[lang="
           </div>
         </div>
       </div>
+      <div class='allerg-legend' id='allergLegend'></div>
     </div>
-  </section>
-
-
-
-  <!-- ================================================================== -->
-  <!-- SECTION MENU  (id=menu)                                            -->
-  <!-- Empty on purpose: the script fills menuDetail (dish cards)         -->
-  <!-- and allergLegend (A-N explanation) from the Google Sheet.          -->
-  <!-- menuStale shows the "menu not live" notice if needed.              -->
-  <!-- ================================================================== -->
-  <section id="menu">
-    <div class="wrap">
-      <h2 data-i18n="menuTitle">Speisekarte</h2>
-      <p class="sec-intro" id="menuIntro"></p>
-      <p class="notice" id="menuStale" hidden></p>
-      <div id="menuDetail"></div>
-      <div class="allerg-legend" id="allergLegend"></div>
-    </div>
+    <button type='button' id='cartGo' hidden></button>
   </section>
 
 
@@ -1563,7 +1583,22 @@ html[lang="zh"] body, html[lang="zh"] input, html[lang="zh"] select, html[lang="
     var el = $(id);
     if (!el) return;
     if (id === "top") window.scrollTo({ top: 0, behavior: "smooth" });
-    else el.scrollIntoView({ behavior: "smooth", block: "start" });
+    else { el.scrollIntoView({ behavior: "smooth", block: "start" }); settle(el, [1200, 2000]); }
+  }
+  /* jump(): straight to a place in the long menu. settle(): photos that load on the way change the page height, */
+  /* so the position is corrected afterwards, unless the guest has already moved on                             */
+  function jump(el) { el.scrollIntoView({ behavior: "instant", block: "start" }); settle(el, [150, 500, 1100]); }
+  var moved = 0;
+  ["wheel", "touchstart", "keydown", "pointerdown"].forEach(function (e) { window.addEventListener(e, function () { moved++; }, { passive: true }); });
+  function settle(el, times) {
+    var m = moved;
+    times.forEach(function (t) {
+      setTimeout(function () {
+        if (m !== moved || el.offsetParent === null) return;
+        var off = el.getBoundingClientRect().top - (parseFloat(getComputedStyle(el).scrollMarginTop) || 0);
+        if (Math.abs(off) > 6) window.scrollBy({ top: off, behavior: "instant" });
+      }, t);
+    });
   }
 
 
@@ -1632,11 +1667,11 @@ html[lang="zh"] body, html[lang="zh"] input, html[lang="zh"] select, html[lang="
     zh: ['周日', '周一', '周二', '周三', '周四', '周五', '周六']
   };
   var U = {
-    de: { closed: 'geschlossen', closedToday: 'Heute haben wir geschlossen. Eine Online-Bestellung ist nicht möglich.', closedDay: 'An diesem Tag haben wir geschlossen. Bitte wählen Sie ein anderes Datum.', everyDay: 'Täglich', stale: "Hinweis: Die Speisekarte konnte nicht live geladen werden (Stand {date}). Preise und Angebote können abweichen. Bitte rufen Sie uns im Zweifel an.", ingr: 'Zutaten', happy: 'Happy Hour', smallP: 'Kleine Portion', smallO: 'Klein', normalP: 'Normal', portion: 'Portion', allerg: 'Allergene', legendTitle: 'Allergene und Kennzeichnung', legendNote: 'Bei Allergien oder Unverträglichkeiten sprechen Sie uns bitte vor der Bestellung an.', menuIntro: 'Alle Preise in Euro. Allergene sind mit Buchstaben gekennzeichnet, die Erklärung steht unten.', vegan: 'Vegan', vegetarisch: 'Vegetarisch', daily: 'Tagesgericht', only: 'Nur ', midday: 'Mittagsrabatt', direct: 'Direktbestellung', instead: 'statt', pickupPrice: 'Preis bei Abholung', noMenu: 'Die Speisekarte kann gerade nicht geladen werden. Bitte rufen Sie uns an.', unavailToday: 'Heute nicht verfügbar', season: { christmas: 'Weihnachten', easter: 'Ostern', ramadan: 'Ramadan', summer: 'Sommer', winter: 'Winter', spring: 'Frühling', autumn: 'Herbst' } },
-    en: { closed: 'closed', closedToday: 'We are closed today, so online orders are not possible.', closedDay: 'We are closed on this day. Please choose another date.', everyDay: 'Daily', stale: "Note: The menu could not be loaded live (as of {date}). Prices and offers may differ. If in doubt, please call us.", ingr: 'Ingredients', happy: 'Happy Hour', smallP: 'Small portion', smallO: 'Small', normalP: 'Regular', portion: 'Portion', allerg: 'Allergens', legendTitle: 'Allergens and labelling', legendNote: 'If you have allergies or intolerances, please tell us before you order.', menuIntro: 'All prices in euros. Allergens are marked with letters, explained below.', vegan: 'Vegan', vegetarisch: 'Vegetarian', daily: 'Dish of the day', only: 'Only ', midday: 'Lunch discount', direct: 'Direct order', instead: 'instead of', pickupPrice: 'Pickup price', noMenu: 'The menu cannot be loaded right now. Please call us.', unavailToday: 'Not available today', season: { christmas: 'Christmas', easter: 'Easter', ramadan: 'Ramadan', summer: 'Summer', winter: 'Winter', spring: 'Spring', autumn: 'Autumn' } },
-    tr: { closed: 'kapalı', closedToday: 'Bugün kapalıyız, online sipariş verilemez.', closedDay: 'Bu gün kapalıyız. Lütfen başka bir tarih seçin.', everyDay: 'Her gün', stale: "Not: Menü canlı yüklenemedi (durum: {date}). Fiyatlar ve teklifler farklı olabilir. Şüphe halinde lütfen bizi arayın.", ingr: 'İçindekiler', happy: 'Happy Hour', smallP: 'Küçük porsiyon', smallO: 'Küçük', normalP: 'Normal', portion: 'Porsiyon', allerg: 'Alerjenler', legendTitle: 'Alerjenler ve işaretler', legendNote: 'Alerjiniz veya intoleransınız varsa lütfen sipariş vermeden önce bize söyleyin.', menuIntro: 'Tüm fiyatlar euro cinsindendir. Alerjenler harflerle gösterilir, açıklaması aşağıdadır.', vegan: 'Vegan', vegetarisch: 'Vejetaryen', daily: 'Günün yemeği', only: 'Sadece ', midday: 'Öğle indirimi', direct: 'Doğrudan sipariş', instead: 'yerine', pickupPrice: 'Gel-al fiyatı', noMenu: 'Menü şu anda yüklenemiyor. Lütfen bizi arayın.', unavailToday: 'Bugün mevcut değil', season: { christmas: 'Noel', easter: 'Paskalya', ramadan: 'Ramazan', summer: 'Yaz', winter: 'Kış', spring: 'İlkbahar', autumn: 'Sonbahar' } },
-    ar: { closed: 'مغلق', closedToday: 'نحن مغلقون اليوم، ولا يمكن الطلب عبر الإنترنت.', closedDay: 'نحن مغلقون في هذا اليوم. يرجى اختيار تاريخ آخر.', everyDay: 'يوميًا', stale: "ملاحظة: تعذّر تحميل القائمة مباشرة (آخر تحديث: {date}). قد تختلف الأسعار والعروض. عند الشك يرجى الاتصال بنا.", ingr: 'المكونات', happy: 'Happy Hour', smallP: 'حصة صغيرة', smallO: 'صغيرة', normalP: 'عادي', portion: 'الحصة', allerg: 'مسببات الحساسية', legendTitle: 'مسببات الحساسية والرموز', legendNote: 'إذا كانت لديك حساسية أو عدم تحمل، يرجى إخبارنا قبل الطلب.', menuIntro: 'جميع الأسعار باليورو. مسببات الحساسية مشار إليها بحروف، وشرحها في الأسفل.', vegan: 'نباتي صرف', vegetarisch: 'نباتي', daily: 'طبق اليوم', only: 'فقط ', midday: 'خصم الغداء', direct: 'الطلب المباشر', instead: 'بدلاً من', pickupPrice: 'سعر الاستلام', noMenu: 'تعذّر تحميل القائمة حالياً. يرجى الاتصال بنا.', unavailToday: 'غير متوفر اليوم', season: { christmas: 'عيد الميلاد', easter: 'عيد الفصح', ramadan: 'رمضان', summer: 'الصيف', winter: 'الشتاء', spring: 'الربيع', autumn: 'الخريف' } },
-    zh: { closed: '休息', closedToday: '今天休息，无法在线订餐。', closedDay: '当天休息，请选择其他日期。', everyDay: '每天', stale: "提示：菜单无法实时加载（更新于 {date}），价格和优惠可能有出入，如有疑问请致电我们。", ingr: '配料', happy: 'Happy Hour', smallP: '小份', smallO: '小份', normalP: '标准份', portion: '分量', allerg: '过敏原', legendTitle: '过敏原说明', legendNote: '如有过敏或不耐受，请在点餐前告知我们。', menuIntro: '价格均以欧元计。过敏原以字母标注，说明见下方。', vegan: '纯素', vegetarisch: '素食', daily: '今日特选', only: '仅限', midday: '午市优惠', direct: '直接下单', instead: '原价', pickupPrice: '自取价', noMenu: '暂时无法加载菜单，请致电我们。', unavailToday: '今日不供应', season: { christmas: '圣诞节', easter: '复活节', ramadan: '斋月', summer: '夏季', winter: '冬季', spring: '春季', autumn: '秋季' } }
+    de: { toDelivery: 'Zu Lieferung wechseln', toPickup: 'Zu Abholung wechseln', viewDine: 'Im Restaurant', viewLabel: 'Preise und Bestellung für', catLabel: 'Kategorien', closed: 'geschlossen', closedToday: 'Heute haben wir geschlossen. Eine Online-Bestellung ist nicht möglich.', closedDay: 'An diesem Tag haben wir geschlossen. Bitte wählen Sie ein anderes Datum.', everyDay: 'Täglich', stale: "Hinweis: Die Speisekarte konnte nicht live geladen werden (Stand {date}). Preise und Angebote können abweichen. Bitte rufen Sie uns im Zweifel an.", ingr: 'Zutaten', happy: 'Happy Hour', smallP: 'Kleine Portion', smallO: 'Klein', normalP: 'Normal', portion: 'Portion', allerg: 'Allergene', legendTitle: 'Allergene und Kennzeichnung', legendNote: 'Bei Allergien oder Unverträglichkeiten sprechen Sie uns bitte vor der Bestellung an.', menuIntro: 'Alle Preise in Euro. Allergene sind mit Buchstaben gekennzeichnet, die Erklärung steht unten.', vegan: 'Vegan', vegetarisch: 'Vegetarisch', daily: 'Tagesgericht', only: 'Nur ', midday: 'Mittagsrabatt', direct: 'Direktbestellung', instead: 'statt', pickupPrice: 'Preis bei Abholung', noMenu: 'Die Speisekarte kann gerade nicht geladen werden. Bitte rufen Sie uns an.', unavailToday: 'Heute nicht verfügbar', season: { christmas: 'Weihnachten', easter: 'Ostern', ramadan: 'Ramadan', summer: 'Sommer', winter: 'Winter', spring: 'Frühling', autumn: 'Herbst' } },
+    en: { toDelivery: 'Switch to delivery', toPickup: 'Switch to pickup', viewDine: 'Dine in', viewLabel: 'Prices and ordering for', catLabel: 'Categories', closed: 'closed', closedToday: 'We are closed today, so online orders are not possible.', closedDay: 'We are closed on this day. Please choose another date.', everyDay: 'Daily', stale: "Note: The menu could not be loaded live (as of {date}). Prices and offers may differ. If in doubt, please call us.", ingr: 'Ingredients', happy: 'Happy Hour', smallP: 'Small portion', smallO: 'Small', normalP: 'Regular', portion: 'Portion', allerg: 'Allergens', legendTitle: 'Allergens and labelling', legendNote: 'If you have allergies or intolerances, please tell us before you order.', menuIntro: 'All prices in euros. Allergens are marked with letters, explained below.', vegan: 'Vegan', vegetarisch: 'Vegetarian', daily: 'Dish of the day', only: 'Only ', midday: 'Lunch discount', direct: 'Direct order', instead: 'instead of', pickupPrice: 'Pickup price', noMenu: 'The menu cannot be loaded right now. Please call us.', unavailToday: 'Not available today', season: { christmas: 'Christmas', easter: 'Easter', ramadan: 'Ramadan', summer: 'Summer', winter: 'Winter', spring: 'Spring', autumn: 'Autumn' } },
+    tr: { toDelivery: 'Eve teslimata geç', toPickup: 'Gel-al seçeneğine geç', viewDine: 'Restoranda', viewLabel: 'Fiyat ve sipariş türü', catLabel: 'Kategoriler', closed: 'kapalı', closedToday: 'Bugün kapalıyız, online sipariş verilemez.', closedDay: 'Bu gün kapalıyız. Lütfen başka bir tarih seçin.', everyDay: 'Her gün', stale: "Not: Menü canlı yüklenemedi (durum: {date}). Fiyatlar ve teklifler farklı olabilir. Şüphe halinde lütfen bizi arayın.", ingr: 'İçindekiler', happy: 'Happy Hour', smallP: 'Küçük porsiyon', smallO: 'Küçük', normalP: 'Normal', portion: 'Porsiyon', allerg: 'Alerjenler', legendTitle: 'Alerjenler ve işaretler', legendNote: 'Alerjiniz veya intoleransınız varsa lütfen sipariş vermeden önce bize söyleyin.', menuIntro: 'Tüm fiyatlar euro cinsindendir. Alerjenler harflerle gösterilir, açıklaması aşağıdadır.', vegan: 'Vegan', vegetarisch: 'Vejetaryen', daily: 'Günün yemeği', only: 'Sadece ', midday: 'Öğle indirimi', direct: 'Doğrudan sipariş', instead: 'yerine', pickupPrice: 'Gel-al fiyatı', noMenu: 'Menü şu anda yüklenemiyor. Lütfen bizi arayın.', unavailToday: 'Bugün mevcut değil', season: { christmas: 'Noel', easter: 'Paskalya', ramadan: 'Ramazan', summer: 'Yaz', winter: 'Kış', spring: 'İlkbahar', autumn: 'Sonbahar' } },
+    ar: { toDelivery: 'التبديل إلى التوصيل', toPickup: 'التبديل إلى الاستلام', viewDine: 'في المطعم', viewLabel: 'الأسعار والطلب حسب', catLabel: 'الفئات', closed: 'مغلق', closedToday: 'نحن مغلقون اليوم، ولا يمكن الطلب عبر الإنترنت.', closedDay: 'نحن مغلقون في هذا اليوم. يرجى اختيار تاريخ آخر.', everyDay: 'يوميًا', stale: "ملاحظة: تعذّر تحميل القائمة مباشرة (آخر تحديث: {date}). قد تختلف الأسعار والعروض. عند الشك يرجى الاتصال بنا.", ingr: 'المكونات', happy: 'Happy Hour', smallP: 'حصة صغيرة', smallO: 'صغيرة', normalP: 'عادي', portion: 'الحصة', allerg: 'مسببات الحساسية', legendTitle: 'مسببات الحساسية والرموز', legendNote: 'إذا كانت لديك حساسية أو عدم تحمل، يرجى إخبارنا قبل الطلب.', menuIntro: 'جميع الأسعار باليورو. مسببات الحساسية مشار إليها بحروف، وشرحها في الأسفل.', vegan: 'نباتي صرف', vegetarisch: 'نباتي', daily: 'طبق اليوم', only: 'فقط ', midday: 'خصم الغداء', direct: 'الطلب المباشر', instead: 'بدلاً من', pickupPrice: 'سعر الاستلام', noMenu: 'تعذّر تحميل القائمة حالياً. يرجى الاتصال بنا.', unavailToday: 'غير متوفر اليوم', season: { christmas: 'عيد الميلاد', easter: 'عيد الفصح', ramadan: 'رمضان', summer: 'الصيف', winter: 'الشتاء', spring: 'الربيع', autumn: 'الخريف' } },
+    zh: { toDelivery: '改为外送', toPickup: '改为自取', viewDine: '堂食', viewLabel: '价格与点餐方式', catLabel: '分类', closed: '休息', closedToday: '今天休息，无法在线订餐。', closedDay: '当天休息，请选择其他日期。', everyDay: '每天', stale: "提示：菜单无法实时加载（更新于 {date}），价格和优惠可能有出入，如有疑问请致电我们。", ingr: '配料', happy: 'Happy Hour', smallP: '小份', smallO: '小份', normalP: '标准份', portion: '分量', allerg: '过敏原', legendTitle: '过敏原说明', legendNote: '如有过敏或不耐受，请在点餐前告知我们。', menuIntro: '价格均以欧元计。过敏原以字母标注，说明见下方。', vegan: '纯素', vegetarisch: '素食', daily: '今日特选', only: '仅限', midday: '午市优惠', direct: '直接下单', instead: '原价', pickupPrice: '自取价', noMenu: '暂时无法加载菜单，请致电我们。', unavailToday: '今日不供应', season: { christmas: '圣诞节', easter: '复活节', ramadan: '斋月', summer: '夏季', winter: '冬季', spring: '春季', autumn: '秋季' } }
   };
   /* u(k): UI text of the menu part in the current language */
   function u(k) { return (U[lang] && U[lang][k] !== undefined) ? U[lang][k] : U.en[k]; }
@@ -1930,6 +1965,8 @@ html[lang="zh"] body, html[lang="zh"] input, html[lang="zh"] select, html[lang="
   /* orderMode: 'pickup' or 'delivery'. The guest's address is not sent to any map service:       */
   /* the distance comes from the list Delivery_Places, e.g. "31319 Rethmar = 2.5; 31319 Ilten = 4.5". */
   var orderMode = 'pickup';
+  /* dineIn: the menu shows restaurant prices without ordering. false = pickup or delivery view */
+  var dineIn = true;
   var D = {
     de: { other: "Anderer Ort (weiter weg)", far: "Leider liefern wir nur bis {x} km.", farP: "{p} liegt weiter weg.", farUp: "Sie können Ihre Bestellung aber gerne bei uns abholen: Breite Straße 35, Sehnde. Wir haben für Sie auf Abholung umgestellt.", farCall: "Bitte rufen Sie uns an.", street: 'Straße und Hausnummer', place: 'Ort', pay: 'Zahlung bei Lieferung', cash: 'Bar', card: 'Karte', choose: 'Bitte wählen', time: 'Lieferzeit (heute)', fee: 'Liefergebühr', free: 'kostenlos', min: 'Mindestbestellwert {x}', miss: 'Noch {x} bis zum Mindestbestellwert.', from: 'Ab {x} liefern wir kostenlos.', dur: 'ca. {x} Min.', address: 'Adresse', payK: 'Zahlung',
       eStreet: 'Bitte geben Sie Straße und Hausnummer ein, z. B. Musterweg 5.', ePlace: 'Bitte wählen Sie Ihren Ort.', eMin: 'Für eine Lieferung fehlen noch {x} bis zum Mindestbestellwert.', eLate: 'Bitte wählen Sie eine spätere Lieferzeit.', noSlot: 'Heute sind keine Lieferzeiten mehr frei. Bitte rufen Sie uns an.', terms: 'Ich bestelle verbindlich zur Lieferung. Wird die Bestellung nicht angenommen, darf das Restaurant den Bestellwert verlangen.', intro: 'Wählen Sie Ihre Gerichte. Sie holen sie im Restaurant ab, oder wir liefern sie zu Ihnen. Die Bestellung geht per WhatsApp an uns und gilt, sobald wir sie bestätigen. Bezahlt wird bei Abholung oder Lieferung.', introD: 'Wählen Sie Ihre Gerichte, wir liefern sie zu Ihnen. Die Bestellung geht per WhatsApp an uns und gilt, sobald wir sie bestätigen. Bezahlt wird bei Lieferung.' },
@@ -2008,10 +2045,23 @@ html[lang="zh"] body, html[lang="zh"] input, html[lang="zh"] select, html[lang="
     info.push(pays);
     $('directDelInfo').textContent = info.join(' · ') + (fee > 0 && from > 0 ? '. ' + dt('from', money(from)) : '');
     $('directDelInfo').hidden = !d;
-    $('modeField').hidden = !(p && d);
-    var rad = document.querySelectorAll('#modeField input');
-    for (var i = 0; i < rad.length; i++) rad[i].checked = rad[i].value === orderMode;
-    $('shopIntro').textContent = d ? dt(p ? 'intro' : 'introD') : t.shopIntro;
+    $('icoPickup').hidden = del; $('icoDelivery').hidden = !del;
+    $('cartMode').textContent = del ? t.deliveryTitle : t.pickupTitle;
+    $('cartSub').textContent = del ? (mins ? dt('dur', mins) : '') : 'Breite Straße 35, Sehnde';
+    $('cartSwitch').textContent = u(del ? 'toPickup' : 'toDelivery'); $('cartSwitch').hidden = !(p && d);
+    /* view switch: only the ways to order that are on in the Sheet */
+    if (!p && !d) dineIn = true;
+    $('menuViews').hidden = !p && !d;
+    $('menuViews').setAttribute('aria-label', u('viewLabel'));
+    var vb = $('menuViews').children, view = dineIn ? 'dine' : orderMode;
+    for (var k = 0; k < vb.length; k++) {
+      var vk = vb[k].getAttribute('data-view');
+      vb[k].textContent = vk === 'dine' ? u('viewDine') : vk === 'pickup' ? t.pickupTitle : t.deliveryTitle;
+      vb[k].hidden = (vk === 'pickup' && !p) || (vk === 'delivery' && !d);
+      vb[k].setAttribute('aria-pressed', vk === view ? 'true' : 'false');
+    }
+    $('shop').className = dineIn ? 'shop dine' : 'shop';
+    $('menuIntro').textContent = dineIn ? u('menuIntro') : del ? dt('introD') + ' ' + $('directDelInfo').textContent : t.shopIntro;
     $('delFields').hidden = !del;
     $('lblTime').textContent = del ? dt('time') : t.oTime;
     $('lblTerms').textContent = del ? dt('terms') : t.oTerms;
@@ -2044,7 +2094,9 @@ html[lang="zh"] body, html[lang="zh"] input, html[lang="zh"] select, html[lang="
   }
   /* setMode(): pickup or delivery. keep = true: the form stays where it is on the screen, although the dish list above changes its height */
   function setMode(m, keep) {
-    var f = $('modeField'), y = f.getBoundingClientRect().top;
+    dineIn = false;
+    if (!$('orderSummary').hidden) { $('orderSummary').hidden = true; $('orderForm').hidden = false; }
+    var f = $('cartHead'), y = f.getBoundingClientRect().top;
     orderMode = m; applyMode(); buildOrderTimes(); buildMenuViews(); renderCart();
     if (keep) window.scrollBy({ top: f.getBoundingClientRect().top - y, behavior: 'instant' });
   }
@@ -2100,77 +2152,63 @@ html[lang="zh"] body, html[lang="zh"] input, html[lang="zh"] select, html[lang="
   /* imgSrc(): photo path = Settings images folder + Photo_Filename */
   function photoAlt(n) { return ({ de: 'Foto des Gerichts ', en: 'Photo of the dish ', tr: 'Yemek fotoğrafı: ', ar: 'صورة الطبق: ', zh: '菜品照片：' })[lang] + n; }
   function imgSrc(it) { var b = DATA.settings.GitHub_Images_Base_URL || './images/'; return it.photo ? b + (b.slice(-1) === '/' ? '' : '/') + encodeURI(it.photo) : ''; }
-  /* discountBadges(): small discount labels on the dish card */
+  /* discountBadges(): time offers on the dish card (the direct-order discount is shown at the price) */
   function discountBadges(it) {
     var S = DATA.settings, out = [];
     if (it.midday && num(S.Midday_Percent) > 0) out.push('-' + num(S.Midday_Percent) + '% ' + u('midday') + ' (' + S.Midday_Days + ' ' + S.Midday_Hours + ')');
     if (it.happy && num(S.Happy_Hour_Percent) > 0) out.push('-' + num(S.Happy_Hour_Percent) + '% ' + u('happy') + ' (' + (S.Happy_Hour_Days || 'Mon-Sun') + ' ' + S.Happy_Hour_Hours + ')');
-    if (it.direct && (pickupOn() || deliveryOn()) && num(S.Direct_Order_Percent) > 0 && directDisc()) out.push('-' + num(S.Direct_Order_Percent) + '% ' + u('direct'));
     return out;
   }
 
-  /* buildMenuViews(): DRAWS everything from the Sheet: order list, dish cards, legend, banner */
+  /* buildMenuViews(): DRAWS everything from the Sheet: view switch, dish cards, legend, banner */
   function buildMenuViews() {
     applyMode();
     var model = shopModel(), t = U[lang] ? lang : 'en';
-    /* order list */
-    var hhmm = pickupTime(), html = '';
-    model.forEach(function (g) {
-      html += '<div class="menu-cat"><h3>' + esc(loc(g.cat, CAT_F, lang)) + '</h3>';
+    /* dish cards: restaurant view = menu price, pickup / delivery view = price to pay there, with + / - */
+    var hhmm = pickupTime(), d = '', cats = '';
+    model.forEach(function (g, n) {
+      var cat = esc(loc(g.cat, CAT_F, lang));
+      cats += '<button type="button" data-cat="' + n + '">' + cat + '</button>';
+      d += '<div class="menu-cat" id="cat-' + n + '"><h3>' + cat + '</h3><div class="dishes">';
       g.items.forEach(function (it) {
-        var name = loc(it.row, NAME_F, lang), v = chosen(it), pr = pricing(v, hhmm), open = itemOpenToday(it), dis = open ? '' : ' disabled';
-        var price = pr.label ? '<s>' + money(pr.base) + '</s> ' + money(pr.price) : money(pr.price);
-        var meta = [loc(it.row, INGR_F, lang)];
-        if (it.row.Portion_Size) meta.push(it.row.Portion_Size);
-        var codes = it.codes.length ? '<span class="codes">' + esc(it.codes.join(', ')) + '</span>' : '';
-        var size = '';
-        if (it.small) {
-          size = '<label class="item-size">' + esc(u('portion')) + '<select data-size="' + esc(it.id) + '"' + dis + ' aria-label="' + esc(u('portion') + ': ' + name) + '">' +
-            '<option value="">' + esc(u('normalP')) + ' – ' + money(pricing(it, hhmm).price) + '</option>' +
-            '<option value="K"' + (sizeSel[it.id] ? ' selected' : '') + '>' + esc(u('smallO')) + ' – ' + money(pricing(smallItem(it), hhmm).price) + '</option></select></label>';
-        }
-        html += '<div class="item"><div class="item-info"><div class="item-name">' + esc(name) + '</div><div class="small">' + esc(meta.filter(Boolean).join(' · ')) + '</div>' +
-          (codes ? '<div class="small">' + esc(u('allerg')) + ': ' + codes + '</div>' : '') +
-          (pr.label ? '<div class="small disc">' + esc(pr.label) + '</div>' : '') +
-          (open ? '' : '<div class="small disc">' + esc(specialBadge(it)) + ' · ' + esc(u('unavailToday')) + '</div>') + size + '</div>' +
-          '<div class="item-price">' + price + '</div>' +
-          '<div class="stepper"><button type="button" data-id="' + esc(v.id) + '" data-d="-1"' + dis + ' aria-label="− ' + esc(name) + '">−</button><span id="q-' + esc(it.id) + '">' + (cart[v.id] || 0) + '</span><button type="button" data-id="' + esc(v.id) + '" data-d="1"' + dis + ' aria-label="+ ' + esc(name) + '">+</button></div></div>';
-      });
-      html += '</div>';
-    });
-    $('menuList').innerHTML = html || '<p class="notice">' + esc(u('noMenu')) + '</p>';
-    $('menuExample').hidden = true;
-
-    /* detailed menu */
-    var d = '';
-    model.forEach(function (g) {
-      d += '<div class="menu-cat"><h3>' + esc(loc(g.cat, CAT_F, lang)) + '</h3><div class="dishes">';
-      g.items.forEach(function (it) {
-        var name = loc(it.row, NAME_F, lang), badges = [], src = imgSrc(it);
+        var name = loc(it.row, NAME_F, lang), badges = [], src = imgSrc(it), v = chosen(it), pr = pricing(v, hhmm), open = itemOpenToday(it), dis = open ? '' : ' disabled';
         if (it.diet) badges.push('<span class="badge diet">' + esc(dietLabel(it.diet)) + '</span>');
         if (it.special && specialBadge(it)) badges.push('<span class="badge">' + esc(specialBadge(it)) + '</span>');
         if (seasonBadge(it)) badges.push('<span class="badge">' + esc(seasonBadge(it)) + '</span>');
-        discountBadges(it).forEach(function (b) { badges.push('<span class="badge disc-b">' + esc(b) + '</span>'); });
+        if (dineIn || !/mid|both/.test(pr.kind)) discountBadges(it).forEach(function (b) { badges.push('<span class="badge disc-b">' + esc(b) + '</span>'); });
         var prep = loc(it.row, PREP_F, lang, lang === 'en'), ingr = loc(it.row, INGR_F, lang);
         var al = it.codes.map(function (c) { return '<span class="chip" title="' + esc(allergenName(c)) + '">' + esc(c) + '</span>'; }).join('');
         var alNames = it.codes.map(function (c) { return c + ' ' + allergenName(c); }).join(', ');
+        var price = money(it.price), under = '', order = '';
+        if (!dineIn) {
+          price = pr.label ? '<s>' + money(pr.base) + '</s> ' + money(pr.price) : money(pr.price);
+          if (pr.label) under = '<p class="small disc">' + esc(pr.label) + '</p>';
+          if (!open) under += '<p class="small disc">' + esc(u('unavailToday')) + '</p>';
+          var size = '';
+          if (it.small) {
+            size = '<label class="item-size">' + esc(u('portion')) + '<select data-size="' + esc(it.id) + '"' + dis + ' aria-label="' + esc(u('portion') + ': ' + name) + '">' +
+              '<option value="">' + esc(u('normalP')) + ' – ' + money(pricing(it, hhmm).price) + '</option>' +
+              '<option value="K"' + (sizeSel[it.id] ? ' selected' : '') + '>' + esc(u('smallO')) + ' – ' + money(pricing(smallItem(it), hhmm).price) + '</option></select></label>';
+          }
+          order = '<div class="dish-order">' + size + '<div class="stepper"><button type="button" data-id="' + esc(v.id) + '" data-d="-1"' + dis + ' aria-label="− ' + esc(name) + '">−</button><span id="q-' + esc(it.id) + '">' + (cart[v.id] || 0) + '</span><button type="button" data-id="' + esc(v.id) + '" data-d="1"' + dis + ' aria-label="+ ' + esc(name) + '">+</button></div></div>';
+        }
         d += '<article class="dish">' + (src ? '<button type="button" class="dish-ph" data-name="' + esc(name) + '"><img class="dish-img" src="' + esc(src) + '" alt="' + esc(photoAlt(name)) + '" width="800" height="990" loading="lazy" decoding="async" onerror="this.parentNode.style.display=\'none\'"></button>' : '') +
-          '<div class="dish-body"><div class="dish-head"><h4>' + esc(name) + '</h4><div class="dish-price">' + money(it.price) + '</div></div>' +
+          '<div class="dish-body"><div class="dish-head"><h4>' + esc(name) + '</h4><div class="dish-price">' + price + '</div></div>' + under +
           (badges.length ? '<div class="badges">' + badges.join('') + '</div>' : '') +
           (ingr ? '<p class="small"><strong>' + esc(u('ingr')) + ':</strong> ' + esc(ingr) + '</p>' : '') +
           (prep ? '<p class="small">' + esc(prep) + '</p>' : '') +
           (it.row.Portion_Size ? '<p class="small"><strong>' + esc(u('portion')) + ':</strong> ' + esc(it.row.Portion_Size) + '</p>' : '') +
-          (it.small ? '<p class="small"><strong>' + esc(u('smallP')) + ':</strong> ' + money(it.small) + '</p>' : '') +
+          (dineIn && it.small ? '<p class="small"><strong>' + esc(u('smallP')) + ':</strong> ' + money(it.small) + '</p>' : '') +
           (al ? '<p class="small"><strong>' + esc(u('allerg')) + ':</strong> ' + al + ' <span>' + esc(alNames) + '</span></p>' : '') +
-          '</div></article>';
+          order + '</div></article>';
       });
       d += '</div></div>';
     });
-    $('menuDetail').innerHTML = d;
+    $('menuList').innerHTML = d || '<p class="notice">' + esc(u('noMenu')) + '</p>';
+    $('menuCats').innerHTML = cats; $('menuCats').setAttribute('aria-label', u('catLabel'));
     $('photoClose').textContent = { de: 'Schließen', en: 'Close', tr: 'Kapat', ar: 'إغلاق', zh: '关闭' }[lang] || 'Close';
-    $('menuIntro').textContent = u('menuIntro');
     var sn = staleNotice();
-    ['menuStale', 'shopStale'].forEach(function (id) { $(id).textContent = sn; $(id).hidden = !sn; });
+    $('menuStale').textContent = sn; $('menuStale').hidden = !sn;
 
     /* allergen legend */
     var lg = '<h3>' + esc(u('legendTitle')) + '</h3><ul class="legend">';
@@ -2202,7 +2240,6 @@ html[lang="zh"] body, html[lang="zh"] input, html[lang="zh"] select, html[lang="
     $('lnkUberEats').style.display = $('lnkUberEatsPickup').style.display = hideU ? 'none' : '';
     $('lnkLieferando').closest('.card').style.display = hideL && hideU && hideW && hideE ? 'none' : '';
     $('btnDirectPickup').closest('.card').style.display = hideL && hideU && hideW && hideP ? 'none' : '';
-    document.body.classList.toggle('no-direct', hideD);
     document.body.classList.toggle('no-order', hideL && hideU && hideW && hideD);
     var oi = document.querySelector('#order .sec-intro');
     if (oi) oi.style.display = hideL && hideU && hideW ? 'none' : '';
@@ -2252,6 +2289,15 @@ html[lang="zh"] body, html[lang="zh"] input, html[lang="zh"] select, html[lang="
       if (fee && from > 0) note.push(dt('from', money(from)));
     }
     $('delNote').textContent = note.join(' '); $('delNote').hidden = !note.length;
+    cartButton();
+  }
+  /* cartButton(): phones only: button to the order box, while dishes are in the cart and the box is off screen */
+  function cartButton() {
+    var n = cartItems().reduce(function (x, y) { return x + y.q; }, 0), b = $('cartGo'), box = document.querySelector('.cart').getBoundingClientRect(), sec = $('menu').getBoundingClientRect(), h = window.innerHeight;
+    var show = !dineIn && n > 0 && sec.top < h * 0.6 && box.top > h - 90;
+    b.hidden = !show;
+    if (!show) return;
+    b.innerHTML = '<span>' + esc(isDel() ? T[lang].deliveryTitle : T[lang].pickupTitle) + ' (' + n + ')</span><span>' + money(cartTotal()) + ' ↓</span>';
   }
 
     /* buildOrderTimes(): fills the time list (every 15 min), see orderSlots() */
@@ -2336,8 +2382,8 @@ html[lang="zh"] body, html[lang="zh"] input, html[lang="zh"] select, html[lang="
   /* ================================================================== */
   loadSheet();
   $('oTime').addEventListener('change', function () { buildMenuViews(); renderCart(); });
-  /* pickup or delivery: chosen in the form or with the button in the order section */
-  $('modeField').addEventListener('change', function (ev) { clearOrderErrors(); farPlace = ''; setMode(ev.target.value, true); });
+  /* pickup or delivery: chosen with the view switch, the button in the order box or the button in the order section */
+  $('cartSwitch').addEventListener('click', function () { clearOrderErrors(); farPlace = ''; setMode(isDel() ? 'pickup' : 'delivery', true); });
   $('oPlace').addEventListener('change', checkPlace);
   /* STREET SUGGESTIONS: names from streets.json (own file, by postcode). Only a help: any street can be typed, */
   /* and the address saved in the phone still works. Nothing typed here is sent anywhere.                      */
@@ -2402,6 +2448,18 @@ html[lang="zh"] body, html[lang="zh"] input, html[lang="zh"] select, html[lang="
     var again = document.querySelectorAll('select[data-size]');
     for (var i = 0; i < again.length; i++) if (again[i].getAttribute('data-size') === id) again[i].focus({ preventScroll: true });
   });
+  /* view switch, category buttons, phone button to the order box */
+  $('menuViews').addEventListener('click', function (ev) {
+    var b = ev.target.closest('button[data-view]'), v = b && b.getAttribute('data-view');
+    if (!v) return;
+    clearOrderErrors(); farPlace = '';
+    if (v === 'dine') { dineIn = true; buildMenuViews(); renderCart(); } else setMode(v);
+  });
+  $('menuCats').addEventListener('click', function (ev) { var b = ev.target.closest('button[data-cat]'); if (b) jump($('cat-' + b.getAttribute('data-cat'))); });
+  $('cartGo').addEventListener('click', function () { jump(document.querySelector('.cart')); });
+  window.addEventListener('scroll', cartButton, { passive: true });
+  /* old links to #shop open the pickup view */
+  if (location.hash === '#shop') dineIn = false;
   $('menuList').addEventListener('click', function (ev) {
     var b = ev.target.closest('button[data-id]');
     if (!b) return;
@@ -2551,7 +2609,7 @@ html[lang="zh"] body, html[lang="zh"] input, html[lang="zh"] select, html[lang="
   /* 3.8b SCROLL: highlight the current menu pill */
   /* highlight the nav item of the section in view */
   var navBtns = document.querySelectorAll(".nav button");
-  var ids = ["top", "order", "shop", "menu", "about", "reviews", "reserve", "contact"];
+  var ids = ["top", "order", "menu", "about", "reviews", "reserve", "contact"];
   /* updateNav(): highlights the menu pill of the section in view */
   function updateNav() {
     var y = window.scrollY + 160, cur = "top";
@@ -2681,7 +2739,7 @@ html[lang="zh"] body, html[lang="zh"] input, html[lang="zh"] select, html[lang="
 (function () {
   var box = document.getElementById('photoBox'), big = document.getElementById('photoBig');
   if (!box.showModal) return;
-  document.getElementById('menuDetail').addEventListener('click', function (e) {
+  document.getElementById('menuList').addEventListener('click', function (e) {
     var b = e.target.closest('.dish-ph'); if (!b) return;
     var i = b.querySelector('img'); big.src = i.src; big.alt = i.alt;
     document.getElementById('photoName').textContent = b.getAttribute('data-name'); box.showModal();
