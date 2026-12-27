@@ -262,10 +262,17 @@ html[lang="ar"] .brand { font-family: var(--font-ar); font-weight: 600; }
 }
 .btn-primary { background: var(--accent); color: var(--on-accent); }
 .btn-ghost { background: rgba(255,255,255,0.08); color: #fff; border-color: rgba(255,255,255,0.45); }
-.btn-solid { background: var(--lapis); color: #fff; }
-:root[data-theme="dark"] .btn-solid { color: #07131c; }
-@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .btn-solid { color: #07131c; } }
+.btn-solid { background: var(--second-btn); color: #fff; }
 .btn-line { background: var(--surface); color: var(--fg); border-color: var(--line); }
+/* BUTTON COLOURS: main button = calm navy, second button beside it (and the delivery partners) = same navy, a shade lighter. */
+/* Gold (.btn-primary) stays only in the top picture and the phone bar, for booking a table. Change the colours here. */
+:root { --main-btn: #12344f; --main-btn-hover: #1b4668; --second-btn: #3f6483; --second-btn-hover: #355773; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) { --main-btn: #24557c; --main-btn-hover: #2e668f; --second-btn: #42708f; --second-btn-hover: #38627f; } }
+:root[data-theme="dark"] { --main-btn: #24557c; --main-btn-hover: #2e668f; --second-btn: #42708f; --second-btn-hover: #38627f; }
+main .btn-primary { background: var(--main-btn); color: #fff; }
+main .btn-primary:hover { background: var(--main-btn-hover); }
+main .btnrow .btn-line, main .card .links .btn-line { background: var(--second-btn); color: #fff; border-color: transparent; }
+main .btnrow .btn-line:hover, main .card .links .btn-line:hover { background: var(--second-btn-hover); }
 .frieze { display: block; width: 100%; height: 30px; background: var(--hero); }
 
 
@@ -311,14 +318,6 @@ h2 { font-size: clamp(1.7rem, 6vw, 2.4rem); margin-bottom: 8px; }
 .card h3 { font-size: 1.45rem; }
 .card .links { display: flex; flex-direction: column; gap: 10px; margin-top: auto; }
 .card .links .btn { justify-content: space-between; }
-/* Direct order = calm navy (same as the icon tiles), partners = the same navy, a shade lighter. Change the colours here. */
-.card .links { --order-btn: #12344f; --order-btn-hover: #1b4668; --partner-btn: #3f6483; --partner-btn-hover: #355773; }
-@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .card .links { --order-btn: #24557c; --order-btn-hover: #2e668f; --partner-btn: #42708f; --partner-btn-hover: #38627f; } }
-:root[data-theme="dark"] .card .links { --order-btn: #24557c; --order-btn-hover: #2e668f; --partner-btn: #42708f; --partner-btn-hover: #38627f; }
-.card .links .btn-primary { background: var(--order-btn); color: #fff; }
-.card .links .btn-primary:hover { background: var(--order-btn-hover); }
-.card .links .btn-line { background: var(--partner-btn); color: #fff; border-color: transparent; }
-.card .links .btn-line:hover { background: var(--partner-btn-hover); }
 .arrow { font-size: 18px; }
 html[dir="rtl"] .arrow { transform: scaleX(-1); display: inline-block; }
 
@@ -996,7 +995,7 @@ html[lang="zh"] body, html[lang="zh"] input, html[lang="zh"] select, html[lang="
           <div class="mapbody">
             <div><strong>Mesopotamia Küche Sehnde</strong><br>Breite Straße 35, 31319 Sehnde</div>
             <div class="btnrow">
-              <a class="btn btn-solid" id="mapOpen" href="#" target="_blank" rel="noopener noreferrer" data-i18n="mapOpen">In Google Maps ansehen</a>
+              <a class="btn btn-primary" id="mapOpen" href="#" target="_blank" rel="noopener noreferrer" data-i18n="mapOpen">In Google Maps ansehen</a>
               <a class="btn btn-line" id="mapRoute" href="#" target="_blank" rel="noopener noreferrer" data-i18n="mapRoute">Route planen</a>
             </div>
             <p class="small" data-i18n="mapNote">Google Maps öffnet sich in einem neuen Tab oder in Ihrer Karten-App.</p>
