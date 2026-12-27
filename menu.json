@@ -2501,6 +2501,7 @@
   "RTL_Languages": "ar",
   "Show_Lieferando": "yes",
   "Show_Direct_Order": "yes",
+  "Direct_Order_Test_Only": "yes",
   "Show_Wolt": "no",
   "Wolt_Link": "",
   "Show_Direct_Delivery": "yes",
@@ -2529,5 +2530,5 @@
   "Announcement_Banner_AR": "طبق خاص بمناسبة عيد الميلاد في ديسمبر: تافا بيركس (لحم ضأن مطهو ببطء مع الأعشاب والزبادي بالثوم)",
   "Announcement_Banner_ZH": "十二月圣诞特餐：塔瓦·贝尔克斯（香草蒜蓉酸奶炖羊肉）"
  },
- "updated": "2026-12-27T17:16:53Z"
+ "updated": "2026-12-27T19:37:44Z"
 }
