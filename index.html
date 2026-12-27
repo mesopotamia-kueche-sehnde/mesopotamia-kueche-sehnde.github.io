@@ -608,7 +608,8 @@ html[lang="zh"] body, html[lang="zh"] input, html[lang="zh"] select, html[lang="
 
 <!-- ================================================================== -->
 <!-- ANNOUNCEMENT BANNER                                                -->
-<!-- Text comes from the Sheet, tab Settings, row Announcement_Banner.  -->
+<!-- Text comes from the Sheet, tab Settings, row Announcement_Banner   -->
+<!-- (German) and Announcement_Banner_EN / _TR / _AR / _ZH.             -->
 <!-- Empty in the Sheet = banner stays hidden.                          -->
 <!-- ================================================================== -->
 <div class="banner" id="banner" hidden><div class="wrap" id="bannerText"></div></div>
@@ -1771,7 +1772,7 @@ html[lang="zh"] body, html[lang="zh"] input, html[lang="zh"] select, html[lang="
     menu: ["ID", "Category", "Meal_DE", "Meal_EN", "Meal_TR", "Meal_AR", "Meal_ZH", "Price", "Small_Portion", "Midday_Discount", "Happy_Hour", "Direct_Order_Discount", "Daily_Special", "Season", "Valid_From", "Valid_Until", "Dietary", "Allergen_Codes", "Zutaten_Allergene_DE", "Ingredients_Allergens_EN", "Ingredients_Allergens_TR", "Ingredients_Allergens_AR", "Ingredients_Allergens_ZH", "Portion_Size", "Prep_Note", "Prep_Note_TR", "Prep_Note_AR", "Prep_Note_ZH", "Photo_Filename", "Available"],
     categories: ['Sort_Order', 'Category', 'Active', 'Category_EN', 'Category_TR', 'Category_AR', 'Category_ZH'],
     allergens: ['Code', 'German Name', 'English Name', 'Turkish Name', 'Arabic Name', 'Chinese Name'],
-    settings: ["Midday_Percent", "Midday_Hours", "Midday_Days", "Direct_Order_Percent", "Small_Direct_Percent", "Direct_Order_Scope", "Allow_Stacking", "Round_Step", "Happy_Hour_Percent", "Happy_Hour_Hours", "Happy_Hour_Days", "Hours_Mon", "Hours_Tue", "Hours_Wed", "Hours_Thu", "Hours_Fri", "Hours_Sat", "Hours_Sun", "Special_Hours", "Announcement_Banner", "GitHub_Images_Base_URL", "Show_Lieferando", "Show_UberEats", "Show_Direct_Order", "Show_Wolt", "Wolt_Link", "Show_Direct_Delivery", "Delivery_Km", "Delivery_Places", "Delivery_Min_Order", "Delivery_Fee", "Delivery_Free_From", "Delivery_Hours", "Delivery_Minutes", "Delivery_Pay_Cash", "Delivery_Pay_Card"]
+    settings: ["Midday_Percent", "Midday_Hours", "Midday_Days", "Direct_Order_Percent", "Small_Direct_Percent", "Direct_Order_Scope", "Allow_Stacking", "Round_Step", "Happy_Hour_Percent", "Happy_Hour_Hours", "Happy_Hour_Days", "Hours_Mon", "Hours_Tue", "Hours_Wed", "Hours_Thu", "Hours_Fri", "Hours_Sat", "Hours_Sun", "Special_Hours", "Announcement_Banner", "Announcement_Banner_EN", "Announcement_Banner_TR", "Announcement_Banner_AR", "Announcement_Banner_ZH", "GitHub_Images_Base_URL", "Show_Lieferando", "Show_UberEats", "Show_Direct_Order", "Show_Wolt", "Wolt_Link", "Show_Direct_Delivery", "Delivery_Km", "Delivery_Places", "Delivery_Min_Order", "Delivery_Fee", "Delivery_Free_From", "Delivery_Hours", "Delivery_Minutes", "Delivery_Pay_Cash", "Delivery_Pay_Card"]
   };
   function nk(k) { return String(k).toLowerCase().replace(/[^a-z0-9]/g, ''); }
   function canonObj(o, list) {
@@ -2178,8 +2179,13 @@ html[lang="zh"] body, html[lang="zh"] input, html[lang="zh"] select, html[lang="
     lg += '</ul><p class="small">' + esc(u('legendNote')) + '</p>';
     $('allergLegend').innerHTML = lg;
 
-    /* announcement banner */
+    /* announcement banner: Announcement_Banner = German text and main switch (empty = hidden in every language). */
+    /* Announcement_Banner_EN / _TR / _AR / _ZH = other languages; empty or a Sheet error (#N/A, Loading...) = German text. */
     var bn = (DATA.settings.Announcement_Banner || '').trim();
+    var bnL = lang === 'de' ? '' : (DATA.settings['Announcement_Banner_' + lang.toUpperCase()] || '').trim();
+    var bnOwn = bn && bnL && !/^(#|loading)/i.test(bnL);
+    if (bnOwn) bn = bnL;
+    $('bannerText').lang = bnOwn ? lang : 'de'; $('bannerText').dir = bnOwn && lang === 'ar' ? 'rtl' : 'ltr';
     $('bannerText').textContent = bn; $('banner').hidden = !bn || !$('legal').hidden || !$('privacy').hidden || !$('story').hidden;
 
     /* ORDER OPTIONS: each one is switched in the Sheet (tab Settings, yes/no): */
