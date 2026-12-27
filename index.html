@@ -662,7 +662,7 @@ html[lang="zh"] body, html[lang="zh"] input, html[lang="zh"] select, html[lang="
 
   <!-- ================================================================== -->
   <!-- SECTION ORDER                                                      -->
-  <!-- Two cards: delivery (Lieferando link) and pickup                   -->
+  <!-- Two cards: delivery (Lieferando, Uber Eats) and pickup             -->
   <!-- (button leads to DIRECT ORDER below, plus Lieferando pickup link). -->
   <!-- Link addresses are set in the script (LINKS).                      -->
   <!-- ================================================================== -->
@@ -679,6 +679,7 @@ html[lang="zh"] body, html[lang="zh"] input, html[lang="zh"] select, html[lang="
           <p class="small" data-i18n="deliveryText">Das Essen kommt zu Ihnen nach Hause. Liefergebühren richten sich nach dem Anbieter.</p>
           <div class="links">
             <a class="btn btn-primary" id="lnkLieferando" href="#" target="_blank" rel="noopener noreferrer"><span>Lieferando</span><span class="arrow" aria-hidden="true">→</span></a>
+            <a class="btn btn-primary" id="lnkUberEats" href="#" target="_blank" rel="noopener noreferrer" style="display:none"><span>Uber Eats</span><span class="arrow" aria-hidden="true">→</span></a>
           </div>
         </div>
         <div class="card">
@@ -690,6 +691,7 @@ html[lang="zh"] body, html[lang="zh"] input, html[lang="zh"] select, html[lang="
           <div class="links">
             <button type='button' class='btn btn-primary' data-go='shop'><span data-i18n='directOrder'>Direkt bestellen</span><span class='arrow' aria-hidden='true'>→</span></button>
             <a class='btn btn-line' id='lnkLieferandoPickup' href="#" target="_blank" rel="noopener noreferrer"><span>Lieferando</span><span class="arrow" aria-hidden="true">→</span></a>
+            <a class='btn btn-line' id='lnkUberEatsPickup' href="#" target="_blank" rel="noopener noreferrer" style="display:none"><span>Uber Eats</span><span class="arrow" aria-hidden="true">→</span></a>
           </div>
         </div>
       </div>
@@ -1080,7 +1082,7 @@ html[lang="zh"] body, html[lang="zh"] input, html[lang="zh"] select, html[lang="
     <div class="lbox"><h3>5. Reservierung und Bestellung</h3>
     <p>Die Formulare für Tischreservierung und Abholbestellung senden keine Daten an einen Server dieser Website. Ihre Angaben (Name, Telefonnummer, Datum, Uhrzeit, Personenzahl, bestellte Gerichte, Hinweise) werden im Browser zu einem Nachrichtentext zusammengestellt. Erst wenn Sie selbst auf „Per WhatsApp senden“ oder „Per SMS senden“ tippen, öffnet sich Ihre App, und Sie versenden die Nachricht an das Restaurant. Beim Tippen auf diese Schaltflächen wird derselbe Nachrichtentext zusätzlich an einen Druckdienst des Restaurants übermittelt (Google Apps Script, Google Ireland Limited, Gordon House, Barrow Street, Dublin 4, Irland), damit die Bestellung oder Reservierung in der Küche ausgedruckt werden kann. Die Daten werden dort in einer nicht öffentlichen Tabelle gespeichert und regelmäßig gelöscht. Wir verwenden die Angaben ausschließlich, um Ihre Reservierung bzw. Bestellung zu bearbeiten. Rechtsgrundlage ist Art. 6 Abs. 1 lit. b DSGVO. Bei Versand über WhatsApp gelten zusätzlich die Datenschutzbestimmungen von WhatsApp (WhatsApp Ireland Limited, Dublin, Irland), bei SMS die Ihres Mobilfunkanbieters.</p></div>
     <div class="lbox"><h3>6. Externe Links</h3>
-    <p>Diese Website enthält Links zu externen Diensten, zum Beispiel Google Maps und Google-Bewertungen (Google Ireland Limited), WhatsApp (WhatsApp Ireland Limited), Lieferando (Just Eat Takeaway.com) sowie gegebenenfalls Social-Media-Profile wie Instagram oder Facebook (Meta Platforms Ireland Limited). Mit dem Anklicken eines Links verlassen Sie diese Website. Erst dann werden Daten (zum Beispiel Ihre IP-Adresse) an den jeweiligen Anbieter übertragen. Auf die dortige Datenverarbeitung haben wir keinen Einfluss; es gelten die Datenschutzerklärungen der Anbieter. Karten werden nicht eingebettet. Die Kartenskizze auf dieser Seite ist eine eigene Grafik. Die Links zu externen Seiten werden mit „noopener noreferrer“ geöffnet, sodass keine Referrer-Information an die Zielseite übergeben wird.</p></div>
+    <p>Diese Website enthält Links zu externen Diensten, zum Beispiel Google Maps und Google-Bewertungen (Google Ireland Limited), WhatsApp (WhatsApp Ireland Limited), Lieferando (Just Eat Takeaway.com), Uber Eats (Uber) sowie gegebenenfalls Social-Media-Profile wie Instagram oder Facebook (Meta Platforms Ireland Limited). Mit dem Anklicken eines Links verlassen Sie diese Website. Erst dann werden Daten (zum Beispiel Ihre IP-Adresse) an den jeweiligen Anbieter übertragen. Auf die dortige Datenverarbeitung haben wir keinen Einfluss; es gelten die Datenschutzerklärungen der Anbieter. Karten werden nicht eingebettet. Die Kartenskizze auf dieser Seite ist eine eigene Grafik. Die Links zu externen Seiten werden mit „noopener noreferrer“ geöffnet, sodass keine Referrer-Information an die Zielseite übergeben wird.</p></div>
     <div class="lbox"><h3>7. Kontaktaufnahme</h3>
     <p>Wenn Sie uns per Telefon, E-Mail, WhatsApp oder SMS kontaktieren, verarbeiten wir Ihre Angaben zur Bearbeitung der Anfrage. Rechtsgrundlage ist Art. 6 Abs. 1 lit. b oder lit. f DSGVO. Wir löschen die Daten, sobald sie für den Zweck nicht mehr erforderlich sind und keine gesetzlichen Aufbewahrungspflichten bestehen.</p></div>
     <div class="lbox"><h3>8. Ihre Rechte</h3>
@@ -1167,8 +1169,10 @@ html[lang="zh"] body, html[lang="zh"] input, html[lang="zh"] select, html[lang="
     mapsView: "https://www.google.com/maps/search/?api=1&query=" + encodeURIComponent(ADDRESS) + "&query_place_id=" + PLACE_ID,
     mapsRoute: "https://www.google.com/maps/dir/?api=1&destination=" + encodeURIComponent(ADDRESS) + "&destination_place_id=" + PLACE_ID,
     reviews: "https://www.google.com/maps/search/?api=1&query=" + encodeURIComponent(ADDRESS) + "&query_place_id=" + PLACE_ID,
-    lieferando: "https://www.lieferando.de/speisekarte/mesopotamia-kuche",
-    lieferandoPickup: "https://www.lieferando.de/speisekarte/mesopotamia-kuche",
+    lieferando: "https://www.lieferando.de/speisekarte/mesopotamia-mediterrane-kuche-mediterrane",
+    lieferandoPickup: "https://www.lieferando.de/speisekarte/mesopotamia-mediterrane-kuche-mediterrane",
+    uberEats: "https://www.ubereats.com/de/store/mesopotamia-kuche-sehnde/ZR_nqM9IWKS2yucWJBI5QA?diningMode=DELIVERY",
+    uberEatsPickup: "https://www.ubereats.com/de/store/mesopotamia-kuche-sehnde/ZR_nqM9IWKS2yucWJBI5QA?diningMode=PICKUP",
     writeReview: "https://search.google.com/local/writereview?placeid=" + PLACE_ID
   };
 
@@ -1521,6 +1525,8 @@ html[lang="zh"] body, html[lang="zh"] input, html[lang="zh"] select, html[lang="
   $("lnkReviewsWrite").href = LINKS.writeReview;
   $("lnkLieferando").href = LINKS.lieferando;
   $("lnkLieferandoPickup").href = LINKS.lieferandoPickup;
+  $("lnkUberEats").href = LINKS.uberEats;
+  $("lnkUberEatsPickup").href = LINKS.uberEatsPickup;
   $("qaRoute").href = LINKS.mapsRoute;
   $("qaWhatsApp").href = "https://wa.me/" + WA_NUMBER + "?text=" + encodeURIComponent("Hallo Mesopotamia Küche, ich habe eine Frage.");
 
@@ -1706,7 +1712,7 @@ html[lang="zh"] body, html[lang="zh"] input, html[lang="zh"] select, html[lang="
     menu: ["ID", "Category", "Meal_DE", "Meal_EN", "Meal_TR", "Meal_AR", "Meal_ZH", "Price", "Small_Portion", "Midday_Discount", "Happy_Hour", "Direct_Order_Discount", "Daily_Special", "Season", "Valid_From", "Valid_Until", "Dietary", "Allergen_Codes", "Zutaten_Allergene_DE", "Ingredients_Allergens_EN", "Ingredients_Allergens_TR", "Ingredients_Allergens_AR", "Ingredients_Allergens_ZH", "Portion_Size", "Prep_Note", "Prep_Note_TR", "Prep_Note_AR", "Prep_Note_ZH", "Photo_Filename", "Available"],
     categories: ['Sort_Order', 'Category', 'Active', 'Category_EN', 'Category_TR', 'Category_AR', 'Category_ZH'],
     allergens: ['Code', 'German Name', 'English Name', 'Turkish Name', 'Arabic Name', 'Chinese Name'],
-    settings: ["Midday_Percent", "Midday_Hours", "Midday_Days", "Direct_Order_Percent", "Small_Direct_Percent", "Direct_Order_Scope", "Allow_Stacking", "Round_Step", "Happy_Hour_Percent", "Happy_Hour_Hours", "Happy_Hour_Days", "Hours_Mon", "Hours_Tue", "Hours_Wed", "Hours_Thu", "Hours_Fri", "Hours_Sat", "Hours_Sun", "Special_Hours", "Announcement_Banner", "GitHub_Images_Base_URL", "Show_Lieferando"]
+    settings: ["Midday_Percent", "Midday_Hours", "Midday_Days", "Direct_Order_Percent", "Small_Direct_Percent", "Direct_Order_Scope", "Allow_Stacking", "Round_Step", "Happy_Hour_Percent", "Happy_Hour_Hours", "Happy_Hour_Days", "Hours_Mon", "Hours_Tue", "Hours_Wed", "Hours_Thu", "Hours_Fri", "Hours_Sat", "Hours_Sun", "Special_Hours", "Announcement_Banner", "GitHub_Images_Base_URL", "Show_Lieferando", "Show_UberEats"]
   };
   function nk(k) { return String(k).toLowerCase().replace(/[^a-z0-9]/g, ''); }
   function canonObj(o, list) {
@@ -1993,14 +1999,15 @@ html[lang="zh"] body, html[lang="zh"] input, html[lang="zh"] select, html[lang="
     var bn = (DATA.settings.Announcement_Banner || '').trim();
     $('bannerText').textContent = bn; $('banner').hidden = !bn || !$('legal').hidden || !$('privacy').hidden || !$('story').hidden;
 
-    /* Lieferando buttons: shown or hidden by the Sheet setting Show_Lieferando (yes/no) */
-    var shL = String(DATA.settings.Show_Lieferando || 'yes').trim().toLowerCase();
-    var hideL = ['no', 'nein', 'off', 'false', '0', 'hide'].indexOf(shL) >= 0;
-    var lA = $('lnkLieferando'), lB = $('lnkLieferandoPickup');
-    if (lA && lA.closest('.card')) lA.closest('.card').style.display = hideL ? 'none' : '';
-    if (lB) lB.style.display = hideL ? 'none' : '';
+    /* Partner buttons: shown or hidden by the Sheet settings Show_Lieferando and Show_UberEats (yes/no). */
+    /* The delivery card and the intro text are hidden only when both partners are off. */
+    var isOff = function (v) { return ['no', 'nein', 'off', 'false', '0', 'hide'].indexOf(String(v).trim().toLowerCase()) >= 0; };
+    var hideL = isOff(DATA.settings.Show_Lieferando || 'yes'), hideU = isOff(DATA.settings.Show_UberEats || 'no');
+    $('lnkLieferando').style.display = $('lnkLieferandoPickup').style.display = hideL ? 'none' : '';
+    $('lnkUberEats').style.display = $('lnkUberEatsPickup').style.display = hideU ? 'none' : '';
+    $('lnkLieferando').closest('.card').style.display = hideL && hideU ? 'none' : '';
     var oi = document.querySelector('#order .sec-intro');
-    if (oi) oi.style.display = hideL ? 'none' : '';
+    if (oi) oi.style.display = hideL && hideU ? 'none' : '';
   }
 
   /* cartItems(): dishes in the cart with the price valid for the pickup time */
