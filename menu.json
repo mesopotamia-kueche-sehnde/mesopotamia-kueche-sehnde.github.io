@@ -2509,7 +2509,7 @@
   "Delivery_Min_Order": "20",
   "Delivery_Fee": "0",
   "Delivery_Fee_Km": "1 = 0.40; 2 = 0.80; 3 = 1.20; 4 = 1.60; 5 = 2.00; 6 = 2.40",
-  "Delivery_Free_From": "",
+  "Delivery_Free_From": "50",
   "Delivery_Hours": "12:00-22:00",
   "Delivery_Minutes": "35-50",
   "Delivery_Pay_Cash": "yes",
@@ -2529,5 +2529,5 @@
   "Announcement_Banner_AR": "طبق خاص بمناسبة عيد الميلاد في ديسمبر: تافا بيركس (لحم ضأن مطهو ببطء مع الأعشاب والزبادي بالثوم)",
   "Announcement_Banner_ZH": "十二月圣诞特餐：塔瓦·贝尔克斯（香草蒜蓉酸奶炖羊肉）"
  },
- "updated": "2026-12-27T17:01:58Z"
+ "updated": "2026-12-27T17:05:22Z"
 }
