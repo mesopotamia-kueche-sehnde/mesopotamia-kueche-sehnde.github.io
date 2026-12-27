@@ -412,7 +412,7 @@ input[aria-invalid="true"], select[aria-invalid="true"] { border-color: var(--da
 @media (min-width: 760px) { .cats { flex-wrap: wrap; } }
 .cats button { flex: none; min-height: 40px; padding: 0 14px; border-radius: 999px; border: 1px solid var(--line); background: var(--surface); color: var(--fg); font: 600 14px var(--font-body); cursor: pointer; }
 .cats button:hover { border-color: var(--second-btn); }
-.menu-cat, .cart { scroll-margin-top: 124px; }
+.menu-cat, .cart, .cats { scroll-margin-top: 124px; }
 /* order row at the bottom of a dish card */
 .dish-order { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 10px; margin-top: auto; }
 .dish-order .item-size { margin-top: 0; }
@@ -420,7 +420,12 @@ input[aria-invalid="true"], select[aria-invalid="true"] { border-color: var(--da
 .dish-price s { color: var(--muted); font-weight: 400; }
 /* phones: button to the order box while the list is on screen */
 #cartGo { position: fixed; z-index: 29; left: 16px; right: 16px; bottom: calc(78px + env(safe-area-inset-bottom, 0px)); min-height: 50px; padding: 0 18px; display: flex; justify-content: space-between; align-items: center; border: 0; border-radius: 12px; background: var(--main-btn); color: #fff; font: 600 16px var(--font-body); box-shadow: 0 6px 20px rgba(0,0,0,.28); cursor: pointer; }
-#cartGo[hidden] { display: none; }
+#cartGo[hidden], #catsUp[hidden] { display: none; }
+/* arrow back to the category buttons, on the side away from the + / - buttons */
+#catsUp { position: fixed; z-index: 28; inset-inline-start: max(16px, calc(50vw - 660px)); bottom: calc(78px + env(safe-area-inset-bottom, 0px)); min-height: 46px; padding: 0 16px; border: 1px solid rgba(255,255,255,.35); border-radius: 999px; background: var(--second-btn); color: #fff; font: 600 15px var(--font-body); box-shadow: 0 4px 16px rgba(0,0,0,.28); cursor: pointer; }
+#catsUp:hover { background: var(--second-btn-hover); }
+#catsUp.lift { bottom: calc(138px + env(safe-area-inset-bottom, 0px)); }
+@media (min-width: 900px) { #catsUp, #catsUp.lift { bottom: 24px; } }
 @media (min-width: 900px) { #cartGo { display: none; } }
 #menuList { min-width: 0; }
 .menu-cat { display: flex; flex-direction: column; gap: 8px; margin-bottom: 22px; }
@@ -763,7 +768,7 @@ html[lang="zh"] body, html[lang="zh"] input, html[lang="zh"] select, html[lang="
   <!-- SECTION MENU + DIRECT ORDER  (id=menu)                             -->
   <!-- ONE menu, three views (menuViews): in the restaurant / pickup /    -->
   <!-- delivery. Only pickup and delivery show + / - and the order box.   -->
-  <!-- menuCats  = jump buttons per category                              -->
+  <!-- menuCats  = jump buttons per category, catsUp = arrow back to them -->
   <!-- menuList  = dish cards (filled by script from the Sheet)           -->
   <!-- cartLines = cart,  orderForm = name, phone, pickup time, terms     -->
   <!-- orderSummary = review screen with WhatsApp / SMS / copy buttons    -->
@@ -857,6 +862,7 @@ html[lang="zh"] body, html[lang="zh"] input, html[lang="zh"] select, html[lang="
       </div>
       <div class='allerg-legend' id='allergLegend'></div>
     </div>
+    <button type='button' id='catsUp' hidden></button>
     <button type='button' id='cartGo' hidden></button>
   </section>
 
@@ -2291,11 +2297,14 @@ html[lang="zh"] body, html[lang="zh"] input, html[lang="zh"] select, html[lang="
     $('delNote').textContent = note.join(' '); $('delNote').hidden = !note.length;
     cartButton();
   }
-  /* cartButton(): phones only: button to the order box, while dishes are in the cart and the box is off screen */
+  /* cartButton(): shows the arrow back to the categories while the guest is in the dish list, and, phones only: button to the order box, while dishes are in the cart and the box is off screen */
   function cartButton() {
     var n = cartItems().reduce(function (x, y) { return x + y.q; }, 0), b = $('cartGo'), box = document.querySelector('.cart').getBoundingClientRect(), sec = $('menu').getBoundingClientRect(), h = window.innerHeight;
+    var up = $('catsUp');
+    up.hidden = $('menuCats').getBoundingClientRect().bottom > 100 || $('menuList').getBoundingClientRect().bottom < h * 0.4;
+    up.textContent = '↑ ' + u('catLabel');
     var show = !dineIn && n > 0 && sec.top < h * 0.6 && box.top > h - 90;
-    b.hidden = !show;
+    b.hidden = !show; up.classList.toggle('lift', show);
     if (!show) return;
     b.innerHTML = '<span>' + esc(isDel() ? T[lang].deliveryTitle : T[lang].pickupTitle) + ' (' + n + ')</span><span>' + money(cartTotal()) + ' ↓</span>';
   }
@@ -2457,6 +2466,7 @@ html[lang="zh"] body, html[lang="zh"] input, html[lang="zh"] select, html[lang="
   });
   $('menuCats').addEventListener('click', function (ev) { var b = ev.target.closest('button[data-cat]'); if (b) jump($('cat-' + b.getAttribute('data-cat'))); });
   $('cartGo').addEventListener('click', function () { jump(document.querySelector('.cart')); });
+  $('catsUp').addEventListener('click', function () { jump($('menuCats')); });
   window.addEventListener('scroll', cartButton, { passive: true });
   /* old links to #shop open the pickup view */
   if (location.hash === '#shop') dineIn = false;
