@@ -1,0 +1,1087 @@
+{
+ "de": {
+  "kick": "Essen · Geschichte · Kultur · Archäologie",
+  "title": "Die Küche Mesopotamiens",
+  "lead": "Geschichte, Essen und Kochkunst in der Wiege der Zivilisation. Eine Reise von den ersten Bauern bis zu den Küchen und Festsälen von Sumer, Babylonien und Assyrien.",
+  "name": "Unser Restaurant trägt den Namen dieser alten Kulturlandschaft.",
+  "fig": "Zeichnung: Tontafel mit Zeichen im Stil der Keilschrift (Schmuckbild, kein echter Text)",
+  "contents": "Inhalt",
+  "menu": "Zur Speisekarte",
+  "top": "Nach oben",
+  "h": [
+   "Eine Küche im Herzen der Zivilisation",
+   "Zeittafel",
+   "Das Land zwischen den Flüssen",
+   "Was kam in den Topf?",
+   "Brot und Bier",
+   "In der alten Küche",
+   "Die babylonischen Rezepttafeln",
+   "Essen, Rang und Tempel",
+   "Ackerbau, Bewässerung und Handel",
+   "Damals und heute",
+   "Belege und Quellen"
+  ],
+  "toc": [
+   "Einführung",
+   "Zeittafel",
+   "Karte",
+   "Zutaten",
+   "Brot und Bier",
+   "Die Küche",
+   "Alte Rezepte",
+   "Essen und Gesellschaft",
+   "Landwirtschaft",
+   "Damals und heute",
+   "Quellen"
+  ],
+  "intro": [
+   "Mesopotamien heißt wörtlich „das Land zwischen den Flüssen“. Gemeint ist das Gebiet an Euphrat, Tigris und ihren Nebenflüssen. Es umfasste Teile des heutigen Irak und seiner Nachbarländer. Über Jahrtausende entstanden hier intensive Landwirtschaft, Städte, Verwaltung und Schrift. Das Essen stand im Mittelpunkt dieser Veränderungen.",
+   "Mahlzeiten versorgten Familien und Arbeiter, Vorräte ernährten Tempel und Paläste, und Speiseopfer gehörten zur Religion. Davon wissen wir aus vielen Quellen: ausgegrabene Öfen und Keramik, Reste von Pflanzen und Tieren, Verwaltungslisten, literarische Texte und eine kleine, besondere Gruppe von Rezepttafeln."
+  ],
+  "how": "So lesen Sie diese Seite: Wir unterscheiden zwischen direkten Belegen, Deutungen der Forschung und modernen Nachbildungen. Nicht alles aus der Vergangenheit lässt sich sicher klären.",
+  "timeI": "Die Jahreszahlen sind ungefähr. Politische Epochen und Essgewohnheiten begannen und endeten nicht gleichzeitig.",
+  "time": [
+   [
+    "Vor etwa 7000 v. Chr.",
+    "Früher Ackerbau im Fruchtbaren Halbmond",
+    "Gemeinschaften in Teilen Südwestasiens bauten Getreide an und hielten zunehmend Herden. Dieser lange Übergang ist älter als die Städte im Süden Mesopotamiens."
+   ],
+   [
+    "ca. 4000–3500 v. Chr.",
+    "Wachsende Siedlungen und Städte",
+    "Im Süden Mesopotamiens schufen Bewässerung, spezialisierte Arbeit und größere Siedlungen die Voraussetzungen für frühe Städte."
+   ],
+   [
+    "Ende des 4. Jahrtausends v. Chr.",
+    "Frühe Schrift und Verwaltung von Lebensmitteln",
+    "Protokeilschriftliche Listen erfassen Waren, Arbeit und Güter großer Einrichtungen. Sie zeigen, wie wichtig die Verwaltung der Ernte war."
+   ],
+   [
+    "ca. 2334–2154 v. Chr.",
+    "Reich von Akkad",
+    "Die Herrscher von Akkad errichteten einen großen Flächenstaat. Nahrung, Abgaben und Versorgung blieben entscheidend für Politik und Wirtschaft."
+   ],
+   [
+    "ca. 2112–2004 v. Chr.",
+    "Dritte Dynastie von Ur",
+    "Archive dokumentieren große Einrichtungen, Arbeit, Vieh und den Transport von Getreide und anderen Vorräten."
+   ],
+   [
+    "ca. 2000–1600 v. Chr.",
+    "Altbabylonische Zeit",
+    "In dieser Zeit wurden mehrere Rezepttexte geschrieben. Sie enthalten Anleitungen für Eintöpfe und Brühen."
+   ],
+   [
+    "um 1750 v. Chr.",
+    "Die Rezepttafel YBC 4644",
+    "Diese altbabylonische Tafel in Yale enthält 25 kurze Rezepte, vor allem für Eintöpfe und Brühen. Die genaue Datierung einzelner Tafeln ist nicht immer sicher."
+   ],
+   [
+    "ca. 900–600 v. Chr.",
+    "Neuassyrisches Reich",
+    "Königsinschriften und Palastreliefs zeigen Hofzeremonien, königliche Pracht und die Versorgung vieler Menschen."
+   ],
+   [
+    "626–539 v. Chr.",
+    "Neubabylonisches Reich",
+    "Babylon wurde Mittelpunkt eines großen Reiches. Tempel, Haushalte, Landwirtschaft und Handel prägten weiter das Leben der Stadt."
+   ],
+   [
+    "539 v. Chr.",
+    "Persische Eroberung Babylons",
+    "Kyros II. nahm Babylon ein. Sprachen, Einrichtungen und Traditionen Mesopotamiens lebten unter der neuen Herrschaft weiter."
+   ]
+  ],
+  "map": [
+   "Wichtige Städte des alten Mesopotamien an Euphrat und Tigris.",
+   "Vereinfachte Skizze, keine genaue historische Karte. Städte, Flussläufe und Grenzen haben sich im Lauf der Zeit verändert.",
+   "Ur war eine bedeutende Stadt im Süden Mesopotamiens. Mit ihr verbinden sich die Dritte Dynastie von Ur und umfangreiche Verwaltungsarchive."
+  ],
+  "city": [
+   "Ninive",
+   "Assur",
+   "Babylon",
+   "Nippur",
+   "Uruk",
+   "Ur"
+  ],
+  "river": [
+   "Tigris",
+   "Euphrat"
+  ],
+  "ing": [
+   [
+    "Getreide",
+    "Gerste war besonders wichtig, auch Weizen wurde angebaut. Getreide wurde gemahlen, gekocht, gebacken oder vergoren."
+   ],
+   [
+    "Gemüse und Hülsenfrüchte",
+    "Texte nennen Zwiebeln, Knoblauch und Lauch sowie Linsen und Kichererbsen. Was es gab, hing von Gegend und Zeit ab."
+   ],
+   [
+    "Obst und Süßes",
+    "Datteln waren im Süden wichtig. Auch Feigen und Trauben sind in der Region belegt. Nicht jede Frucht gab es überall."
+   ],
+   [
+    "Fleisch, Fisch und Milch",
+    "Belegt sind Schafe, Ziegen, Rinder, Schweine, Vögel und Fisch. Milch gehörte zur Viehhaltung. Wie oft jemand Fleisch aß, hing von Rang und Lebenslage ab."
+   ]
+  ],
+  "ingN": "Eine Zutatenliste bedeutet nicht, dass jeder Haushalt all das regelmäßig aß. Texte nennen oft Vorräte von Palästen und Tempeln, nicht das Essen einer einfachen Familie.",
+  "bread": [
+   "Getreide war die Grundlage der Wirtschaft. Aus Gerste und Weizen wurden Mehl und Teig, Brei und andere Speisen. Brot und Bier stehen auch in Verwaltungslisten und bei der Versorgung von Arbeitern.",
+   "Bier entstand durch Gärung von Getreide. In Geschmack, Stärke und Herstellung glich es nicht unbedingt dem heutigen Bier. Es war ein wichtiges Getränk und Nahrungsmittel. Dass es alle jeden Tag tranken, ist damit nicht gesagt."
+  ],
+  "breadN": "Alte Wörter, die wir mit „Brot“ oder „Bier“ übersetzen, können Dinge meinen, die nicht genau zu unseren heutigen Begriffen passen.",
+  "kit": "Archäologen untersuchen Häuser, Feuerstellen, Öfen, Keramik, Mahlsteine und Vorratsräume, um zu verstehen, wie gekocht wurde. Eine einzige typische Küche für ganz Mesopotamien gab es nicht.",
+  "kitC": [
+   [
+    "Feuerstellen und Öfen",
+    "Sie dienten zum Heizen und Kochen. Form und Platz waren verschieden."
+   ],
+   [
+    "Töpfe und Gefäße",
+    "Kochtöpfe, Schalen, Krüge und Serviergefäße zeigen, wie Essen zubereitet, gelagert und verzehrt wurde."
+   ],
+   [
+    "Mahlen und Vorbereiten",
+    "Mahlsteine belegen die Verarbeitung von Getreide. Das war schwere Handarbeit."
+   ]
+  ],
+  "rec": [
+   "Zu den bemerkenswertesten Quellen gehören Rezepttafeln in akkadischer Sprache und Keilschrift. Vier davon liegen in der Babylonian Collection der Yale University: drei aus altbabylonischer Zeit und eine deutlich jüngere. Am bekanntesten ist YBC 4644 mit 25 kurzen Rezepten, vor allem für Eintöpfe und Brühen.",
+   "Die Rezepte nennen Zutaten und Arbeitsschritte, aber oft keine Mengen und Zeiten. Vermutlich waren sie für Köche gedacht, die ihr Handwerk schon kannten. Die Übersetzung ist schwierig, und Lesungen können sich mit neuer Forschung ändern."
+  ],
+  "recN": "Die Tafeln belegen Zutaten, Kombinationen und Arbeitsweisen. Sie zeigen nicht vollständig, was alle Menschen in Mesopotamien aßen.",
+  "recC": [
+   [
+    "Beispiel: Brühe mit Taube und Gewürzen",
+    "Ein Rezept wird so übersetzt: Taube und Fleisch mit Wasser, Fett, Salz, einer Getreidezubereitung, Zwiebel, Lauch und Knoblauch, dazu Kräuter und Milch. Die Lesung einzelner Zutaten ist umstritten."
+   ],
+   [
+    "Heute nachgekocht: Eintopf nach babylonischer Art",
+    "Wer heute kocht, kann Lamm mit Zwiebel, Lauch, Knoblauch, Kräutern und etwas Getreide zum Binden verbinden. Das ist eine moderne Deutung, kein wörtliches altes Rezept."
+   ]
+  ],
+  "soc": [
+   [
+    "Haushalte und Arbeiter",
+    "Verwaltungstexte nennen Rationen für Menschen, die für große Einrichtungen arbeiteten. Das ist wertvoll, aber kein Speiseplan für alle Haushalte."
+   ],
+   [
+    "Paläste und Oberschicht",
+    "Königshöfe verfügten über große Vorräte und viele Arbeitskräfte. Assyrische Palastreliefs zeigen Festmähler. Sie sind königliche Kunst und Selbstdarstellung, keine Momentaufnahmen des Alltags."
+   ],
+   [
+    "Tempel und Opfergaben",
+    "Speisen und Getränke für die Götter gehörten zur Religion. Tempel verwalteten auch Land, Vieh, Arbeiter und Vorräte. Die Einzelheiten unterschieden sich je nach Stadt, Gottheit und Zeit."
+   ]
+  ],
+  "agr": [
+   "Bauern, Hirten, Fischer, Arbeiter, Händler und Verwalter machten die Versorgung möglich. Bewässerung erlaubte Ackerbau, wo es zu wenig regnete. Sie verlangte gemeinsame Arbeit und ständige Pflege. Kanäle und Flüsse waren zugleich Transportwege.",
+   "Boden, Wasser, Klima, Ernte, Lagerung, politische Macht und Handel bestimmten, was es zu essen gab. Der Süden und der Norden hatten sehr unterschiedliche Bedingungen."
+  ],
+  "now": [
+   "Die heutige irakische Küche hat viel gemeinsam mit dem alten Mesopotamien: Getreide und Brot, Datteln, Fisch, Lamm, Gemüse, Kräuter und langsam gekochte Gerichte. Das beweist aber nicht, dass ein heutiges Rezept seit der Antike unverändert ist.",
+   "Küche verändert sich durch Wanderung, Handel, Eroberung, Religion, neue Zutaten und neue Technik. Die gute Frage lautet nicht: „Ist dieses Gericht genau 4.000 Jahre alt?“, sondern: „Welche Ähnlichkeiten sind belegt, und was bleibt offen?“"
+  ],
+  "ev": "So ordnen wir Aussagen ein:",
+  "evC": [
+   [
+    "A · Direkter Beleg",
+    "Ausgegrabener Gegenstand, Inschrift, Tafel, Pflanzenrest oder Tierknochen."
+   ],
+   [
+    "B · Deutung der Forschung",
+    "Schluss, der auf nachvollziehbarer Forschung beruht."
+   ],
+   [
+    "C · Wahrscheinliche Rekonstruktion",
+    "Glaubhafte Erklärung, wenn Belege unvollständig sind."
+   ],
+   [
+    "D · Moderne Deutung",
+    "Heutiges Rezept, Bild oder Vergleich, angeregt durch alte Belege."
+   ]
+  ],
+  "src": "Quellen und weiterführende Links",
+  "note": "Diese Seite ist eine Einführung, keine wissenschaftliche Veröffentlichung. Jahreszahlen sind ungefähr, Übersetzungen sind Deutungen.",
+  "tags": [
+   "Forschungsstand",
+   "Durch Texte belegt",
+   "Geschichtliche Einordnung",
+   "Fund und Text",
+   "Gut belegt",
+   "Alter Text, moderne Übersetzung",
+   "Moderne Deutung"
+  ]
+ },
+ "en": {
+  "kick": "Food · History · Culture · Archaeology",
+  "title": "The Mesopotamian Kitchen",
+  "lead": "History, food and culinary traditions in the cradle of civilisation. A journey from early farming communities to the kitchens and banquet halls of Sumer, Babylonia and Assyria.",
+  "name": "Our restaurant carries the name of this ancient region.",
+  "fig": "Drawing: clay tablet with signs in the style of cuneiform (decoration, not real text)",
+  "contents": "Contents",
+  "menu": "See our menu",
+  "top": "Back to top",
+  "h": [
+   "A kitchen at the heart of civilisation",
+   "A timeline of food and society",
+   "A region between rivers",
+   "What went into the pot?",
+   "Bread, beer and everyday provisions",
+   "Inside the ancient kitchen",
+   "The Babylonian culinary tablets",
+   "Food, status, temples and royal banquets",
+   "Agriculture, irrigation and trade",
+   "Then and now: the culinary legacy",
+   "Evidence and sources"
+  ],
+  "toc": [
+   "Introduction",
+   "Timeline",
+   "Map",
+   "Ingredients",
+   "Bread & beer",
+   "The kitchen",
+   "Ancient recipes",
+   "Food & society",
+   "Agriculture",
+   "Then & now",
+   "Sources"
+  ],
+  "intro": [
+   "Mesopotamia, literally the land between the rivers, refers to the region shaped by the Tigris and Euphrates and their tributaries. It encompassed parts of modern Iraq and neighbouring countries. Over many millennia, communities here developed intensive agriculture, cities, institutions and writing. Food stood at the centre of these changes.",
+   "Meals sustained families and workers, provisions supported temples and palaces, and offerings formed part of religious practice. The evidence comes from many sources: excavated ovens and pottery, plant and animal remains, administrative records, literary texts, and a small but extraordinary group of culinary tablets."
+  ],
+  "how": "How to read this page: we distinguish direct evidence from scholarly interpretation and modern reconstruction. The past is not always fully recoverable.",
+  "timeI": "These dates are approximate. Political periods and culinary practices did not begin or end neatly together.",
+  "time": [
+   [
+    "Before c. 7000 BCE",
+    "Early farming in the wider Fertile Crescent",
+    "Communities in parts of Southwest Asia cultivated cereals and increasingly managed herds. This long transition predates the cities of southern Mesopotamia."
+   ],
+   [
+    "c. 4000–3500 BCE",
+    "Growing settlements and urban institutions",
+    "In southern Mesopotamia, irrigation, specialised labour and expanding settlements helped create the conditions for early cities."
+   ],
+   [
+    "Late 4th millennium BCE",
+    "Early writing and food administration",
+    "Proto-cuneiform records include accounts of commodities, labour and institutional goods. They reveal the importance of managing agricultural products."
+   ],
+   [
+    "c. 2334–2154 BCE",
+    "Akkadian Empire",
+    "Akkadian rulers established a large territorial state. Food production, taxation and provisioning remained vital to political and economic life."
+   ],
+   [
+    "c. 2112–2004 BCE",
+    "Third Dynasty of Ur",
+    "Administrative archives document large institutions, labour, livestock and the movement of grain and other provisions."
+   ],
+   [
+    "c. 2000–1600 BCE",
+    "Old Babylonian period",
+    "Several culinary manuscripts were copied in this broad period. They preserve instructions for preparing stews and broths."
+   ],
+   [
+    "around 1750 BCE",
+    "Yale culinary tablet YBC 4644",
+    "This Old Babylonian tablet contains 25 short recipes, mostly for stews and broths. The exact dating of individual manuscripts is not always precise."
+   ],
+   [
+    "c. 900–600 BCE",
+    "Neo-Assyrian Empire",
+    "Royal inscriptions and palace reliefs provide evidence for court ceremony, royal display and large-scale provisioning."
+   ],
+   [
+    "626–539 BCE",
+    "Neo-Babylonian Empire",
+    "Babylon became the centre of a major empire. Temples, households, agriculture and commerce continued to organise urban life."
+   ],
+   [
+    "539 BCE",
+    "Persian conquest of Babylon",
+    "Babylon was taken by Cyrus II. Mesopotamian languages, institutions and traditions continued under new imperial rule."
+   ]
+  ],
+  "map": [
+   "Key cities of ancient Mesopotamia on the Euphrates and Tigris.",
+   "A simplified sketch, not a surveyed historical map. City locations, river courses and boundaries changed over time.",
+   "Ur was an important southern Mesopotamian city, associated with the Third Dynasty of Ur and extensive administrative archives."
+  ],
+  "city": [
+   "Nineveh",
+   "Assur",
+   "Babylon",
+   "Nippur",
+   "Uruk",
+   "Ur"
+  ],
+  "river": [
+   "Tigris",
+   "Euphrates"
+  ],
+  "ing": [
+   [
+    "Cereals",
+    "Barley was especially important; wheat was also cultivated. Grain could be ground, boiled, baked or fermented."
+   ],
+   [
+    "Vegetables and pulses",
+    "Texts mention onions, garlic and leeks, as well as lentils and chickpeas. Availability varied by region and period."
+   ],
+   [
+    "Fruit and sweeteners",
+    "Dates were important in southern Mesopotamia. Figs and grapes are also documented in the wider region. Not every fruit was available everywhere."
+   ],
+   [
+    "Meat, fish and dairy",
+    "Sheep, goats, cattle, pigs, birds and fish appear in the evidence. Milk was part of animal economies; access to meat varied with status and circumstance."
+   ]
+  ],
+  "ingN": "A list of ingredients does not mean every household ate all of them regularly. Texts may record palace or temple provisions rather than an average family diet.",
+  "bread": [
+   "Grain was central to Mesopotamian economies. Barley and wheat could be processed into flour and dough, or prepared as porridges and other foods. Bread and beer also appear in institutional records and systems of worker provisioning.",
+   "Beer was made by fermenting grain-based preparations. It was not necessarily identical in taste, strength or production to modern beer. It was an important beverage and food product, but that does not mean everyone drank it every day."
+  ],
+  "breadN": "Ancient words translated as “bread” or “beer” can cover products that do not map perfectly onto modern categories.",
+  "kit": "Archaeologists study houses, hearths, ovens, pottery, grinding stones and storage to understand food preparation. No single kitchen layout represents all Mesopotamian places, periods or social groups.",
+  "kitC": [
+   [
+    "Hearths and ovens",
+    "Fire installations were used for heating and cooking. Their form and placement varied."
+   ],
+   [
+    "Pottery and vessels",
+    "Cooking pots, bowls, jars and serving vessels help archaeologists investigate how food was prepared, stored and eaten."
+   ],
+   [
+    "Grinding and preparation",
+    "Grinding stones and related tools show how grain was processed. Preparation was labour-intensive and often done by hand."
+   ]
+  ],
+  "rec": [
+   "Among the most remarkable sources are culinary tablets written in Akkadian using cuneiform. Four are held in the Yale Babylonian Collection: three from the Old Babylonian period and one much later. YBC 4644 is the best known and contains 25 short recipes, mainly for stews and broths.",
+   "The recipes name ingredients and actions but often omit quantities and timings. They were likely intended for cooks who already possessed practical knowledge. Translation can be difficult, and scholarly readings may change as research develops."
+  ],
+  "recN": "The tablets document named ingredients, combinations and culinary procedures. They do not provide a complete picture of what every Mesopotamian ate.",
+  "recC": [
+   [
+    "Example: a broth with pigeon and aromatics",
+    "One recipe has been translated as a preparation of pigeon, meat, water, fat, salt, a grain preparation, onion, leek and garlic, with herbs and milk. The reading of some ingredients is debated."
+   ],
+   [
+    "Modern recreation: a Babylonian-inspired stew",
+    "A contemporary cook might combine lamb with onion, leek, garlic, herbs and a grain thickener. This is a modern interpretation, not a verbatim ancient recipe."
+   ]
+  ],
+  "soc": [
+   [
+    "Households and workers",
+    "Administrative texts document rations for people working for large institutions. Such records are valuable, but they are not a universal menu for all households."
+   ],
+   [
+    "Palaces and elites",
+    "Royal courts could mobilise substantial supplies and labour. Assyrian palace reliefs depict banquets and ceremonies. They are royal art and political representation, not candid pictures of everyday meals."
+   ],
+   [
+    "Temples and offerings",
+    "Food and drink offerings formed part of religious practice. Temples also managed land, livestock, workers and stores. The details varied between cities, deities and periods."
+   ]
+  ],
+  "agr": [
+   "Mesopotamian food systems depended on farmers, herders, fishers, labourers, merchants and administrators. Irrigation supported cultivation where rainfall was unreliable, but it required collective work and maintenance. Canals and rivers also served as transport routes.",
+   "Food supply was shaped by soil, water, climate, harvests, storage, political power and exchange with neighbouring regions. Southern and northern Mesopotamia had different environments and agricultural possibilities."
+  ],
+  "now": [
+   "Modern Iraqi cuisine offers rich points of comparison with ancient Mesopotamian foodways: grains and breads, dates, fish, lamb, vegetables, herbs and slow-cooked dishes. These parallels are meaningful, but they do not prove that a present-day recipe has been passed on unchanged since antiquity.",
+   "Food traditions evolve through migration, trade, conquest, religion, new ingredients and changing technologies. The good question is not “Is this dish exactly 4,000 years old?” but “What similarities can be documented, and what remains uncertain?”"
+  ],
+  "ev": "How we assess claims:",
+  "evC": [
+   [
+    "A · Direct evidence",
+    "Excavated object, inscription, tablet, botanical remain or animal bone."
+   ],
+   [
+    "B · Academic interpretation",
+    "Conclusion supported by identifiable scholarly research."
+   ],
+   [
+    "C · Probable reconstruction",
+    "Plausible account where evidence is incomplete."
+   ],
+   [
+    "D · Modern interpretation",
+    "Contemporary recipe, illustration or analogy inspired by ancient evidence."
+   ]
+  ],
+  "src": "Sources and further reading",
+  "note": "This page is an introduction, not an academic publication. Dates are approximate and translations are interpretive.",
+  "tags": [
+   "Academic synthesis",
+   "Textually documented",
+   "Historical chronology",
+   "Artefact and text",
+   "Strong evidence",
+   "Ancient text, modern translation",
+   "Modern interpretation"
+  ]
+ },
+ "tr": {
+  "kick": "Yemek · Tarih · Kültür · Arkeoloji",
+  "title": "Mezopotamya Mutfağı",
+  "lead": "Uygarlığın beşiğinde tarih, yemek ve mutfak gelenekleri. İlk çiftçi topluluklarından Sümer, Babil ve Asur'un mutfaklarına ve ziyafet salonlarına bir yolculuk.",
+  "name": "Restoranımız bu eski bölgenin adını taşıyor.",
+  "fig": "Çizim: çivi yazısı tarzında işaretler taşıyan kil tablet (süsleme, gerçek metin değil)",
+  "contents": "İçindekiler",
+  "menu": "Menümüze bakın",
+  "top": "Yukarı dön",
+  "h": [
+   "Uygarlığın kalbinde bir mutfak",
+   "Yemek ve toplum: zaman çizelgesi",
+   "Nehirler arasındaki ülke",
+   "Tencereye ne girerdi?",
+   "Ekmek, bira ve günlük erzak",
+   "Eski mutfağın içi",
+   "Babil yemek tabletleri",
+   "Yemek, statü ve tapınaklar",
+   "Tarım, sulama ve ticaret",
+   "Dün ve bugün",
+   "Kanıtlar ve kaynaklar"
+  ],
+  "toc": [
+   "Giriş",
+   "Zaman çizelgesi",
+   "Harita",
+   "Malzemeler",
+   "Ekmek ve bira",
+   "Mutfak",
+   "Eski tarifler",
+   "Yemek ve toplum",
+   "Tarım",
+   "Dün ve bugün",
+   "Kaynaklar"
+  ],
+  "intro": [
+   "Mezopotamya, kelime anlamıyla “nehirler arasındaki ülke”, Dicle ile Fırat'ın ve kollarının şekillendirdiği bölgedir. Bugünkü Irak'ın ve komşu ülkelerin bazı kısımlarını kapsıyordu. Binlerce yıl boyunca burada yoğun tarım, şehirler, kurumlar ve yazı gelişti. Yemek bu değişimlerin merkezindeydi.",
+   "Yemekler aileleri ve işçileri besledi, erzak tapınakları ve sarayları ayakta tuttu, sunular dinî yaşamın parçasıydı. Bilgilerimiz birçok kaynaktan gelir: kazılarda bulunan fırınlar ve çanak çömlek, bitki ve hayvan kalıntıları, idari kayıtlar, edebî metinler ve küçük ama olağanüstü bir grup yemek tableti."
+  ],
+  "how": "Bu sayfa nasıl okunmalı: Doğrudan kanıtları, bilimsel yorumları ve modern canlandırmaları birbirinden ayırıyoruz. Geçmişin her ayrıntısı kesin olarak bilinemez.",
+  "timeI": "Tarihler yaklaşıktır. Siyasi dönemler ile mutfak alışkanlıkları aynı anda başlayıp bitmedi.",
+  "time": [
+   [
+    "Yaklaşık MÖ 7000 öncesi",
+    "Bereketli Hilal'de ilk tarım",
+    "Güneybatı Asya'nın bazı yerlerinde topluluklar tahıl yetiştirdi ve giderek daha çok sürü besledi. Bu uzun geçiş, Güney Mezopotamya şehirlerinden daha eskidir."
+   ],
+   [
+    "yaklaşık MÖ 4000–3500",
+    "Büyüyen yerleşimler ve şehirler",
+    "Güney Mezopotamya'da sulama, uzmanlaşmış iş gücü ve büyüyen yerleşimler ilk şehirlerin koşullarını hazırladı."
+   ],
+   [
+    "MÖ 4. binyılın sonu",
+    "İlk yazı ve gıda yönetimi",
+    "Ön çivi yazısı kayıtları malları, iş gücünü ve kurumların eşyalarını listeler. Tarım ürünlerini yönetmenin ne kadar önemli olduğunu gösterir."
+   ],
+   [
+    "yaklaşık MÖ 2334–2154",
+    "Akad İmparatorluğu",
+    "Akad hükümdarları geniş bir devlet kurdu. Gıda üretimi, vergi ve erzak siyaset ve ekonomi için hayatî kaldı."
+   ],
+   [
+    "yaklaşık MÖ 2112–2004",
+    "Üçüncü Ur Hanedanı",
+    "İdari arşivler büyük kurumları, iş gücünü, hayvanları ve tahıl ile diğer erzakın taşınmasını belgeler."
+   ],
+   [
+    "yaklaşık MÖ 2000–1600",
+    "Eski Babil dönemi",
+    "Bu dönemde birkaç yemek metni yazıldı. Yahni ve et suyu hazırlama talimatları içerirler."
+   ],
+   [
+    "MÖ 1750 civarı",
+    "Yemek tableti YBC 4644",
+    "Yale'deki bu Eski Babil tableti, çoğu yahni ve et suyu için 25 kısa tarif içerir. Tek tek tabletlerin tarihi her zaman kesin değildir."
+   ],
+   [
+    "yaklaşık MÖ 900–600",
+    "Yeni Asur İmparatorluğu",
+    "Kraliyet yazıtları ve saray kabartmaları saray törenlerini, krallık gösterişini ve büyük çaplı erzak düzenini gösterir."
+   ],
+   [
+    "MÖ 626–539",
+    "Yeni Babil İmparatorluğu",
+    "Babil büyük bir imparatorluğun merkezi oldu. Tapınaklar, haneler, tarım ve ticaret şehir yaşamını düzenlemeye devam etti."
+   ],
+   [
+    "MÖ 539",
+    "Perslerin Babil'i alması",
+    "Babil, II. Kiros tarafından alındı. Mezopotamya dilleri, kurumları ve gelenekleri yeni yönetim altında sürdü."
+   ]
+  ],
+  "map": [
+   "Eski Mezopotamya'nın Fırat ve Dicle üzerindeki önemli şehirleri.",
+   "Basitleştirilmiş çizimdir, ölçülü bir tarihî harita değildir. Şehirler, nehir yatakları ve sınırlar zamanla değişti.",
+   "Ur, Güney Mezopotamya'nın önemli bir şehriydi. Üçüncü Ur Hanedanı ve geniş idari arşivlerle anılır."
+  ],
+  "city": [
+   "Ninova",
+   "Asur",
+   "Babil",
+   "Nippur",
+   "Uruk",
+   "Ur"
+  ],
+  "river": [
+   "Dicle",
+   "Fırat"
+  ],
+  "ing": [
+   [
+    "Tahıllar",
+    "Arpa özellikle önemliydi, buğday da yetiştirilirdi. Tahıl öğütülür, haşlanır, pişirilir veya mayalanırdı."
+   ],
+   [
+    "Sebzeler ve baklagiller",
+    "Metinlerde soğan, sarımsak ve pırasa ile mercimek ve nohut geçer. Neyin bulunduğu bölgeye ve döneme göre değişirdi."
+   ],
+   [
+    "Meyve ve tatlandırıcılar",
+    "Güneyde hurma önemliydi. Bölgede incir ve üzüm de belgelenmiştir. Her meyve her yerde bulunmazdı."
+   ],
+   [
+    "Et, balık ve süt",
+    "Koyun, keçi, sığır, domuz, kuş ve balık kanıtlarda görülür. Süt hayvancılığın parçasıydı. Ete ulaşmak statüye ve koşullara bağlıydı."
+   ]
+  ],
+  "ingN": "Bir malzeme listesi, her evin bunları düzenli yediği anlamına gelmez. Metinler çoğu zaman saray veya tapınak erzakını kaydeder, sıradan bir ailenin sofrasını değil.",
+  "bread": [
+   "Tahıl, Mezopotamya ekonomisinin temeliydi. Arpa ve buğdaydan un, hamur, lapa ve başka yiyecekler yapılırdı. Ekmek ve bira kurum kayıtlarında ve işçilerin erzakında da geçer.",
+   "Bira, tahılın mayalanmasıyla yapılırdı. Tadı, sertliği ve yapılışı bugünkü biradan farklı olabilirdi. Önemli bir içecek ve besindi; ama bu, herkesin her gün içtiği anlamına gelmez."
+  ],
+  "breadN": "“Ekmek” veya “bira” diye çevrilen eski kelimeler, bugünkü kavramlara tam uymayan ürünleri de anlatabilir.",
+  "kit": "Arkeologlar yemeğin nasıl hazırlandığını anlamak için evleri, ocakları, fırınları, çanak çömleği, öğütme taşlarını ve depoları inceler. Tüm Mezopotamya için tek bir mutfak düzeni yoktu.",
+  "kitC": [
+   [
+    "Ocaklar ve fırınlar",
+    "Isınmak ve pişirmek için kullanılırdı. Biçimleri ve yerleri değişirdi."
+   ],
+   [
+    "Çanak çömlek",
+    "Tencereler, kâseler, küpler ve servis kapları yemeğin nasıl hazırlandığını, saklandığını ve yendiğini gösterir."
+   ],
+   [
+    "Öğütme ve hazırlık",
+    "Öğütme taşları tahılın işlendiğini gösterir. Bu iş emek isterdi ve çoğunlukla elle yapılırdı."
+   ]
+  ],
+  "rec": [
+   "En dikkat çekici kaynaklar arasında Akadca ve çivi yazısıyla yazılmış yemek tabletleri vardır. Dördü Yale Üniversitesi'nin Babylonian Collection koleksiyonundadır: üçü Eski Babil döneminden, biri çok daha geç. En bilineni, çoğu yahni ve et suyu olan 25 kısa tarifle YBC 4644'tür.",
+   "Tarifler malzemeleri ve işlemleri sayar, ama çoğu zaman miktar ve süre vermez. Büyük olasılıkla işini bilen aşçılar için yazılmışlardı. Çeviri zordur ve yeni araştırmalarla değişebilir."
+  ],
+  "recN": "Tabletler malzemeleri, birleşimleri ve pişirme yöntemlerini belgeler. Mezopotamya'daki herkesin ne yediğini eksiksiz göstermez.",
+  "recC": [
+   [
+    "Örnek: güvercinli ve baharatlı et suyu",
+    "Bir tarif şöyle çevrilir: güvercin, et, su, yağ, tuz, tahıl karışımı, soğan, pırasa ve sarımsak; ayrıca otlar ve süt. Bazı malzemelerin okunuşu tartışmalıdır."
+   ],
+   [
+    "Bugünkü yorum: Babil esintili yahni",
+    "Bugün bir aşçı kuzu etini soğan, pırasa, sarımsak, otlar ve kıvam için biraz tahılla birleştirebilir. Bu modern bir yorumdur, birebir eski tarif değildir."
+   ]
+  ],
+  "soc": [
+   [
+    "Haneler ve işçiler",
+    "İdari metinler büyük kurumlarda çalışanların erzakını kaydeder. Değerlidirler, ama tüm evlerin menüsü değildirler."
+   ],
+   [
+    "Saraylar ve seçkinler",
+    "Kraliyet sarayları büyük erzak ve iş gücü toplayabilirdi. Asur saray kabartmaları ziyafetleri gösterir. Bunlar kraliyet sanatı ve gösterişidir, günlük yemeklerin fotoğrafı değildir."
+   ],
+   [
+    "Tapınaklar ve sunular",
+    "Yiyecek ve içecek sunuları dinin parçasıydı. Tapınaklar toprak, hayvan, işçi ve depoları da yönetirdi. Ayrıntılar şehre, tanrıya ve döneme göre değişirdi."
+   ]
+  ],
+  "agr": [
+   "Gıda düzeni çiftçilere, çobanlara, balıkçılara, işçilere, tüccarlara ve yöneticilere dayanıyordu. Yağmurun yetmediği yerlerde sulama tarımı mümkün kıldı, ama ortak emek ve bakım gerektirdi. Kanallar ve nehirler taşıma yoluydu.",
+   "Toprak, su, iklim, hasat, depolama, siyasi güç ve komşu bölgelerle ticaret gıdayı belirledi. Güney ve Kuzey Mezopotamya'nın koşulları farklıydı."
+  ],
+  "now": [
+   "Bugünkü Irak mutfağı eski Mezopotamya ile pek çok benzerlik taşır: tahıl ve ekmek, hurma, balık, kuzu, sebze, otlar ve ağır ağır pişen yemekler. Ama bu, bugünkü bir tarifin antik çağdan beri değişmeden geldiğini kanıtlamaz.",
+   "Mutfak göçle, ticaretle, fetihle, dinle, yeni malzemelerle ve teknikle değişir. Doğru soru “Bu yemek tam 4.000 yıllık mı?” değil, “Hangi benzerlikler belgelenebilir, ne belirsiz kalır?” sorusudur."
+  ],
+  "ev": "Bilgileri şöyle değerlendiriyoruz:",
+  "evC": [
+   [
+    "A · Doğrudan kanıt",
+    "Kazıda bulunan eşya, yazıt, tablet, bitki kalıntısı veya hayvan kemiği."
+   ],
+   [
+    "B · Bilimsel yorum",
+    "İzlenebilir araştırmaya dayanan sonuç."
+   ],
+   [
+    "C · Olası canlandırma",
+    "Kanıtlar eksik olduğunda inandırıcı açıklama."
+   ],
+   [
+    "D · Modern yorum",
+    "Eski kanıtlardan esinlenen bugünkü tarif, resim veya benzetme."
+   ]
+  ],
+  "src": "Kaynaklar ve ek okuma",
+  "note": "Bu sayfa bir giriştir, bilimsel yayın değildir. Tarihler yaklaşıktır, çeviriler yorumdur.",
+  "tags": [
+   "Araştırma özeti",
+   "Metinlerle belgeli",
+   "Tarihsel sıralama",
+   "Buluntu ve metin",
+   "Güçlü kanıt",
+   "Eski metin, modern çeviri",
+   "Modern yorum"
+  ]
+ },
+ "ar": {
+  "kick": "طعام · تاريخ · ثقافة · آثار",
+  "title": "مطبخ بلاد الرافدين",
+  "lead": "تاريخ الطعام وتقاليد الطهي في مهد الحضارة. رحلة من أوائل المزارعين إلى مطابخ وقاعات ولائم سومر وبابل وآشور.",
+  "name": "يحمل مطعمنا اسم هذه المنطقة العريقة.",
+  "fig": "رسم: لوح طيني بعلامات على طراز الخط المسماري (للزينة وليس نصًا حقيقيًا)",
+  "contents": "المحتويات",
+  "menu": "إلى قائمة الطعام",
+  "top": "إلى الأعلى",
+  "h": [
+   "مطبخ في قلب الحضارة",
+   "الطعام والمجتمع عبر الزمن",
+   "الأرض بين النهرين",
+   "ماذا كان يوضع في القدر؟",
+   "الخبز والبيرة والمؤن اليومية",
+   "داخل المطبخ القديم",
+   "ألواح الطبخ البابلية",
+   "الطعام والمكانة والمعابد",
+   "الزراعة والري والتجارة",
+   "بين الأمس واليوم",
+   "الأدلة والمصادر"
+  ],
+  "toc": [
+   "مقدمة",
+   "الخط الزمني",
+   "الخريطة",
+   "المكونات",
+   "الخبز والبيرة",
+   "المطبخ",
+   "وصفات قديمة",
+   "الطعام والمجتمع",
+   "الزراعة",
+   "الأمس واليوم",
+   "المصادر"
+  ],
+  "intro": [
+   "تعني كلمة ميزوبوتاميا حرفيًا «الأرض بين النهرين»، وهي المنطقة التي شكّلها دجلة والفرات وروافدهما. شملت أجزاء من العراق الحالي والبلدان المجاورة. وعلى مدى آلاف السنين نشأت هنا الزراعة الكثيفة والمدن والمؤسسات والكتابة، وكان الطعام في قلب هذه التحولات.",
+   "غذّت الوجبات العائلات والعمال، ودعمت المؤن المعابد والقصور، وكانت القرابين جزءًا من الحياة الدينية. تأتي معرفتنا من مصادر كثيرة: أفران وفخار من الحفريات، وبقايا نباتات وحيوانات، وسجلات إدارية، ونصوص أدبية، ومجموعة صغيرة استثنائية من ألواح الطبخ."
+  ],
+  "how": "كيف تُقرأ هذه الصفحة: نميّز بين الدليل المباشر وتفسير الباحثين وإعادة التصور الحديثة. فالماضي لا يمكن استعادته كاملًا دائمًا.",
+  "timeI": "التواريخ تقريبية. لم تبدأ الحقب السياسية وعادات الطعام ولم تنتهِ في الوقت نفسه.",
+  "time": [
+   [
+    "قبل نحو 7000 ق.م",
+    "الزراعة المبكرة في الهلال الخصيب",
+    "زرعت جماعات في أجزاء من جنوب غرب آسيا الحبوب وربّت القطعان بشكل متزايد. وهذا التحول الطويل أقدم من مدن جنوب بلاد الرافدين."
+   ],
+   [
+    "نحو 4000–3500 ق.م",
+    "نمو المستوطنات والمدن",
+    "في جنوب بلاد الرافدين هيأ الري والعمل المتخصص وتوسع المستوطنات الظروف لنشوء المدن الأولى."
+   ],
+   [
+    "أواخر الألف الرابع ق.م",
+    "بدايات الكتابة وإدارة الغذاء",
+    "تضم السجلات المسمارية الأولى قوائم بالسلع والعمل وممتلكات المؤسسات، وتُظهر أهمية إدارة المحاصيل."
+   ],
+   [
+    "نحو 2334–2154 ق.م",
+    "الإمبراطورية الأكادية",
+    "أقام ملوك أكاد دولة واسعة. وظل إنتاج الغذاء والضرائب والتموين أساسيًا للسياسة والاقتصاد."
+   ],
+   [
+    "نحو 2112–2004 ق.م",
+    "سلالة أور الثالثة",
+    "توثق المحفوظات الإدارية المؤسسات الكبرى والعمل والماشية ونقل الحبوب وغيرها من المؤن."
+   ],
+   [
+    "نحو 2000–1600 ق.م",
+    "العصر البابلي القديم",
+    "كُتبت في هذه الفترة عدة نصوص للطبخ، وفيها تعليمات لإعداد اليخنات والمرق."
+   ],
+   [
+    "نحو 1750 ق.م",
+    "لوح الطبخ YBC 4644",
+    "يحتوي هذا اللوح البابلي القديم في جامعة ييل على 25 وصفة قصيرة، معظمها ليخنات ومرق. ولا يكون تأريخ كل لوح دقيقًا دائمًا."
+   ],
+   [
+    "نحو 900–600 ق.م",
+    "الإمبراطورية الآشورية الحديثة",
+    "تقدم النقوش الملكية ومنحوتات القصور أدلة على مراسم البلاط والأبهة الملكية والتموين الواسع."
+   ],
+   [
+    "626–539 ق.م",
+    "الإمبراطورية البابلية الحديثة",
+    "أصبحت بابل مركز إمبراطورية كبرى. وظلت المعابد والبيوت والزراعة والتجارة تنظم حياة المدينة."
+   ],
+   [
+    "539 ق.م",
+    "الفتح الفارسي لبابل",
+    "استولى كورش الثاني على بابل. واستمرت لغات بلاد الرافدين ومؤسساتها وتقاليدها تحت الحكم الجديد."
+   ]
+  ],
+  "map": [
+   "مدن مهمة في بلاد الرافدين القديمة على الفرات ودجلة.",
+   "رسم مبسط وليس خريطة تاريخية دقيقة. تغيرت مواقع المدن ومجاري الأنهار والحدود مع الزمن.",
+   "كانت أور مدينة مهمة في جنوب بلاد الرافدين، وترتبط بسلالة أور الثالثة وبمحفوظات إدارية واسعة."
+  ],
+  "city": [
+   "نينوى",
+   "آشور",
+   "بابل",
+   "نيبور",
+   "أوروك",
+   "أور"
+  ],
+  "river": [
+   "دجلة",
+   "الفرات"
+  ],
+  "ing": [
+   [
+    "الحبوب",
+    "كان الشعير مهمًا بشكل خاص، وزُرع القمح أيضًا. وكانت الحبوب تُطحن أو تُسلق أو تُخبز أو تُخمّر."
+   ],
+   [
+    "الخضار والبقوليات",
+    "تذكر النصوص البصل والثوم والكراث، وكذلك العدس والحمص. واختلف المتوفر بحسب المنطقة والزمن."
+   ],
+   [
+    "الفاكهة والمحليات",
+    "كان التمر مهمًا في الجنوب. كما وُثّق التين والعنب في المنطقة. ولم تكن كل فاكهة متوفرة في كل مكان."
+   ],
+   [
+    "اللحم والسمك والألبان",
+    "تظهر في الأدلة الأغنام والماعز والأبقار والخنازير والطيور والأسماك. وكان الحليب جزءًا من تربية الحيوان، أما اللحم فاعتمد على المكانة والظروف."
+   ]
+  ],
+  "ingN": "لا تعني قائمة المكونات أن كل بيت كان يأكلها بانتظام. فالنصوص تسجل غالبًا مؤن القصور والمعابد لا طعام الأسرة العادية.",
+  "bread": [
+   "كانت الحبوب أساس اقتصاد بلاد الرافدين. صُنع من الشعير والقمح الدقيق والعجين والعصيدة وأطعمة أخرى. ويظهر الخبز والبيرة أيضًا في سجلات المؤسسات وفي تموين العمال.",
+   "صُنعت البيرة بتخمير الحبوب، ولم تكن بالضرورة مثل بيرة اليوم في الطعم أو القوة أو طريقة الصنع. كانت شرابًا وغذاءً مهمًا، لكن هذا لا يعني أن الجميع شربها كل يوم."
+  ],
+  "breadN": "قد تشير الكلمات القديمة التي تُترجم إلى «خبز» أو «بيرة» إلى منتجات لا تطابق مفاهيمنا الحديثة تمامًا.",
+  "kit": "يدرس علماء الآثار البيوت والمواقد والأفران والفخار وأحجار الطحن والمخازن لفهم إعداد الطعام. ولم يكن هناك شكل واحد للمطبخ في كل بلاد الرافدين.",
+  "kitC": [
+   [
+    "المواقد والأفران",
+    "استُخدمت للتدفئة والطهي، واختلف شكلها ومكانها."
+   ],
+   [
+    "الفخار والأواني",
+    "تساعد القدور والأوعية والجرار وأواني التقديم على فهم إعداد الطعام وتخزينه وتناوله."
+   ],
+   [
+    "الطحن والتحضير",
+    "تدل أحجار الطحن على معالجة الحبوب. وكان ذلك عملًا شاقًا يُنجز غالبًا باليد."
+   ]
+  ],
+  "rec": [
+   "من أبرز المصادر ألواح طبخ كُتبت باللغة الأكادية والخط المسماري. توجد أربعة منها في مجموعة بابل بجامعة ييل: ثلاثة من العصر البابلي القديم وواحد أحدث بكثير. وأشهرها YBC 4644 الذي يضم 25 وصفة قصيرة، معظمها ليخنات ومرق.",
+   "تذكر الوصفات المكونات والخطوات، لكنها كثيرًا ما تهمل الكميات والأوقات. والأرجح أنها كُتبت لطهاة يعرفون عملهم. والترجمة صعبة وقد تتغير القراءات مع تقدم البحث."
+  ],
+  "recN": "توثق الألواح مكونات وتركيبات وطرق طهي، لكنها لا تقدم صورة كاملة عما أكله كل سكان بلاد الرافدين.",
+  "recC": [
+   [
+    "مثال: مرق بالحمام والمنكهات",
+    "تُرجمت إحدى الوصفات كتحضير من الحمام واللحم والماء والدهن والملح وخليط حبوب والبصل والكراث والثوم مع أعشاب وحليب. وقراءة بعض المكونات موضع نقاش."
+   ],
+   [
+    "بلمسة حديثة: يخنة مستوحاة من بابل",
+    "يمكن لطاهٍ اليوم أن يجمع لحم الضأن مع البصل والكراث والثوم والأعشاب وبعض الحبوب لتكثيف المرق. هذا تفسير حديث وليس وصفة قديمة حرفية."
+   ]
+  ],
+  "soc": [
+   [
+    "البيوت والعمال",
+    "توثق النصوص الإدارية حصص العاملين في المؤسسات الكبرى. وهي قيّمة، لكنها ليست قائمة طعام لكل البيوت."
+   ],
+   [
+    "القصور والنخبة",
+    "كانت البلاطات الملكية تحشد مؤنًا وعمالة كبيرة. وتصور منحوتات القصور الآشورية الولائم، وهي فن ملكي وتمثيل سياسي وليست صورًا عفوية للوجبات اليومية."
+   ],
+   [
+    "المعابد والقرابين",
+    "كانت قرابين الطعام والشراب جزءًا من الدين. وأدارت المعابد أيضًا الأراضي والماشية والعمال والمخازن. واختلفت التفاصيل بحسب المدينة والإله والزمن."
+   ]
+  ],
+  "agr": [
+   "اعتمد الغذاء على المزارعين والرعاة والصيادين والعمال والتجار والإداريين. وأتاح الري الزراعة حيث كانت الأمطار غير كافية، لكنه تطلب عملًا جماعيًا وصيانة. وكانت القنوات والأنهار طرقًا للنقل أيضًا.",
+   "تأثر الغذاء بالتربة والماء والمناخ والمحصول والتخزين والسلطة السياسية والتبادل مع المناطق المجاورة. واختلفت ظروف الجنوب عن الشمال."
+  ],
+  "now": [
+   "يقدم المطبخ العراقي اليوم أوجه شبه كثيرة مع بلاد الرافدين القديمة: الحبوب والخبز والتمر والسمك ولحم الضأن والخضار والأعشاب والأطباق المطهوة ببطء. لكن هذا لا يثبت أن وصفة حديثة انتقلت دون تغيير منذ العصور القديمة.",
+   "تتطور تقاليد الطعام بالهجرة والتجارة والفتوحات والدين والمكونات الجديدة والتقنيات. والسؤال الجيد ليس «هل عمر هذا الطبق 4000 سنة تمامًا؟» بل «ما أوجه الشبه التي يمكن توثيقها، وما الذي يبقى غير مؤكد؟»"
+  ],
+  "ev": "كيف نقيّم المعلومات:",
+  "evC": [
+   [
+    "أ · دليل مباشر",
+    "قطعة من الحفريات أو نقش أو لوح أو بقايا نبات أو عظم حيوان."
+   ],
+   [
+    "ب · تفسير علمي",
+    "استنتاج يستند إلى بحث علمي معروف."
+   ],
+   [
+    "ج · إعادة تصور مرجحة",
+    "تفسير معقول عندما تكون الأدلة ناقصة."
+   ],
+   [
+    "د · تفسير حديث",
+    "وصفة أو رسم أو مقارنة معاصرة مستوحاة من أدلة قديمة."
+   ]
+  ],
+  "src": "المصادر وقراءات إضافية",
+  "note": "هذه الصفحة مقدمة وليست منشورًا علميًا. التواريخ تقريبية والترجمات تفسيرية.",
+  "tags": [
+   "خلاصة بحثية",
+   "موثق بالنصوص",
+   "تسلسل تاريخي",
+   "قطعة أثرية ونص",
+   "دليل قوي",
+   "نص قديم وترجمة حديثة",
+   "تفسير حديث"
+  ]
+ },
+ "zh": {
+  "kick": "饮食 · 历史 · 文化 · 考古",
+  "title": "美索不达米亚的厨房",
+  "lead": "文明摇篮中的历史、饮食与烹饪传统。从早期农耕社群，走进苏美尔、巴比伦和亚述的厨房与宴会厅。",
+  "name": "我们的餐厅以这片古老的土地命名。",
+  "fig": "绘图：带有楔形文字风格符号的泥板（装饰图，并非真实文字）",
+  "contents": "目录",
+  "menu": "查看菜单",
+  "top": "返回顶部",
+  "h": [
+   "文明中心的厨房",
+   "饮食与社会年表",
+   "两河之间的土地",
+   "锅里放什么？",
+   "面包、啤酒与日常口粮",
+   "走进古代厨房",
+   "巴比伦食谱泥板",
+   "饮食、地位与神庙",
+   "农业、灌溉与贸易",
+   "古今之间",
+   "证据与资料来源"
+  ],
+  "toc": [
+   "简介",
+   "年表",
+   "地图",
+   "食材",
+   "面包与啤酒",
+   "厨房",
+   "古老食谱",
+   "饮食与社会",
+   "农业",
+   "古今",
+   "资料来源"
+  ],
+  "intro": [
+   "“美索不达米亚”字面意思是“两河之间的土地”，指底格里斯河、幼发拉底河及其支流塑造的地区，包括今天伊拉克和邻国的部分地区。数千年间，这里发展出集约农业、城市、机构和文字，而饮食正处于这些变化的中心。",
+   "餐食养活家庭和工人，物资供给神庙和宫殿，供品则是宗教生活的一部分。我们的知识来自多种资料：出土的炉灶和陶器、动植物遗存、行政记录、文学作品，以及一小组非凡的食谱泥板。"
+  ],
+  "how": "阅读说明：我们区分直接证据、学术解释和现代复原。过去并不总能被完全还原。",
+  "timeI": "年代均为大约数字。政治时期与饮食习惯并非同时开始或结束。",
+  "time": [
+   [
+    "约公元前7000年以前",
+    "新月沃地的早期农业",
+    "西南亚部分地区的人们种植谷物，并逐渐饲养牲畜。这一漫长转变早于美索不达米亚南部的城市。"
+   ],
+   [
+    "约公元前4000–3500年",
+    "聚落扩大与城市兴起",
+    "在美索不达米亚南部，灌溉、专业分工和不断扩大的聚落为早期城市创造了条件。"
+   ],
+   [
+    "公元前4千纪晚期",
+    "早期文字与食物管理",
+    "原始楔形文字记录了物资、劳动和机构财产，显示出管理农产品的重要性。"
+   ],
+   [
+    "约公元前2334–2154年",
+    "阿卡德帝国",
+    "阿卡德统治者建立了广阔的国家。粮食生产、税收和供给始终是政治和经济的关键。"
+   ],
+   [
+    "约公元前2112–2004年",
+    "乌尔第三王朝",
+    "行政档案记载了大型机构、劳动、牲畜以及谷物等物资的运输。"
+   ],
+   [
+    "约公元前2000–1600年",
+    "古巴比伦时期",
+    "多份食谱文本写于这一时期，保存了炖菜和肉汤的做法。"
+   ],
+   [
+    "约公元前1750年",
+    "食谱泥板 YBC 4644",
+    "这块藏于耶鲁的古巴比伦泥板载有25条简短食谱，多为炖菜和肉汤。单块泥板的确切年代并不总是清楚。"
+   ],
+   [
+    "约公元前900–600年",
+    "新亚述帝国",
+    "王室铭文和宫殿浮雕展现了宫廷礼仪、王权排场和大规模供给。"
+   ],
+   [
+    "公元前626–539年",
+    "新巴比伦帝国",
+    "巴比伦成为大帝国的中心。神庙、家庭、农业和商业继续支撑城市生活。"
+   ],
+   [
+    "公元前539年",
+    "波斯征服巴比伦",
+    "居鲁士二世占领巴比伦。美索不达米亚的语言、机构和传统在新统治下延续。"
+   ]
+  ],
+  "map": [
+   "幼发拉底河与底格里斯河畔的美索不达米亚重要古城。",
+   "简化示意图，并非精确的历史地图。城市位置、河道和边界随时间变化。",
+   "乌尔是美索不达米亚南部的重要城市，与乌尔第三王朝及大量行政档案相关。"
+  ],
+  "city": [
+   "尼尼微",
+   "亚述",
+   "巴比伦",
+   "尼普尔",
+   "乌鲁克",
+   "乌尔"
+  ],
+  "river": [
+   "底格里斯河",
+   "幼发拉底河"
+  ],
+  "ing": [
+   [
+    "谷物",
+    "大麦尤为重要，也种植小麦。谷物可以磨粉、煮食、烘烤或发酵。"
+   ],
+   [
+    "蔬菜与豆类",
+    "文献提到洋葱、大蒜和韭葱，以及小扁豆和鹰嘴豆。供应因地区和时期而异。"
+   ],
+   [
+    "水果与甜味食材",
+    "椰枣在南部很重要，该地区也有无花果和葡萄的记载。并非每种水果处处都有。"
+   ],
+   [
+    "肉、鱼与奶",
+    "证据中有绵羊、山羊、牛、猪、禽类和鱼。奶是畜牧业的一部分；能否吃到肉取决于地位和处境。"
+   ]
+  ],
+  "ingN": "食材清单并不表示每个家庭都经常食用。文献记录的往往是宫殿或神庙的物资，而非普通家庭的饮食。",
+  "bread": [
+   "谷物是美索不达米亚经济的核心。大麦和小麦可制成面粉、面团、粥和其他食物。面包和啤酒也出现在机构记录和工人口粮中。",
+   "啤酒由谷物发酵而成，其味道、浓度和制法未必与现代啤酒相同。它是重要的饮料和食物，但这并不表示人人每天都喝。"
+  ],
+  "breadN": "被译为“面包”或“啤酒”的古代词语，所指的食物可能与现代概念并不完全一致。",
+  "kit": "考古学家通过研究房屋、火塘、炉灶、陶器、磨石和储藏设施来了解食物的制作。美索不达米亚并没有统一的厨房样式。",
+  "kitC": [
+   [
+    "火塘与炉灶",
+    "用于取暖和烹饪，形状和位置各不相同。"
+   ],
+   [
+    "陶器与容器",
+    "锅、碗、罐和餐具帮助考古学家了解食物的制作、储存和食用。"
+   ],
+   [
+    "研磨与备料",
+    "磨石等工具证明了谷物加工。这项工作费力，且多靠手工完成。"
+   ]
+  ],
+  "rec": [
+   "最引人注目的资料之一，是用阿卡德语和楔形文字写成的食谱泥板。其中四块藏于耶鲁大学巴比伦收藏馆：三块属于古巴比伦时期，一块年代晚得多。最著名的是 YBC 4644，载有25条简短食谱，多为炖菜和肉汤。",
+   "食谱列出食材和步骤，却常常省略用量和时间，可能是写给有经验的厨师看的。翻译并不容易，解读也会随研究进展而改变。"
+  ],
+  "recN": "泥板记录了食材、搭配和烹饪方法，但并不能完整反映所有美索不达米亚人的饮食。",
+  "recC": [
+   [
+    "例：鸽肉香料汤",
+    "其中一条食谱被译为：鸽子、肉、水、油脂、盐、谷物制品、洋葱、韭葱和大蒜，再加香草和奶。部分食材的解读仍有争议。"
+   ],
+   [
+    "现代重现：巴比伦风味炖菜",
+    "今天的厨师可以用羊肉配洋葱、韭葱、大蒜、香草，并用谷物增稠。这是现代诠释，并非逐字的古代食谱。"
+   ]
+  ],
+  "soc": [
+   [
+    "家庭与工人",
+    "行政文书记载了大型机构工人的口粮。这些记录很有价值，但并非所有家庭的菜单。"
+   ],
+   [
+    "宫殿与上层",
+    "王室宫廷能调动大量物资和人力。亚述宫殿浮雕描绘了宴会，它们是王室艺术和政治展示，而非日常用餐的写照。"
+   ],
+   [
+    "神庙与供品",
+    "食物和饮料供奉是宗教的一部分。神庙还管理土地、牲畜、工人和仓库。细节因城市、神祇和时期而异。"
+   ]
+  ],
+  "agr": [
+   "食物供应依靠农民、牧人、渔民、劳工、商人和管理者。在雨水不足的地方，灌溉使耕种成为可能，但需要集体劳动和维护。运河与河流也是运输通道。",
+   "土壤、水、气候、收成、储存、政治权力以及与邻近地区的交换共同决定了食物供应。南北两地的环境和农业条件各不相同。"
+  ],
+  "now": [
+   "今天的伊拉克菜与古代美索不达米亚饮食有许多可比之处：谷物与面包、椰枣、鱼、羊肉、蔬菜、香草和慢炖菜肴。但这并不能证明某道现代菜自古以来未曾改变。",
+   "饮食传统随着迁徙、贸易、征服、宗教、新食材和新技术而演变。好的问题不是“这道菜是否正好有4000年历史？”，而是“哪些相似之处有据可查，哪些仍不确定？”"
+  ],
+  "ev": "我们如何评估说法：",
+  "evC": [
+   [
+    "A · 直接证据",
+    "出土物品、铭文、泥板、植物遗存或动物骨骼。"
+   ],
+   [
+    "B · 学术解释",
+    "有明确学术研究支持的结论。"
+   ],
+   [
+    "C · 可能的复原",
+    "证据不完整时的合理说明。"
+   ],
+   [
+    "D · 现代诠释",
+    "受古代证据启发的当代食谱、插图或类比。"
+   ]
+  ],
+  "src": "资料来源与延伸阅读",
+  "note": "本页是入门介绍，并非学术出版物。年代为大约数字，译文属于解读。",
+  "tags": [
+   "学术综述",
+   "文献记载",
+   "历史年代",
+   "文物与文献",
+   "证据充分",
+   "古代文本，现代翻译",
+   "现代诠释"
+  ]
+ }
+}

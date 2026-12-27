@@ -470,10 +470,63 @@ input[aria-invalid="true"], select[aria-invalid="true"] { border-color: var(--da
 /* CSS 12  STORY PAGE                                                 */
 /* Hidden page "Unsere Küche".                                        */
 /* ================================================================== */
-/* story page */
-.tablet { margin: 0; display: flex; flex-direction: column; gap: 8px; width: 100%; max-width: 340px; }
+/* story page: looks like an old manuscript on parchment, in light and dark mode. Texts: kueche.json */
+.tablet { margin: 0 auto; display: flex; flex-direction: column; gap: 8px; width: 100%; max-width: 360px; }
 .tablet svg { width: 100%; height: auto; display: block; }
-.tablet figcaption { font-size: 13px; color: var(--muted); }
+.tablet figcaption { font-size: 13px; color: var(--muted); text-align: center; }
+#story .wrap { max-width: 900px; }
+.parch {
+  --bg: #e9d6ac; --surface: #f6e9c9; --fg: #38210f; --muted: #64431f; --line: #b8935a; --accent: #a8651c; --lapis: #7a3b10;
+  color-scheme: light; color: var(--fg); position: relative; margin: 22px 0 30px; padding: 46px 22px 50px;
+  font-family: "Iowan Old Style", "Palatino Linotype", Palatino, "Book Antiqua", Georgia, serif; font-size: 17px; line-height: 1.65;
+  background-color: #efdfb9;
+  background-image:
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='260' height='260'%3E%3Cfilter id='n' x='0' y='0' width='100%25' height='100%25'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.035 .5' numOctaves='3' seed='7' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .45 0 0 0 0 .28 0 0 0 0 .1 0 0 0 .32 -.05'/%3E%3C/filter%3E%3Crect width='260' height='260' filter='url(%23n)'/%3E%3C/svg%3E"),
+    radial-gradient(60% 420px at 8% 0, rgba(140, 85, 30, .28), transparent 70%), radial-gradient(50% 380px at 96% 26%, rgba(150, 95, 35, .20), transparent 70%),
+    radial-gradient(60% 460px at 20% 62%, rgba(150, 95, 35, .16), transparent 70%), radial-gradient(70% 420px at 90% 100%, rgba(120, 70, 25, .30), transparent 70%);
+  box-shadow: inset 0 0 46px rgba(110, 62, 18, .42), inset 0 0 5px rgba(80, 42, 10, .5), 0 10px 26px rgba(50, 28, 8, .28);
+  border-radius: 5px 9px 4px 8px;
+}
+html[lang="ar"] .parch { font-family: var(--font-ar); }
+/* rolled ends of the scroll */
+.parch::before, .parch::after { content: ""; position: absolute; left: -7px; right: -7px; height: 20px; border-radius: 10px; background: linear-gradient(#a3703a, #f3e2ba 34%, #dcbd84 62%, #875628); box-shadow: 0 3px 7px rgba(50, 28, 8, .38); }
+.parch::before { top: -9px; } .parch::after { bottom: -9px; }
+.parch h2, .parch h3, .parch h4 { color: #6d2f0b; font-family: "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, serif; }
+html[lang="ar"] .parch h2, html[lang="ar"] .parch h3, html[lang="ar"] .parch h4 { font-family: var(--font-ar); }
+.parch h2 { text-align: center; font-size: clamp(1.9rem, 6vw, 2.7rem); line-height: 1.15; }
+#kuBody h3 { font-size: 1.55rem; line-height: 1.25; margin: 0 0 12px; }
+.parch h4 { font-size: 1.08rem; font-weight: 700; margin: 0 0 4px; line-height: 1.3; }
+#kuBody p, #kuBody li, #kuBody ul { max-width: none; }
+.parch p { margin: 0 0 14px; }
+#kuBody > .k-sec { padding: 0; border: 0; }
+.parch a { color: #7a3b10; }
+.parch .btn { background: #6d2f0b; border-color: #6d2f0b; color: #fdf3da; }
+.k-kick { text-align: center; font-size: 13px; letter-spacing: .12em; text-transform: uppercase; color: var(--muted); }
+.k-lead { text-align: center; font-style: italic; font-size: 1.1rem; }
+html[lang="ar"] .k-kick, html[lang="ar"] .k-lead, html[lang="zh"] .k-lead { font-style: normal; letter-spacing: 0; }
+.k-wedge { display: block; width: 210px; height: 22px; margin: 34px auto 26px; color: #8a4d17; }
+.k-toc { margin: 24px 0 0; padding: 14px 16px; border: 1px solid var(--line); border-radius: 6px; background: rgba(255, 246, 220, .5); }
+.k-toc b { display: block; margin-bottom: 8px; }
+.k-toc div { display: flex; flex-wrap: wrap; gap: 8px; }
+.k-toc button { font: inherit; font-size: 15px; min-height: 44px; padding: 6px 12px; color: #6d2f0b; background: rgba(255, 249, 232, .75); border: 1px solid var(--line); border-radius: 6px; cursor: pointer; }
+.k-toc button:focus-visible { outline: 3px solid #a8651c; outline-offset: 2px; }
+.k-sec { scroll-margin-top: 130px; }
+.k-drop::first-letter { float: left; font-size: 3.5em; line-height: .82; padding: 5px 9px 0 0; color: #8c3a0c; }
+html[lang="ar"] .k-drop::first-letter, html[lang="zh"] .k-drop::first-letter { float: none; font-size: inherit; padding: 0; color: inherit; line-height: inherit; }
+.k-note { border-inline-start: 4px solid #a8651c; padding: 10px 14px; background: rgba(255, 246, 220, .55); font-size: 16px; }
+.k-time { list-style: none; margin: 18px 0 0; padding: 0; border-inline-start: 2px solid #a8651c; margin-inline-start: 7px; }
+.k-time li { position: relative; padding: 0 0 20px; padding-inline-start: 22px; }
+.k-time li::before { content: ""; position: absolute; inset-inline-start: -8px; top: 7px; width: 10px; height: 10px; background: #8c3a0c; border: 2px solid #f3e2ba; transform: rotate(45deg); }
+.k-time b { display: block; color: #8c3a0c; font-size: 15px; }
+.k-time p { margin: 0 0 4px; }
+.k-tag { font-size: 13px; color: var(--muted); font-style: italic; }
+html[lang="ar"] .k-tag, html[lang="zh"] .k-tag { font-style: normal; }
+.k-grid { display: grid; gap: 12px; grid-template-columns: repeat(auto-fit, minmax(min(100%, 235px), 1fr)); margin: 16px 0; }
+.k-card { padding: 14px 16px; background: rgba(255, 246, 220, .6); border: 1px solid var(--line); border-radius: 6px; }
+.k-card p { margin: 0 0 4px; font-size: 16px; }
+.k-map { margin: 0 0 14px; } .k-map svg { display: block; width: 100%; max-width: 520px; height: auto; margin: 0 auto; }
+.k-map figcaption { font-size: 14px; color: var(--muted); text-align: center; margin-top: 6px; }
+@media (min-width: 700px) { .parch { padding: 64px 60px 66px; } }
 .srclist { margin: 0; padding-inline-start: 20px; display: flex; flex-direction: column; gap: 6px; max-width: 68ch; }
 .srclist a { overflow-wrap: anywhere; }
 
@@ -1085,6 +1138,8 @@ html[lang="zh"] body, html[lang="zh"] input, html[lang="zh"] select, html[lang="
 <section id='story' hidden>
   <div class='wrap legal'>
     <button type='button' class='btn btn-line' id='storyBack' data-i18n='storyBack'>Zurück zur Startseite</button>
+    <!-- The full page is built from kueche.json (all languages). The short text below shows only if that file cannot be loaded. -->
+    <article class='parch' id='kuBody'>
     <h2 data-i18n='storyTitle'>Die Küche Mesopotamiens</h2>
     <p class='sec-intro' data-i18n='storyIntro'>Unser Restaurant trägt den Namen einer der ältesten Kulturlandschaften der Welt. Hier lesen Sie, woher er kommt und was die Menschen dort vor Jahrtausenden aßen.</p>
     <figure class='tablet'>
@@ -1117,6 +1172,7 @@ html[lang="zh"] body, html[lang="zh"] input, html[lang="zh"] select, html[lang="
       <li><a href='https://www.historyofinformation.com/detail.php?id=2212' target='_blank' rel='noopener noreferrer'>Cuneiform Cuisine: The Earliest Surviving Recipes (historyofinformation.com)</a></li>
       <li>Jean Bottéro, The Oldest Cuisine in the World: Cooking in Mesopotamia, University of Chicago Press, 2004</li>
     </ul>
+    </article>
   </div>
 </section>
 
@@ -1500,6 +1556,7 @@ html[lang="zh"] body, html[lang="zh"] input, html[lang="zh"] select, html[lang="
     renderHours(); buildGuests(); clearErrors(); buildTimes();
     buildOrderTimes(); buildMenuViews(); renderCart(); if (lastOrder && !$("orderSummary").hidden) renderOrderSummary();
     if (lastSummary && !$("summary").hidden) renderSummary();
+    loadKitchen();
   }
 
   /* buildGuests(): 1-12 guests list */
@@ -2557,12 +2614,67 @@ html[lang="zh"] body, html[lang="zh"] input, html[lang="zh"] select, html[lang="
   /* Footer links and #hash in the address decide what is visible.      */
   /* ================================================================== */
   /* ---- views: main, story (Unsere Küche), legal (Impressum), privacy (Datenschutz) ---- */
+  /* ---------------- PAGE "UNSERE KUECHE" ---------------- */
+  /* renderKitchen(): builds the parchment page from kueche.json in the current language */
+  var KU = null, kuLang = '';
+  function loadKitchen() {
+    if ($('story').hidden) return;
+    if (KU) { renderKitchen(); return; }
+    fetch('kueche.json').then(function (x) { if (!x.ok) throw 0; return x.json(); }).then(function (j) { KU = j; renderKitchen(); }).catch(function () {});
+  }
+  function renderKitchen() {
+    var k = KU && (KU[lang] || KU.en);
+    if (!k || kuLang === lang) return;
+    kuLang = lang;
+    var e = function (t) { return String(t).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;'); };
+    var P = function (a) { return a.map(function (t) { return '<p>' + e(t) + '</p>'; }).join(''); };
+    var tag = function (n) { return "<span class='k-tag'>" + e(k.tags[n]) + '</span>'; };
+    var note = function (t) { return "<p class='k-note'>" + e(t) + '</p>'; };
+    var cards = function (a, tags) { return "<div class='k-grid'>" + a.map(function (c, i) { return "<div class='k-card'><h4>" + e(c[0]) + '</h4><p>' + e(c[1]) + '</p>' + (tags ? tag(tags[i]) : '') + '</div>'; }).join('') + '</div>'; };
+    var w = function (x, y, r) { return "<path transform='translate(" + x + ' ' + y + ') rotate(' + r + ")' d='M0 0 L9 0 L5.4 5 L5 17 L4 17 L3.6 5 Z'/>"; };
+    var wedge = "<svg class='k-wedge' viewBox='0 0 210 22' aria-hidden='true' fill='currentColor'><rect x='0' y='10' width='58' height='1.4'/><rect x='152' y='10' width='58' height='1.4'/>" + w(68, 2, 0) + w(80, 2, 0) + w(112, 7, 90) + w(112, 1, 90) + w(118, 2, 0) + w(132, 2, 0) + '</svg>';
+    var row = function (y) { var o = ''; for (var i = 0; i < 9; i++) o += (i + y) % 3 ? w(46 + i * 26, y * 27 + 32, 0) + ((i * y) % 2 ? w(57 + i * 26, y * 27 + 32, 0) : '') : w(66 + i * 26, y * 27 + 36, 90); return o; };
+    var tablet = "<figure class='tablet'><svg viewBox='0 0 320 170' aria-hidden='true'><path d='M34 14 Q160 4 286 15 Q306 20 307 48 Q311 88 304 128 Q300 153 276 156 Q160 166 42 157 Q17 153 14 128 Q8 86 14 44 Q16 18 34 14Z' fill='#c99a5e' stroke='#8a5a26' stroke-width='3'/><g fill='#5c3412'>" + row(0) + row(1) + row(2) + row(3) + '</g></svg><figcaption>' + e(k.fig) + '</figcaption></figure>';
+    /* schematic map: Tigris (east) and Euphrates (west) */
+    var pos = [[212, 50], [206, 112], [204, 226], [232, 264], [256, 292], [290, 332]], rtl = lang === 'ar';
+    var map = "<figure class='k-map'><svg viewBox='0 0 440 400' role='img' aria-label='" + e(k.map[0]).replace(/'/g, '&#39;') + "'><rect x='4' y='4' width='432' height='392' rx='6' fill='#f3e3bb' fill-opacity='.7' stroke='#a8651c' stroke-width='2'/>" +
+      "<g fill='none' stroke='#3f7f93' stroke-width='6' stroke-linecap='round'><path d='M190 14 Q222 40 208 70 T214 134 Q232 176 262 206 T322 262 Q356 296 372 340'/><path d='M34 28 Q56 78 92 110 T160 176 Q196 200 206 232 T262 296 Q300 326 372 340 Q392 356 404 386'/></g>" +
+      "<g font-size='17' font-style='" + (rtl || lang === 'zh' ? 'normal' : 'italic') + "' fill='#24596a' style='direction:ltr'><text x='284' y='198'>" + e(k.river[0]) + "</text><text x='40' y='176'>" + e(k.river[1]) + '</text></g>' +
+      k.city.map(function (c, i) { var l = i > 1 && i !== 3; return "<circle cx='" + pos[i][0] + "' cy='" + pos[i][1] + "' r='6' fill='#8c3a0c' stroke='#f3e3bb' stroke-width='2'/><text x='" + (pos[i][0] + (l ? -12 : 12)) + "' y='" + (pos[i][1] + 5) + "' font-size='19' font-weight='700' fill='#38210f' stroke='#f3e3bb' stroke-width='4' paint-order='stroke' style='direction:ltr' text-anchor='" + (l ? 'end' : 'start') + "'>" + e(c) + '</text>'; }).join('') +
+      '</svg><figcaption>' + e(k.map[0]) + ' ' + e(k.map[1]) + '</figcaption></figure>';
+    var links = [['https://babylonian-collection.yale.edu/', 'Yale Babylonian Collection'], ['https://cdli.earth/', 'Cuneiform Digital Library Initiative (CDLI)'], ['https://oracc.museum.upenn.edu/', 'Open Richly Annotated Cuneiform Corpus (ORACC)'], ['https://news.yale.edu/2018/06/14/what-did-ancient-babylonians-eat-yale-harvard-team-tested-their-recipes', 'YaleNews: What did ancient Babylonians eat?'], ['https://en.wikipedia.org/wiki/Yale_culinary_tablets', 'Yale culinary tablets (Wikipedia)']];
+    var body = [
+      "<p class='k-drop'>" + e(k.intro[0]) + '</p><p>' + e(k.intro[1]) + '</p>' + note(k.how),
+      P([k.timeI]) + "<ol class='k-time'>" + k.time.map(function (x, i) { return '<li><b>' + e(x[0]) + '</b><h4>' + e(x[1]) + '</h4><p>' + e(x[2]) + '</p>' + tag([0, 0, 1, 2, 1, 1, 3, 3, 2, 2][i]) + '</li>'; }).join('') + '</ol>',
+      map + P([k.map[2]]),
+      cards(k.ing, [4, 1, 4, 4]) + note(k.ingN),
+      P(k.bread) + note(k.breadN),
+      P([k.kit]) + cards(k.kitC),
+      P(k.rec) + note(k.recN) + cards(k.recC, [5, 6]),
+      cards(k.soc), P(k.agr), P(k.now),
+      P([k.ev]) + cards(k.evC) + '<h4>' + e(k.src) + "</h4><ul class='srclist'>" + links.map(function (l) { return "<li><a href='" + l[0] + "' target='_blank' rel='noopener noreferrer'>" + e(l[1]) + '</a></li>'; }).join('') + '<li>Jean Bottéro, The Oldest Cuisine in the World: Cooking in Mesopotamia, University of Chicago Press, 2004</li></ul>' + "<p class='k-tag' style='margin-top:14px'>" + e(k.note) + '</p>'
+    ];
+    $('kuBody').innerHTML = "<p class='k-kick'>" + e(k.kick) + '</p><h2>' + e(k.title) + "</h2><p class='k-lead' style='margin-top:12px'>" + e(k.lead) + "</p><p class='k-lead'>" + e(k.name) + '</p>' + tablet +
+      "<nav class='k-toc' aria-label='" + e(k.contents) + "'><b>" + e(k.contents) + '</b><div>' + k.toc.map(function (t, i) { return "<button type='button' data-ku='" + i + "'>" + e(t) + '</button>'; }).join('') + '</div></nav>' +
+      body.map(function (b, i) { return wedge + "<section class='k-sec' id='ku" + i + "' tabindex='-1'><h3>" + e(k.h[i]) + '</h3>' + b + '</section>'; }).join('') +
+      wedge + "<div class='btnrow' style='justify-content:center'><button type='button' class='btn' data-go='menu'>" + e(k.menu) + "</button><button type='button' class='btn' data-ku='top'>" + e(k.top) + '</button></div>';
+  }
+  $('kuBody').addEventListener('click', function (ev) {
+    var g = ev.target.closest('[data-go]');
+    if (g) { go(g.getAttribute('data-go')); return; }
+    var b = ev.target.closest('[data-ku]'), i = b && b.getAttribute('data-ku');
+    if (!b) return;
+    if (i === 'top') { window.scrollTo({ top: 0, behavior: 'smooth' }); return; }
+    $('ku' + i).scrollIntoView({ behavior: 'smooth' }); $('ku' + i).focus({ preventScroll: true });
+  });
+
   /* showView(): shows main page OR story / Impressum / Datenschutz */
   function showView(v) {
     var mv = document.querySelectorAll('.view-main');
     for (var i = 0; i < mv.length; i++) mv[i].hidden = v !== 'main';
     ['story', 'legal', 'privacy'].forEach(function (id) { $(id).hidden = id !== v; });
     $('banner').hidden = v !== 'main' || !$('bannerText').textContent;
+    loadKitchen();
   }
   /* setHash(): sets the address suffix (#impressum ...) */
   function setHash(h) {
