@@ -740,6 +740,7 @@ html[lang="zh"] body, html[lang="zh"] input, html[lang="zh"] select, html[lang="
           <div class='cart-total'><span data-i18n='total'>Gesamt</span><strong id='cartTotal'>0,00 €</strong></div>
           <p class='hint' id='delNote' hidden></p>
           <form id='orderForm' novalidate>
+            <p class='notice' id='farNote' role='status' tabindex='-1' hidden></p>
             <div class='field' id='modeField' role='radiogroup' hidden>
               <div class='modes'>
                 <label><input type='radio' name='mode' value='pickup' checked> <span data-i18n='pickupTitle'>Abholung</span></label>
@@ -1914,25 +1915,25 @@ html[lang="zh"] body, html[lang="zh"] input, html[lang="zh"] select, html[lang="
   /* the distance comes from the list Delivery_Places, e.g. "31319 Rethmar = 2.5; 31319 Ilten = 4.5". */
   var orderMode = 'pickup';
   var D = {
-    de: { street: 'Straße und Hausnummer', place: 'Ort', pay: 'Zahlung bei Lieferung', cash: 'Bar', card: 'Karte', choose: 'Bitte wählen', time: 'Lieferzeit (heute)', fee: 'Liefergebühr', free: 'kostenlos', min: 'Mindestbestellwert {x}', miss: 'Noch {x} bis zum Mindestbestellwert.', from: 'Ab {x} liefern wir kostenlos.', dur: 'ca. {x} Min.', address: 'Adresse', payK: 'Zahlung',
-      eStreet: 'Bitte geben Sie Straße und Hausnummer ein, z. B. Musterweg 5.', ePlace: 'Bitte wählen Sie Ihren Ort. Ist er nicht in der Liste, liefern wir dort leider nicht.', eMin: 'Für eine Lieferung fehlen noch {x} bis zum Mindestbestellwert.', eLate: 'Bitte wählen Sie eine spätere Lieferzeit.', noSlot: 'Heute sind keine Lieferzeiten mehr frei. Bitte rufen Sie uns an.', terms: 'Ich bestelle verbindlich zur Lieferung. Wird die Bestellung nicht angenommen, darf das Restaurant den Bestellwert verlangen.', intro: 'Wählen Sie Ihre Gerichte. Sie holen sie im Restaurant ab, oder wir liefern sie zu Ihnen. Die Bestellung geht per WhatsApp an uns und gilt, sobald wir sie bestätigen. Bezahlt wird bei Abholung oder Lieferung.', introD: 'Wählen Sie Ihre Gerichte, wir liefern sie zu Ihnen. Die Bestellung geht per WhatsApp an uns und gilt, sobald wir sie bestätigen. Bezahlt wird bei Lieferung.' },
-    en: { street: 'Street and house number', place: 'Town', pay: 'Payment on delivery', cash: 'Cash', card: 'Card', choose: 'Please choose', time: 'Delivery time (today)', fee: 'Delivery fee', free: 'free', min: 'Minimum order {x}', miss: '{x} more to reach the minimum order.', from: 'Free delivery from {x}.', dur: 'about {x} min', address: 'Address', payK: 'Payment',
-      eStreet: 'Please enter your street and house number.', ePlace: 'Please choose your town. If it is not in the list, we cannot deliver there.', eMin: 'You need {x} more to reach the minimum order for delivery.', eLate: 'Please choose a later delivery time.', noSlot: 'No delivery times are left today. Please call us.', terms: 'I am placing a binding order for delivery. If the order is not accepted at the door, the restaurant may charge the order value.', intro: 'Choose your dishes. Collect them at the restaurant or have them delivered by us. The order reaches us by WhatsApp and counts once we confirm it. You pay on pickup or delivery.', introD: 'Choose your dishes and we deliver them to you. The order reaches us by WhatsApp and counts once we confirm it. You pay on delivery.' },
-    tr: { street: 'Sokak ve kapı numarası', place: 'Yer', pay: 'Teslimatta ödeme', cash: 'Nakit', card: 'Kart', choose: 'Lütfen seçin', time: 'Teslimat saati (bugün)', fee: 'Teslimat ücreti', free: 'ücretsiz', min: 'Minimum sipariş {x}', miss: 'Minimum siparişe {x} kaldı.', from: '{x} ve üzeri siparişlerde teslimat ücretsiz.', dur: 'yaklaşık {x} dk.', address: 'Adres', payK: 'Ödeme',
-      eStreet: 'Lütfen sokak ve kapı numarasını girin.', ePlace: 'Lütfen yerinizi seçin. Listede yoksa oraya teslimat yapamıyoruz.', eMin: 'Teslimat için minimum siparişe {x} kaldı.', eLate: 'Lütfen daha geç bir teslimat saati seçin.', noSlot: 'Bugün için boş teslimat saati kalmadı. Lütfen bizi arayın.', terms: 'Eve teslimat için bağlayıcı sipariş veriyorum. Sipariş kapıda kabul edilmezse restoran sipariş bedelini talep edebilir.', intro: 'Yemeklerinizi seçin. Restorandan alın veya biz size getirelim. Sipariş WhatsApp ile bize ulaşır ve biz onayladığımızda geçerli olur. Ödeme teslim alırken yapılır.', introD: 'Yemeklerinizi seçin, biz size getirelim. Sipariş WhatsApp ile bize ulaşır ve biz onayladığımızda geçerli olur. Ödeme teslimatta yapılır.' },
-    ar: { street: 'الشارع ورقم المنزل', place: 'البلدة', pay: 'الدفع عند التوصيل', cash: 'نقدًا', card: 'بطاقة', choose: 'يرجى الاختيار', time: 'وقت التوصيل (اليوم)', fee: 'رسوم التوصيل', free: 'مجاني', min: 'الحد الأدنى للطلب {x}', miss: 'يتبقى {x} للوصول إلى الحد الأدنى للطلب.', from: 'التوصيل مجاني ابتداءً من {x}.', dur: 'حوالي {x} دقيقة', address: 'العنوان', payK: 'الدفع',
-      eStreet: 'يرجى إدخال الشارع ورقم المنزل.', ePlace: 'يرجى اختيار بلدتك. إذا لم تكن في القائمة فلا يمكننا التوصيل إليها.', eMin: 'يتبقى {x} للوصول إلى الحد الأدنى لطلب التوصيل.', eLate: 'يرجى اختيار وقت توصيل لاحق.', noSlot: 'لا توجد أوقات توصيل متاحة اليوم. يرجى الاتصال بنا.', terms: 'أطلب بشكل ملزم للتوصيل. إذا لم يُستلم الطلب عند الباب فيحق للمطعم المطالبة بقيمته.', intro: 'اختر أطباقك. استلمها من المطعم أو نوصلها إليك. يصلنا الطلب عبر واتساب ويُعتبر مؤكدًا عندما نؤكده. الدفع عند الاستلام أو التوصيل.', introD: 'اختر أطباقك ونوصلها إليك. يصلنا الطلب عبر واتساب ويُعتبر مؤكدًا عندما نؤكده. الدفع عند التوصيل.' },
-    zh: { street: '街道和门牌号', place: '地点', pay: '送达时付款方式', cash: '现金', card: '刷卡', choose: '请选择', time: '送达时间（今天）', fee: '配送费', free: '免费', min: '最低订餐金额 {x}', miss: '距最低订餐金额还差 {x}。', from: '满 {x} 免配送费。', dur: '约 {x} 分钟', address: '地址', payK: '付款',
-      eStreet: '请输入街道和门牌号。', ePlace: '请选择您所在的地点。如不在列表中，我们无法配送。', eMin: '外送订单距最低金额还差 {x}。', eLate: '请选择更晚的送达时间。', noSlot: '今天已无可选送达时间，请致电我们。', terms: '我确认下单并要求外送。如送达时拒收，餐厅可收取订单金额。', intro: '选择菜品，可到餐厅自取，也可由我们送餐。订单通过 WhatsApp 发送给我们，经我们确认后生效，取餐或送达时付款。', introD: '选择菜品，由我们送到您家。订单通过 WhatsApp 发送给我们，经我们确认后生效，送达时付款。' }
+    de: { other: "Anderer Ort (weiter weg)", far: "Leider liefern wir nur bis {x} km.", farP: "{p} liegt weiter weg.", farUp: "Sie können Ihre Bestellung aber gerne bei uns abholen: Breite Straße 35, Sehnde. Wir haben für Sie auf Abholung umgestellt.", farCall: "Bitte rufen Sie uns an.", street: 'Straße und Hausnummer', place: 'Ort', pay: 'Zahlung bei Lieferung', cash: 'Bar', card: 'Karte', choose: 'Bitte wählen', time: 'Lieferzeit (heute)', fee: 'Liefergebühr', free: 'kostenlos', min: 'Mindestbestellwert {x}', miss: 'Noch {x} bis zum Mindestbestellwert.', from: 'Ab {x} liefern wir kostenlos.', dur: 'ca. {x} Min.', address: 'Adresse', payK: 'Zahlung',
+      eStreet: 'Bitte geben Sie Straße und Hausnummer ein, z. B. Musterweg 5.', ePlace: 'Bitte wählen Sie Ihren Ort.', eMin: 'Für eine Lieferung fehlen noch {x} bis zum Mindestbestellwert.', eLate: 'Bitte wählen Sie eine spätere Lieferzeit.', noSlot: 'Heute sind keine Lieferzeiten mehr frei. Bitte rufen Sie uns an.', terms: 'Ich bestelle verbindlich zur Lieferung. Wird die Bestellung nicht angenommen, darf das Restaurant den Bestellwert verlangen.', intro: 'Wählen Sie Ihre Gerichte. Sie holen sie im Restaurant ab, oder wir liefern sie zu Ihnen. Die Bestellung geht per WhatsApp an uns und gilt, sobald wir sie bestätigen. Bezahlt wird bei Abholung oder Lieferung.', introD: 'Wählen Sie Ihre Gerichte, wir liefern sie zu Ihnen. Die Bestellung geht per WhatsApp an uns und gilt, sobald wir sie bestätigen. Bezahlt wird bei Lieferung.' },
+    en: { other: "Another town (further away)", far: "Sorry, we only deliver up to {x} km.", farP: "{p} is further away.", farUp: "You are welcome to collect your order: Breite Straße 35, Sehnde. We have switched your order to pickup.", farCall: "Please call us.", street: 'Street and house number', place: 'Town', pay: 'Payment on delivery', cash: 'Cash', card: 'Card', choose: 'Please choose', time: 'Delivery time (today)', fee: 'Delivery fee', free: 'free', min: 'Minimum order {x}', miss: '{x} more to reach the minimum order.', from: 'Free delivery from {x}.', dur: 'about {x} min', address: 'Address', payK: 'Payment',
+      eStreet: 'Please enter your street and house number.', ePlace: 'Please choose your town.', eMin: 'You need {x} more to reach the minimum order for delivery.', eLate: 'Please choose a later delivery time.', noSlot: 'No delivery times are left today. Please call us.', terms: 'I am placing a binding order for delivery. If the order is not accepted at the door, the restaurant may charge the order value.', intro: 'Choose your dishes. Collect them at the restaurant or have them delivered by us. The order reaches us by WhatsApp and counts once we confirm it. You pay on pickup or delivery.', introD: 'Choose your dishes and we deliver them to you. The order reaches us by WhatsApp and counts once we confirm it. You pay on delivery.' },
+    tr: { other: "Başka bir yer (daha uzak)", far: "Üzgünüz, yalnızca {x} km'ye kadar teslimat yapıyoruz.", farP: "{p} daha uzakta.", farUp: "Siparişinizi bizden teslim alabilirsiniz: Breite Straße 35, Sehnde. Siparişinizi gel-al olarak değiştirdik.", farCall: "Lütfen bizi arayın.", street: 'Sokak ve kapı numarası', place: 'Yer', pay: 'Teslimatta ödeme', cash: 'Nakit', card: 'Kart', choose: 'Lütfen seçin', time: 'Teslimat saati (bugün)', fee: 'Teslimat ücreti', free: 'ücretsiz', min: 'Minimum sipariş {x}', miss: 'Minimum siparişe {x} kaldı.', from: '{x} ve üzeri siparişlerde teslimat ücretsiz.', dur: 'yaklaşık {x} dk.', address: 'Adres', payK: 'Ödeme',
+      eStreet: 'Lütfen sokak ve kapı numarasını girin.', ePlace: 'Lütfen yerinizi seçin.', eMin: 'Teslimat için minimum siparişe {x} kaldı.', eLate: 'Lütfen daha geç bir teslimat saati seçin.', noSlot: 'Bugün için boş teslimat saati kalmadı. Lütfen bizi arayın.', terms: 'Eve teslimat için bağlayıcı sipariş veriyorum. Sipariş kapıda kabul edilmezse restoran sipariş bedelini talep edebilir.', intro: 'Yemeklerinizi seçin. Restorandan alın veya biz size getirelim. Sipariş WhatsApp ile bize ulaşır ve biz onayladığımızda geçerli olur. Ödeme teslim alırken yapılır.', introD: 'Yemeklerinizi seçin, biz size getirelim. Sipariş WhatsApp ile bize ulaşır ve biz onayladığımızda geçerli olur. Ödeme teslimatta yapılır.' },
+    ar: { other: "مكان آخر (أبعد)", far: "عذرًا، نوصل فقط حتى {x} كم.", farP: "{p} أبعد من ذلك.", farUp: "يمكنك استلام طلبك من المطعم: Breite Straße 35, Sehnde. لقد حوّلنا طلبك إلى الاستلام.", farCall: "يرجى الاتصال بنا.", street: 'الشارع ورقم المنزل', place: 'البلدة', pay: 'الدفع عند التوصيل', cash: 'نقدًا', card: 'بطاقة', choose: 'يرجى الاختيار', time: 'وقت التوصيل (اليوم)', fee: 'رسوم التوصيل', free: 'مجاني', min: 'الحد الأدنى للطلب {x}', miss: 'يتبقى {x} للوصول إلى الحد الأدنى للطلب.', from: 'التوصيل مجاني ابتداءً من {x}.', dur: 'حوالي {x} دقيقة', address: 'العنوان', payK: 'الدفع',
+      eStreet: 'يرجى إدخال الشارع ورقم المنزل.', ePlace: 'يرجى اختيار بلدتك.', eMin: 'يتبقى {x} للوصول إلى الحد الأدنى لطلب التوصيل.', eLate: 'يرجى اختيار وقت توصيل لاحق.', noSlot: 'لا توجد أوقات توصيل متاحة اليوم. يرجى الاتصال بنا.', terms: 'أطلب بشكل ملزم للتوصيل. إذا لم يُستلم الطلب عند الباب فيحق للمطعم المطالبة بقيمته.', intro: 'اختر أطباقك. استلمها من المطعم أو نوصلها إليك. يصلنا الطلب عبر واتساب ويُعتبر مؤكدًا عندما نؤكده. الدفع عند الاستلام أو التوصيل.', introD: 'اختر أطباقك ونوصلها إليك. يصلنا الطلب عبر واتساب ويُعتبر مؤكدًا عندما نؤكده. الدفع عند التوصيل.' },
+    zh: { other: "其他地点（更远）", far: "抱歉，我们只配送 {x} 公里以内。", farP: "{p} 距离更远。", farUp: "欢迎您到餐厅自取：Breite Straße 35, Sehnde。我们已为您改为自取。", farCall: "请致电我们。", street: '街道和门牌号', place: '地点', pay: '送达时付款方式', cash: '现金', card: '刷卡', choose: '请选择', time: '送达时间（今天）', fee: '配送费', free: '免费', min: '最低订餐金额 {x}', miss: '距最低订餐金额还差 {x}。', from: '满 {x} 免配送费。', dur: '约 {x} 分钟', address: '地址', payK: '付款',
+      eStreet: '请输入街道和门牌号。', ePlace: '请选择您所在的地点。', eMin: '外送订单距最低金额还差 {x}。', eLate: '请选择更晚的送达时间。', noSlot: '今天已无可选送达时间，请致电我们。', terms: '我确认下单并要求外送。如送达时拒收，餐厅可收取订单金额。', intro: '选择菜品，可到餐厅自取，也可由我们送餐。订单通过 WhatsApp 发送给我们，经我们确认后生效，取餐或送达时付款。', introD: '选择菜品，由我们送到您家。订单通过 WhatsApp 发送给我们，经我们确认后生效，送达时付款。' }
   };
   function dt(k, x) { return (D[lang] || D.en)[k].replace('{x}', x === undefined ? '' : x); }
   function isDel() { return orderMode === 'delivery'; }
-  /* delPlaces(): places within Delivery_Km, nearest first */
-  function delPlaces() {
+  /* delPlaces(): places within Delivery_Km, nearest first. delPlaces(true): all places of the list */
+  function delPlaces(all) {
     var km = num(DATA.settings.Delivery_Km), out = [];
     String(DATA.settings.Delivery_Places || '').split(/[;\n]+/).forEach(function (x) {
       var m = /^\s*(.+?)\s*=\s*(\d+(?:[.,]\d+)?)\s*(?:km)?\s*$/i.exec(x);
-      if (m && num(m[2]) <= km) out.push({ name: m[1], km: num(m[2]) });
+      if (m && (all || num(m[2]) <= km)) out.push({ name: m[1], km: num(m[2]) });
     });
     return out.sort(function (a, b) { return a.km - b.km; });
   }
@@ -2005,10 +2006,32 @@ html[lang="zh"] body, html[lang="zh"] input, html[lang="zh"] select, html[lang="
       list.forEach(function (x) { var o = document.createElement('option'); o.value = x[0]; o.textContent = x[1]; sel.appendChild(o); });
       if (list.some(function (x) { return x[0] === cur; })) sel.value = cur;
     };
-    fill('oPlace', delPlaces().map(function (x) { return [x.name, x.name]; }), dt('choose'));
+    fill('oPlace', delPlaces(true).map(function (x) { return [x.name, x.name]; }).concat([['*', dt('other')]]), dt('choose'));
+    showFar();
     fill('oPay', delPays().map(function (k) { return [k, dt(k)]; }));
   }
-  function setMode(m) { orderMode = m; applyMode(); buildOrderTimes(); buildMenuViews(); renderCart(); }
+  /* TOO FAR: a place outside Delivery_Km -> message, and the form changes to pickup (the dishes stay in the cart) */
+  var farPlace = '';
+  function inRange(name) { return delPlaces().some(function (x) { return x.name === name; }); }
+  function showFar() {
+    var n = $('farNote'), place = farPlace === '*' ? '' : farPlace.replace(/^\d{5}\s+/, '');
+    n.hidden = !farPlace;
+    n.textContent = farPlace ? [dt('far', String(DATA.settings.Delivery_Km).replace('.', lang === 'de' || lang === 'tr' ? ',' : '.')), place ? dt('farP').replace('{p}', place) : '', dt(pickupOn() ? 'farUp' : 'farCall')].filter(Boolean).join(' ') : '';
+  }
+  function checkPlace() {
+    var v = $('oPlace').value;
+    if (!v || inRange(v)) { farPlace = ''; showFar(); return; }
+    farPlace = v; $('oPlace').value = '';
+    clearOrderErrors();
+    setMode(pickupOn() ? 'pickup' : 'delivery');
+    window.scrollBy({ top: $('farNote').getBoundingClientRect().top - 170, behavior: 'instant' }); $('farNote').focus({ preventScroll: true });
+  }
+  /* setMode(): pickup or delivery. keep = true: the form stays where it is on the screen, although the dish list above changes its height */
+  function setMode(m, keep) {
+    var f = $('modeField'), y = f.getBoundingClientRect().top;
+    orderMode = m; applyMode(); buildOrderTimes(); buildMenuViews(); renderCart();
+    if (keep) window.scrollBy({ top: f.getBoundingClientRect().top - y, behavior: 'instant' });
+  }
 
   /* pricing(): PRICE RULES = midday discount, happy hour, direct-order discount, stacking, rounding */
   /* Midday and happy hour are both time offers: if both fit, the higher one counts.             */
@@ -2293,7 +2316,8 @@ html[lang="zh"] body, html[lang="zh"] input, html[lang="zh"] select, html[lang="
   loadSheet();
   $('oTime').addEventListener('change', function () { buildMenuViews(); renderCart(); });
   /* pickup or delivery: chosen in the form or with the button in the order section */
-  $('modeField').addEventListener('change', function (ev) { clearOrderErrors(); setMode(ev.target.value); });
+  $('modeField').addEventListener('change', function (ev) { clearOrderErrors(); farPlace = ''; setMode(ev.target.value, true); });
+  $('oPlace').addEventListener('change', checkPlace);
   /* STREET SUGGESTIONS: names from streets.json (own file, by postcode). Only a help: any street can be typed, */
   /* and the address saved in the phone still works. Nothing typed here is sent anywhere.                      */
   var STREETS = null, stSel = -1;
@@ -2344,7 +2368,7 @@ html[lang="zh"] body, html[lang="zh"] input, html[lang="zh"] select, html[lang="
   ['btnDirectPickup', 'btnDirectDelivery'].forEach(function (id) {
     $(id).addEventListener('click', function () {
       if (!$('orderSummary').hidden) { $('orderSummary').hidden = true; $('orderForm').hidden = false; }
-      clearOrderErrors(); setMode(this.getAttribute('data-mode'));
+      clearOrderErrors(); farPlace = ''; setMode(this.getAttribute('data-mode'));
     });
   });
   /* portion dropdown: price and + / - then belong to the chosen size */
@@ -2378,7 +2402,7 @@ html[lang="zh"] body, html[lang="zh"] input, html[lang="zh"] select, html[lang="
     var street = $('oStreet').value.trim(), place = $('oPlace').value;
     if (isDel()) {
       if (street.length < 4 || !/\d/.test(street)) { failO('Street', dt('eStreet')); ok = false; }
-      if (!place) { failO('Place', dt('ePlace')); ok = false; }
+      if (!place || !inRange(place)) { failO('Place', dt('ePlace')); ok = false; }
     }
     if (!time) { failO('Time', t.eTime); ok = false; }
     else {
