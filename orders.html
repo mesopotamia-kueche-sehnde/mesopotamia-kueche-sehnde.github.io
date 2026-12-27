@@ -358,6 +358,7 @@
     else if (o.done) row.appendChild(button('Rückgängig', '', function () { o.done = 0; save(); render(); mark('kasse', o.id, 0); }));
     else row.appendChild(button('✓ In Kasse eingegeben', 'ok', function () { markDone(o); }));
     if (!o.cancel) row.appendChild(button(o.printed ? 'Nochmal drucken' : 'Drucken', '', function () { queue.push(o); runQueue(); }));
+    if (!o.cancel && isOrder(o)) row.appendChild(button('Für Kunden drucken', '', function () { queue.push({ guest: o }); runQueue(); }));
     d.appendChild(row);
     d.appendChild(confirmRow(o));
     if (!o.cancel && !hold[o.id]) d.appendChild(cancelRow(o));
@@ -406,10 +407,14 @@
     if (printing || !queue.length) return;
     printing = true;
     var o = queue.shift();
-    ticket.className = 'slip'; ticket.innerHTML = slipHtml(o);
+    /* kitchen: plain order text as it came in. customer: order with logo and total (slipHtml) */
+    var forGuest = !!o.guest; if (forGuest) o = o.guest;
+    ticket.className = forGuest ? 'slip' : '';
+    if (forGuest) ticket.innerHTML = slipHtml(o);
+    else ticket.textContent = '*** NEUE BESTELLUNG ***\n' + fmt(o.time) + '\n\n' + o.text + '\n\n--------------------';
     setTimeout(function () {
       window.print();
-      o.printed = Date.now(); save(); render(); mark('gedruckt', o.id, o.printed);
+      if (!forGuest) { o.printed = Date.now(); save(); render(); mark('gedruckt', o.id, o.printed); }
       setTimeout(function () { printing = false; runQueue(); }, 1500);
     }, 200);
   }
