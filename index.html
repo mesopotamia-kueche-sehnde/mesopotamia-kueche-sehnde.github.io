@@ -404,6 +404,11 @@ input[aria-invalid="true"], select[aria-invalid="true"] { border-color: var(--da
 .cart-fee { display: flex; justify-content: space-between; border-top: 1px solid var(--line); padding: 10px 0; font-size: 14px; font-variant-numeric: tabular-nums; }
 .cart-fee[hidden], #delFields[hidden] { display: none; }
 #delFields { display: grid; gap: inherit; }
+.suggest { position: relative; }
+#streetList { position: absolute; z-index: 5; top: 74px; left: 0; right: 0; margin: 0; padding: 4px; list-style: none; background: var(--surface); border: 1px solid var(--line); border-radius: 8px; box-shadow: 0 8px 24px rgba(0, 0, 0, .16); }
+#streetList[hidden] { display: none; }
+#streetList li { padding: 12px 10px; min-height: 44px; border-radius: 6px; cursor: pointer; }
+#streetList li[aria-selected="true"], #streetList li:hover { background: var(--bg); }
 .modes { display: flex; gap: 10px; flex-wrap: wrap; }
 .modes label { flex: 1 1 130px; display: flex; align-items: center; gap: 8px; min-height: 48px; padding: 8px 12px; border: 1px solid var(--line); border-radius: 8px; cursor: pointer; }
 .modes input { width: 20px; min-height: 20px; height: 20px; margin: 0; flex: none; }
@@ -753,14 +758,15 @@ html[lang="zh"] body, html[lang="zh"] input, html[lang="zh"] select, html[lang="
             </div>
             <div id='delFields' hidden>
               <div class='field'>
-                <label for='oStreet' id='lblStreet'></label>
-                <input id='oStreet' name='street' type='text' autocomplete='street-address' maxlength='80'>
-                <div class='err' id='eoStreet' role='alert'></div>
-              </div>
-              <div class='field'>
                 <label for='oPlace' id='lblPlace'></label>
                 <select id='oPlace' name='place'></select>
                 <div class='err' id='eoPlace' role='alert'></div>
+              </div>
+              <div class='field suggest'>
+                <label for='oStreet' id='lblStreet'></label>
+                <input id='oStreet' name='street' type='text' autocomplete='address-line1' autocapitalize='words' maxlength='80' role='combobox' aria-autocomplete='list' aria-expanded='false' aria-controls='streetList'>
+                <ul id='streetList' role='listbox' hidden></ul>
+                <div class='err' id='eoStreet' role='alert'></div>
               </div>
               <div class='field'>
                 <label for='oPay' id='lblPay'></label>
@@ -1909,7 +1915,7 @@ html[lang="zh"] body, html[lang="zh"] input, html[lang="zh"] select, html[lang="
   var orderMode = 'pickup';
   var D = {
     de: { street: 'Straße und Hausnummer', place: 'Ort', pay: 'Zahlung bei Lieferung', cash: 'Bar', card: 'Karte', choose: 'Bitte wählen', time: 'Lieferzeit (heute)', fee: 'Liefergebühr', free: 'kostenlos', min: 'Mindestbestellwert {x}', miss: 'Noch {x} bis zum Mindestbestellwert.', from: 'Ab {x} liefern wir kostenlos.', dur: 'ca. {x} Min.', address: 'Adresse', payK: 'Zahlung',
-      eStreet: 'Bitte geben Sie Straße und Hausnummer ein.', ePlace: 'Bitte wählen Sie Ihren Ort. Ist er nicht in der Liste, liefern wir dort leider nicht.', eMin: 'Für eine Lieferung fehlen noch {x} bis zum Mindestbestellwert.', eLate: 'Bitte wählen Sie eine spätere Lieferzeit.', noSlot: 'Heute sind keine Lieferzeiten mehr frei. Bitte rufen Sie uns an.', terms: 'Ich bestelle verbindlich zur Lieferung. Wird die Bestellung nicht angenommen, darf das Restaurant den Bestellwert verlangen.', intro: 'Wählen Sie Ihre Gerichte. Sie holen sie im Restaurant ab, oder wir liefern sie zu Ihnen. Die Bestellung geht per WhatsApp an uns und gilt, sobald wir sie bestätigen. Bezahlt wird bei Abholung oder Lieferung.', introD: 'Wählen Sie Ihre Gerichte, wir liefern sie zu Ihnen. Die Bestellung geht per WhatsApp an uns und gilt, sobald wir sie bestätigen. Bezahlt wird bei Lieferung.' },
+      eStreet: 'Bitte geben Sie Straße und Hausnummer ein, z. B. Musterweg 5.', ePlace: 'Bitte wählen Sie Ihren Ort. Ist er nicht in der Liste, liefern wir dort leider nicht.', eMin: 'Für eine Lieferung fehlen noch {x} bis zum Mindestbestellwert.', eLate: 'Bitte wählen Sie eine spätere Lieferzeit.', noSlot: 'Heute sind keine Lieferzeiten mehr frei. Bitte rufen Sie uns an.', terms: 'Ich bestelle verbindlich zur Lieferung. Wird die Bestellung nicht angenommen, darf das Restaurant den Bestellwert verlangen.', intro: 'Wählen Sie Ihre Gerichte. Sie holen sie im Restaurant ab, oder wir liefern sie zu Ihnen. Die Bestellung geht per WhatsApp an uns und gilt, sobald wir sie bestätigen. Bezahlt wird bei Abholung oder Lieferung.', introD: 'Wählen Sie Ihre Gerichte, wir liefern sie zu Ihnen. Die Bestellung geht per WhatsApp an uns und gilt, sobald wir sie bestätigen. Bezahlt wird bei Lieferung.' },
     en: { street: 'Street and house number', place: 'Town', pay: 'Payment on delivery', cash: 'Cash', card: 'Card', choose: 'Please choose', time: 'Delivery time (today)', fee: 'Delivery fee', free: 'free', min: 'Minimum order {x}', miss: '{x} more to reach the minimum order.', from: 'Free delivery from {x}.', dur: 'about {x} min', address: 'Address', payK: 'Payment',
       eStreet: 'Please enter your street and house number.', ePlace: 'Please choose your town. If it is not in the list, we cannot deliver there.', eMin: 'You need {x} more to reach the minimum order for delivery.', eLate: 'Please choose a later delivery time.', noSlot: 'No delivery times are left today. Please call us.', terms: 'I am placing a binding order for delivery. If the order is not accepted at the door, the restaurant may charge the order value.', intro: 'Choose your dishes. Collect them at the restaurant or have them delivered by us. The order reaches us by WhatsApp and counts once we confirm it. You pay on pickup or delivery.', introD: 'Choose your dishes and we deliver them to you. The order reaches us by WhatsApp and counts once we confirm it. You pay on delivery.' },
     tr: { street: 'Sokak ve kapı numarası', place: 'Yer', pay: 'Teslimatta ödeme', cash: 'Nakit', card: 'Kart', choose: 'Lütfen seçin', time: 'Teslimat saati (bugün)', fee: 'Teslimat ücreti', free: 'ücretsiz', min: 'Minimum sipariş {x}', miss: 'Minimum siparişe {x} kaldı.', from: '{x} ve üzeri siparişlerde teslimat ücretsiz.', dur: 'yaklaşık {x} dk.', address: 'Adres', payK: 'Ödeme',
@@ -2217,7 +2223,7 @@ html[lang="zh"] body, html[lang="zh"] input, html[lang="zh"] select, html[lang="
 
   /* clearOrderErrors() / failO(): remove / show form error messages */
   function clearOrderErrors() {
-    ['Name', 'Phone', 'Street', 'Place', 'Time', 'Terms', 'Cart'].forEach(function (k) {
+    ['Name', 'Phone', 'Place', 'Street', 'Time', 'Terms', 'Cart'].forEach(function (k) {
       $('eo' + k).textContent = '';
       var f = $('o' + k); if (f) f.removeAttribute('aria-invalid');
     });
@@ -2288,6 +2294,53 @@ html[lang="zh"] body, html[lang="zh"] input, html[lang="zh"] select, html[lang="
   $('oTime').addEventListener('change', function () { buildMenuViews(); renderCart(); });
   /* pickup or delivery: chosen in the form or with the button in the order section */
   $('modeField').addEventListener('change', function (ev) { clearOrderErrors(); setMode(ev.target.value); });
+  /* STREET SUGGESTIONS: names from streets.json (own file, by postcode). Only a help: any street can be typed, */
+  /* and the address saved in the phone still works. Nothing typed here is sent anywhere.                      */
+  var STREETS = null, stSel = -1;
+  function loadStreets() {
+    if (STREETS) return;
+    STREETS = {};
+    fetch('streets.json').then(function (x) { return x.ok ? x.json() : {}; }).then(function (j) { STREETS = j || {}; showStreets(); }).catch(function () { STREETS = null; });
+  }
+  function stNorm(x) {
+    return x.toLowerCase().replace(/ä|ae/g, 'a').replace(/ö|oe/g, 'o').replace(/ü|ue/g, 'u').replace(/ß/g, 'ss').replace(/str(\.|asse)?(?=\s|$)/g, 'str').replace(/[-.\s]+/g, ' ').trim();
+  }
+  function hideStreets() { $('streetList').hidden = true; stSel = -1; $('oStreet').setAttribute('aria-expanded', 'false'); $('oStreet').removeAttribute('aria-activedescendant'); }
+  function showStreets() {
+    var inp = $('oStreet'), q = stNorm(inp.value), ul = $('streetList'), plz = ($('oPlace').value.match(/^\d{5}/) || [''])[0], hits = [];
+    if (!STREETS || document.activeElement !== inp || q.length < 2 || /\d/.test(q)) { hideStreets(); return; }
+    var all = plz ? (STREETS[plz] || []) : [].concat.apply([], Object.keys(STREETS).map(function (k) { return STREETS[k]; }));
+    [function (n) { return n.indexOf(q) === 0; }, function (n) { return n.indexOf(' ' + q) >= 0; }].forEach(function (test) {
+      all.forEach(function (x) { if (hits.length < 5 && hits.indexOf(x) < 0 && test(stNorm(x))) hits.push(x); });
+    });
+    if (!hits.length || inp.value === hits[0] + ' ') { hideStreets(); return; }
+    ul.innerHTML = ''; stSel = -1;
+    hits.forEach(function (x, i) {
+      var li = document.createElement('li'); li.id = 'st' + i; li.setAttribute('role', 'option'); li.setAttribute('aria-selected', 'false'); li.textContent = x; ul.appendChild(li);
+    });
+    ul.hidden = false; inp.setAttribute('aria-expanded', 'true'); inp.removeAttribute('aria-activedescendant');
+    /* keep the list above the phone keyboard */
+    var vv = window.visualViewport, low = ul.getBoundingClientRect().bottom + 8 - (vv ? vv.offsetTop + vv.height : window.innerHeight), room = inp.getBoundingClientRect().top - 150;
+    if (low > 0 && room > 0) window.scrollBy({ top: Math.min(low, room), behavior: 'auto' });
+  }
+  function takeStreet(x) { var i = $('oStreet'); i.value = x + ' '; hideStreets(); i.focus(); i.setSelectionRange(i.value.length, i.value.length); }
+  $('oStreet').addEventListener('focus', function () { loadStreets(); showStreets(); });
+  $('oStreet').addEventListener('input', showStreets);
+  $('oStreet').addEventListener('blur', hideStreets);
+  $('oStreet').addEventListener('keydown', function (ev) {
+    var li = $('streetList').children;
+    if ($('streetList').hidden) return;
+    if (ev.key === 'ArrowDown' || ev.key === 'ArrowUp') {
+      ev.preventDefault(); stSel = (stSel + (ev.key === 'ArrowDown' ? 1 : li.length - (stSel < 0 ? 0 : 1))) % li.length;
+      for (var i = 0; i < li.length; i++) li[i].setAttribute('aria-selected', i === stSel ? 'true' : 'false');
+      this.setAttribute('aria-activedescendant', 'st' + stSel);
+    } else if (ev.key === 'Enter' && stSel >= 0) { ev.preventDefault(); takeStreet(li[stSel].textContent); }
+    else if (ev.key === 'Escape') hideStreets();
+  });
+  /* pointerdown keeps the field active, so the keyboard stays open for the house number */
+  $('streetList').addEventListener('pointerdown', function (ev) { ev.preventDefault(); });
+  $('streetList').addEventListener('mousedown', function (ev) { ev.preventDefault(); });
+  $('streetList').addEventListener('click', function (ev) { var li = ev.target.closest('li'); if (li) takeStreet(li.textContent); });
   ['btnDirectPickup', 'btnDirectDelivery'].forEach(function (id) {
     $(id).addEventListener('click', function () {
       if (!$('orderSummary').hidden) { $('orderSummary').hidden = true; $('orderForm').hidden = false; }
