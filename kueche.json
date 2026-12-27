@@ -214,6 +214,19 @@
    "Gut belegt",
    "Alter Text, moderne Übersetzung",
    "Moderne Deutung"
+  ],
+  "pic": [
+   "Künstlerische Darstellung, kein Foto einer ausgegrabenen Küche.",
+   "Künstlerische Darstellung: Fladenbrot am Lehmofen."
+  ],
+  "tap": "Tippen Sie auf eine Stadt.",
+  "cityT": [
+   "Große Stadt am Tigris und im 7. Jahrhundert v. Chr. Hauptstadt des Assyrischen Reiches. Berühmt sind ihre Palastreliefs und die Bibliothek des Königs Assurbanipal.",
+   "Alte Hauptstadt Assyriens am Tigris und Stadt des Gottes Assur.",
+   "Stadt am Euphrat, Hauptstadt unter den Königen Hammurabi und Nebukadnezar II.",
+   "Wichtiges religiöses Zentrum mit dem Tempel des Gottes Enlil.",
+   "Eine der frühesten Großstädte der Welt. Von hier stammen sehr frühe Schriftzeugnisse, darunter viele Verwaltungslisten.",
+   "Ur war eine bedeutende Stadt im Süden Mesopotamiens. Mit ihr verbinden sich die Dritte Dynastie von Ur und umfangreiche Verwaltungsarchive."
   ]
  },
  "en": {
@@ -431,6 +444,19 @@
    "Strong evidence",
    "Ancient text, modern translation",
    "Modern interpretation"
+  ],
+  "pic": [
+   "Artistic reconstruction, not a photograph of an excavated ancient kitchen.",
+   "Artistic reconstruction: flatbread at a clay oven."
+  ],
+  "tap": "Tap a city.",
+  "cityT": [
+   "A great city on the Tigris and capital of the Assyrian Empire in the 7th century BCE. It is famous for its palace reliefs and the library of King Ashurbanipal.",
+   "An early capital of Assyria on the Tigris, and the city of the god Ashur.",
+   "A city on the Euphrates, and the capital under kings Hammurabi and Nebuchadnezzar II.",
+   "An important religious centre with the temple of the god Enlil.",
+   "One of the world's earliest large cities. Some of the oldest known writing comes from here, including many administrative lists.",
+   "Ur was an important southern Mesopotamian city, associated with the Third Dynasty of Ur and extensive administrative archives."
   ]
  },
  "tr": {
@@ -648,6 +674,19 @@
    "Güçlü kanıt",
    "Eski metin, modern çeviri",
    "Modern yorum"
+  ],
+  "pic": [
+   "Sanatsal canlandırma; kazılmış bir mutfağın fotoğrafı değildir.",
+   "Sanatsal canlandırma: kil fırında yufka ekmeği."
+  ],
+  "tap": "Bir şehre dokunun.",
+  "cityT": [
+   "Dicle kıyısında büyük bir şehir ve MÖ 7. yüzyılda Asur İmparatorluğu'nun başkenti. Saray kabartmaları ve Kral Asurbanipal'in kütüphanesiyle ünlüdür.",
+   "Asur'un Dicle kıyısındaki eski başkenti ve tanrı Asur'un şehri.",
+   "Fırat kıyısında bir şehir; Hammurabi ve II. Nebukadnezar dönemlerinde başkent.",
+   "Tanrı Enlil'in tapınağının bulunduğu önemli bir dini merkez.",
+   "Dünyanın en eski büyük şehirlerinden biri. Bilinen en eski yazılı belgelerin bir bölümü, birçok idari liste dahil, buradan gelir.",
+   "Ur, Güney Mezopotamya'nın önemli bir şehriydi. Üçüncü Ur Hanedanı ve geniş idari arşivlerle anılır."
   ]
  },
  "ar": {
@@ -865,6 +904,19 @@
    "دليل قوي",
    "نص قديم وترجمة حديثة",
    "تفسير حديث"
+  ],
+  "pic": [
+   "تصوّر فني، وليس صورة لمطبخ قديم مُكتشف.",
+   "تصوّر فني: خبز مسطح عند فرن طيني."
+  ],
+  "tap": "اضغط على مدينة.",
+  "cityT": [
+   "مدينة كبيرة على نهر دجلة وعاصمة الإمبراطورية الآشورية في القرن السابع ق.م. اشتهرت بمنحوتات قصورها وبمكتبة الملك آشوربانيبال.",
+   "عاصمة آشورية قديمة على نهر دجلة، ومدينة الإله آشور.",
+   "مدينة على نهر الفرات، وكانت العاصمة في عهد الملكين حمورابي ونبوخذنصر الثاني.",
+   "مركز ديني مهم فيه معبد الإله إنليل.",
+   "من أقدم المدن الكبرى في العالم. ومنها جاءت بعض أقدم الكتابات المعروفة، ومنها قوائم إدارية كثيرة.",
+   "كانت أور مدينة مهمة في جنوب بلاد الرافدين، وترتبط بسلالة أور الثالثة وبمحفوظات إدارية واسعة."
   ]
  },
  "zh": {
@@ -1082,6 +1134,19 @@
    "证据充分",
    "古代文本，现代翻译",
    "现代诠释"
+  ],
+  "pic": [
+   "艺术想象图，并非出土古代厨房的照片。",
+   "艺术想象图：泥炉旁的薄饼。"
+  ],
+  "tap": "请点选一座城市。",
+  "cityT": [
+   "底格里斯河畔的大城市，公元前7世纪为亚述帝国首都，以宫殿浮雕和亚述巴尼拔国王的图书馆闻名。",
+   "底格里斯河畔的亚述早期都城，也是阿舒尔神之城。",
+   "幼发拉底河畔的城市，汉谟拉比和尼布甲尼撒二世时期的首都。",
+   "重要的宗教中心，建有恩利尔神庙。",
+   "世界上最早的大城市之一。已知最早的一批文字资料出自这里，其中有许多行政清单。",
+   "乌尔是美索不达米亚南部的重要城市，与乌尔第三王朝及大量行政档案相关。"
   ]
  }
 }
