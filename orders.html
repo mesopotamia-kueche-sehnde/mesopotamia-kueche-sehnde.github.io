@@ -49,6 +49,23 @@
     header, main { display: none !important; }
     #ticket { display: block; font-family: ui-monospace, Menlo, Consolas, monospace; font-size: 13pt; white-space: pre-wrap; margin: 0; padding: 0; }
     @page { margin: 4mm; }
+    /* printed order slip: fits 80 mm receipt paper and A4 */
+    #ticket.slip { font-family: system-ui, "Segoe UI", Arial, sans-serif; font-size: 11pt; line-height: 1.35; white-space: normal; max-width: 120mm; }
+    .slip .sh { text-align: center; border-bottom: 2px solid #000; padding-bottom: 2.5mm; margin-bottom: 2.5mm; font-size: 9.5pt; }
+    #ticket.slip .sh svg { width: 13mm; height: 13mm; margin: 0 auto; }
+    .slip .sh b { display: block; font-size: 15pt; line-height: 1.2; font-family: Georgia, "Times New Roman", serif; }
+    .slip h1 { font-size: 15pt; margin: 0; text-align: center; }
+    .slip .when { font-size: 13pt; letter-spacing: -.01em; font-weight: 700; text-align: center; border: 2px solid #000; padding: 1.5mm; margin: 2mm 0; }
+    .slip dl { display: grid; grid-template-columns: auto 1fr; gap: .6mm 3mm; margin: 0; }
+    .slip dt { font-weight: 400; } .slip dd { margin: 0; font-weight: 700; overflow-wrap: anywhere; }
+    .slip table { width: 100%; border-collapse: collapse; margin: 3mm 0 0; }
+    .slip td { padding: 1.2mm 0; vertical-align: top; border-top: 1px solid #000; }
+    .slip td:last-child { text-align: right; white-space: nowrap; padding-left: 3mm; font-variant-numeric: tabular-nums; }
+    .slip td b { font-size: 12.5pt; } .slip td small { display: block; font-size: 9pt; }
+    .slip tr { break-inside: avoid; }
+    .slip .tot td { font-size: 16pt; font-weight: 800; border-top: 2px solid #000; border-bottom: 2px solid #000; }
+    .slip .note { border: 1px dashed #000; padding: 1.5mm; margin: 3mm 0 0; font-weight: 700; }
+    .slip .sf { text-align: center; font-size: 9pt; margin-top: 4mm; }
   }
 </style>
 </head>
@@ -335,11 +352,39 @@
       save(); render();
     }).catch(function () {});
   }
+  /* PRINTED SLIP: change the restaurant's details here (keep them the same as in the Impressum of index.html) */
+  var SHOP = {
+    name: 'Mesopotamia Küche Sehnde',
+    lines: ['Breite Straße 35, 31319 Sehnde', 'Tel. +49 176 31500934', 'Blogug@gmx.de', 'mesopotamia-kueche-sehnde.github.io'],
+    owner: 'Blog UG (haftungsbeschränkt), Lavesplatz 1, 30159 Hannover',
+    /* The slip is NOT an invoice: the receipt from the till (Kassenbon) is. A second invoice for the same order could mean paying the VAT twice (§ 14c UStG). */
+    legal: 'Preise inkl. MwSt. Dies ist keine Rechnung. Maßgeblich ist der Kassenbon.'
+  };
+  function hx(t) { return String(t).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;'); }
+  /* slipHtml(): turns the order text into a slip. Anything it does not know (for example a reservation) is printed as it came */
+  function slipHtml(o) {
+    var L = String(o.text).split('\n'), get = function (k) { for (var i = 0; i < L.length; i++) if (L[i].indexOf(k + ': ') === 0) return L[i].slice(k.length + 2); return ''; };
+    var top = "<div class='sh'><svg viewBox='2 4 23 18' aria-hidden='true'><path d='M3 21 L13 21 L8 5 Z'/><path d='M15 12 L24 12 L24 16 L15 16 Z'/></svg><b>" + hx(SHOP.name) + '</b>' + SHOP.lines.map(hx).join('<br>') + '</div>';
+    var m = /^BESTELLUNG zur (Lieferung|Abholung), Nr\. (\S+)/.exec(L[0]), sum = 0, items = [], num = function (t) { return Number(t.replace(/\./g, '').replace(',', '.')); };
+    L.forEach(function (l) {
+      var x = /^(\d+) x (.+) je ([\d.,]+) €(?: \[(.*)\])? = ([\d.,]+) €$/.exec(l);
+      if (x) { sum += num(x[5]); items.push(x); }
+    });
+    if (!m || !items.length || L.filter(function (l) { return /^\d+ x /.test(l); }).length !== items.length || !get('Gesamt')) return top + "<div style='white-space:pre-wrap'>" + hx(o.text) + '</div>';
+    var del = m[1] === 'Lieferung', fee = get('Liefergebühr'), row = function (a, b, c) { return '<tr' + (c ? " class='" + c + "'" : '') + '><td>' + a + '</td><td>' + b + '</td></tr>'; };
+    var info = [['Bestellt', get('Eingegangen')], ['Kunde', get('Kunde')], ['Telefon', get('Telefon')], ['Adresse', get('Adresse')], ['Zahlung', get('Zahlung')]].filter(function (x) { return x[1]; });
+    return top + '<h1>' + (del ? 'Lieferschein' : 'Abholschein') + ' Nr. ' + hx(m[2]) + "</h1><div class='when'>" + m[1] + ': ' + hx(get(m[1])) + '</div>' +
+      '<dl>' + info.map(function (x) { return '<dt>' + x[0] + '</dt><dd>' + hx(x[1]) + '</dd>'; }).join('') + '</dl>' +
+      (get('Hinweis') ? "<div class='note'>Hinweis: " + hx(get('Hinweis')) + '</div>' : '') +
+      '<table>' + items.map(function (x) { return row('<b>' + x[1] + ' × ' + hx(x[2]) + '</b><small>je ' + x[3] + ' €' + (x[4] ? ' · ' + hx(x[4]) : '') + '</small>', x[5] + ' €'); }).join('') +
+      (fee ? row('Zwischensumme', sum.toFixed(2).replace('.', ',') + ' €') + row('Liefergebühr', hx(fee)) : '') + row('Gesamt', hx(get('Gesamt')), 'tot') + '</table>' +
+      "<div class='sf'><b>Vielen Dank für Ihre Bestellung!</b><br>" + hx(SHOP.legal) + '<br>' + hx(SHOP.owner) + '<br>Gedruckt: ' + hx(fmt(new Date())) + '</div>';
+  }
   function runQueue() {
     if (printing || !queue.length) return;
     printing = true;
     var o = queue.shift();
-    ticket.textContent = '*** NEUE BESTELLUNG ***\n' + fmt(o.time) + '\n\n' + o.text + '\n\n--------------------';
+    ticket.className = 'slip'; ticket.innerHTML = slipHtml(o);
     setTimeout(function () {
       window.print();
       o.printed = Date.now(); save(); render(); mark('gedruckt', o.id, o.printed);
