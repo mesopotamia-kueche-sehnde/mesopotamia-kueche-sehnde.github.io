@@ -136,6 +136,15 @@
 @font-face { font-family: "Marcellus"; src: url("/assets/fonts/Marcellus-Regular.woff2") format("woff2"); font-weight: 400; font-display: swap; }
 */
 html{scroll-padding-top:env(safe-area-inset-top,0px)}
+/* phones: room for the bar at the bottom and the basket button above it, so they do not cover the focused button */
+@media (max-width: 899.98px) { html { scroll-padding-bottom: calc(140px + env(safe-area-inset-bottom, 0px)); } }
+/* the same for the header at the top when going backwards with Shift+Tab */
+:is(main, #story, #legal, #privacy) :is(a, button, input, select, textarea) { scroll-margin-top: 130px; }
+/* text for screen readers only */
+.sr-only { position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0; overflow: hidden; clip-path: inset(50%); white-space: nowrap; border: 0; }
+/* skip link: visible only when it is reached with the keyboard */
+.skip { position: fixed; z-index: 60; top: calc(8px + env(safe-area-inset-top, 0px)); inset-inline-start: 8px; padding: 12px 18px; border-radius: 10px; background: var(--surface); color: var(--fg); font-weight: 700; }
+.skip:not(:focus) { clip-path: inset(50%); width: 1px; height: 1px; padding: 0; overflow: hidden; white-space: nowrap; }
 [hidden]:not([hidden=until-found i]){display:none!important}
 img{max-width:100%}
 
@@ -381,6 +390,7 @@ textarea { min-height: 84px; resize: vertical; }
 .err { font-size: 13px; color: var(--danger); }
 input[aria-invalid="true"], select[aria-invalid="true"] { border-color: var(--danger); }
 .summary { display: grid; gap: 14px; background: var(--surface); border: 2px solid var(--accent); border-radius: 12px; padding: 18px; }
+#orderSummary { scroll-margin-top: 124px; }
 .summary dl { margin: 0; display: grid; grid-template-columns: auto 1fr; gap: 6px 14px; }
 .summary dt { color: var(--muted); }
 .summary dd { margin: 0; font-weight: 600; overflow-wrap: anywhere; }
@@ -672,6 +682,7 @@ html[lang="zh"] body, html[lang="zh"] input, html[lang="zh"] select, html[lang="
 <!-- Order on the page = order in this file (top to bottom).            -->
 <!-- ================================================================== -->
 <body>
+<a class="skip" id="skipLink" href="#top" data-i18n="skip">Zum Inhalt springen</a>
 
 
 <!-- ================================================================== -->
@@ -727,7 +738,7 @@ html[lang="zh"] body, html[lang="zh"] input, html[lang="zh"] select, html[lang="
   <img class="hero-img" fetchpriority="high" onerror="this.onerror=null;this.src='images/Mesopotamia.jpeg'" src="images/small/Mesopotamia.jpeg.webp" alt="Außenansicht des Restaurants an der Breiten Straße in Sehnde" width="1024" height="744">
   <div class="wrap">
     
-    <h1>Mesopotamia Küche Sehnde</h1>
+    <h1 tabindex="-1">Mesopotamia Küche Sehnde</h1>
     <p class="lead" data-i18n="lead">Orientalische Küche mitten in Sehnde. Zum Essen vor Ort, zum Mitnehmen oder zum Liefern lassen.</p>
     <div class="hero-actions">
       <button type="button" class="btn btn-primary" data-go="reserve" data-i18n="reserve">Tisch reservieren</button>
@@ -870,6 +881,7 @@ html[lang="zh"] body, html[lang="zh"] input, html[lang="zh"] select, html[lang="
             <div class='cart-what'><h3 id='cartMode' aria-live='polite'></h3><span id='cartSub'></span></div>
             <button type='button' id='cartSwitch'></button>
           </div>
+          <p class='sr-only' id='cartLive' role='status' aria-live='polite'></p>
           <h4 data-i18n='cartTitle'>Ihre Bestellung</h4>
           <ul class='cartlines' id='cartLines'></ul>
           <div class='err' id='eoCart' role='alert'></div>
@@ -880,23 +892,23 @@ html[lang="zh"] body, html[lang="zh"] input, html[lang="zh"] select, html[lang="
             <p class='notice' id='farNote' role='status' tabindex='-1' hidden></p>
             <div class='field'>
               <label for='oName' data-i18n='fName'>Name</label>
-              <input id='oName' name='name' type='text' autocomplete='name' required>
+              <input id='oName' aria-describedby='eoName' name='name' type='text' autocomplete='name' required>
               <div class='err' id='eoName' role='alert'></div>
             </div>
             <div class='field'>
               <label for='oPhone' data-i18n='fPhone'>Ihre Telefonnummer</label>
-              <input id='oPhone' name='tel' type='tel' inputmode='tel' autocomplete='tel' placeholder='+49 ...' required>
+              <input id='oPhone' aria-describedby='eoPhone' name='tel' type='tel' inputmode='tel' autocomplete='tel' placeholder='+49 ...' required>
               <div class='err' id='eoPhone' role='alert'></div>
             </div>
             <div id='delFields' hidden>
               <div class='field'>
                 <label for='oPlace' id='lblPlace'></label>
-                <select id='oPlace' name='place'></select>
+                <select id='oPlace' aria-describedby='eoPlace' name='place'></select>
                 <div class='err' id='eoPlace' role='alert'></div>
               </div>
               <div class='field suggest'>
                 <label for='oStreet' id='lblStreet'></label>
-                <input id='oStreet' name='street' type='text' autocomplete='address-line1' autocapitalize='words' maxlength='80' role='combobox' aria-autocomplete='list' aria-expanded='false' aria-controls='streetList'>
+                <input id='oStreet' aria-describedby='eoStreet' name='street' type='text' autocomplete='address-line1' autocapitalize='words' maxlength='80' role='combobox' aria-autocomplete='list' aria-expanded='false' aria-controls='streetList'>
                 <ul id='streetList' role='listbox' hidden></ul>
                 <div class='err' id='eoStreet' role='alert'></div>
               </div>
@@ -907,7 +919,7 @@ html[lang="zh"] body, html[lang="zh"] input, html[lang="zh"] select, html[lang="
             </div>
             <div class='field'>
               <label for='oTime' id='lblTime' data-i18n='oTime'>Abholzeit (heute)</label>
-              <select id='oTime' name='time' required></select>
+              <select id='oTime' aria-describedby='slotNote eoTime' name='time' required></select>
               <div class='hint' id='slotNote'></div>
               <div class='err' id='eoTime' role='alert'></div>
             </div>
@@ -916,13 +928,13 @@ html[lang="zh"] body, html[lang="zh"] input, html[lang="zh"] select, html[lang="
               <textarea id='oNotes' name='notes' maxlength='300'></textarea>
             </div>
             <div class='field'>
-              <div class='check'><input type='checkbox' id='oTerms'><label for='oTerms' id='lblTerms' data-i18n='oTerms'>Ich bestelle verbindlich zur Abholung. Wird die Bestellung nicht abgeholt, darf das Restaurant den Bestellwert verlangen.</label></div>
+              <div class='check'><input type='checkbox' id='oTerms' aria-required='true' aria-describedby='eoTerms'><label for='oTerms' id='lblTerms' data-i18n='oTerms'>Ich bestelle verbindlich zur Abholung. Wird die Bestellung nicht abgeholt, darf das Restaurant den Bestellwert verlangen.</label></div>
               <div class='err' id='eoTerms' role='alert'></div>
             </div>
             <button type='submit' class='btn btn-primary' data-i18n='oSubmit'>Bestellung prüfen</button>
           </form>
           <div class='summary' id='orderSummary' hidden>
-            <h3 data-i18n='osTitle'>Ihre Bestellung prüfen</h3>
+            <h3 id='osHead' tabindex='-1' data-i18n='osTitle'>Ihre Bestellung prüfen</h3>
             <dl id='osList'></dl>
             <p class='small' data-i18n='osWarn'>Die Bestellung ist noch nicht gesendet. Tippen Sie auf WhatsApp oder SMS. Sie gilt, sobald das Restaurant sie bestätigt hat.</p>
             <div class='actions'>
@@ -1307,7 +1319,7 @@ html[lang="zh"] body, html[lang="zh"] input, html[lang="zh"] select, html[lang="
 <!-- PART 3 / SCRIPT  -  ALL BEHAVIOUR                                  -->
 <!-- No external scripts are loaded. Only our own code runs here.     -->
 <!-- ================================================================== -->
-<dialog id="photoBox"><img id="photoBig" alt=""><p id="photoName"></p><button type="button" id="photoClose">Schließen</button></dialog>
+<dialog id="photoBox" aria-labelledby="photoName"><img id="photoBig" alt=""><p id="photoName"></p><button type="button" id="photoClose">Schließen</button></dialog>
 <script>
 
 /* ================================================================== */
@@ -1358,7 +1370,7 @@ html[lang="zh"] body, html[lang="zh"] input, html[lang="zh"] select, html[lang="
       orderTitle: "Bestellen", orderIntro: "Wählen Sie Lieferung oder Abholung. Sie gelangen direkt auf die Bestellseite des Partners.",
       deliveryTitle: "Lieferung", deliveryText: "Das Essen kommt zu Ihnen nach Hause. Liefergebühren richten sich nach dem Anbieter.",
       pickupTitle: "Abholung", pickupText: "Online bestellen und im Restaurant abholen, Breite Straße 35.",
-      menuTitle: "Speisekarte", menuSoon: "Unsere Speisekarte mit allen Gerichten und Preisen folgt hier in Kürze.", menuLink: "Speisekarte online ansehen",
+      skip: "Zum Inhalt springen", cartSay: "{n}, {q} im Korb, Summe {s}", menuTitle: "Speisekarte", menuSoon: "Unsere Speisekarte mit allen Gerichten und Preisen folgt hier in Kürze.", menuLink: "Speisekarte online ansehen",
       aboutTitle: "Über uns", aboutText: "Die Mesopotamia Küche liegt an der Breiten Straße im Zentrum von Sehnde. Bei uns gibt es orientalische Gerichte, vegane Optionen und Plätze im Freien.",
       tagOutdoor: "Plätze im Freien", tagVegan: "Vegane Optionen", tagTakeaway: "Zum Mitnehmen", tagRoom: "Separater Raum", tagHappy: "Happy-Hour-Essen", reviews: "Bewertungen auf Google",
       resTitle: "Tisch reservieren",
@@ -1391,7 +1403,7 @@ html[lang="zh"] body, html[lang="zh"] input, html[lang="zh"] select, html[lang="
       orderTitle: "Order", orderIntro: "Choose delivery or pickup. You go straight to the partner's ordering page.",
       deliveryTitle: "Delivery", deliveryText: "Your food comes to your door. Delivery fees depend on the provider.",
       pickupTitle: "Pickup", pickupText: "Order online and collect at the restaurant, Breite Straße 35.",
-      menuTitle: "Menu", menuSoon: "Our full menu with dishes and prices will appear here soon.", menuLink: "View menu online",
+      skip: "Skip to content", cartSay: "{n}, {q} in basket, total {s}", menuTitle: "Menu", menuSoon: "Our full menu with dishes and prices will appear here soon.", menuLink: "View menu online",
       aboutTitle: "About us", aboutText: "Mesopotamia Küche is on Breite Straße in the centre of Sehnde. We serve oriental dishes, vegan options and have seating outdoors.",
       tagOutdoor: "Outdoor seating", tagVegan: "Vegan options", tagTakeaway: "Takeaway", tagRoom: "Private dining room", tagHappy: "Happy-hour food", reviews: "Reviews on Google",
       resTitle: "Book a table",
@@ -1424,7 +1436,7 @@ html[lang="zh"] body, html[lang="zh"] input, html[lang="zh"] select, html[lang="
       orderTitle: "Sipariş", orderIntro: "Eve teslimat ya da gel-al seçin. Doğrudan ortağın sipariş sayfasına gidersiniz.",
       deliveryTitle: "Eve teslimat", deliveryText: "Yemeğiniz kapınıza gelir. Teslimat ücreti sağlayıcıya göre değişir.",
       pickupTitle: "Gel-al", pickupText: "Online sipariş verin, restorandan teslim alın: Breite Straße 35.",
-      menuTitle: "Menü", menuSoon: "Yemeklerimizin ve fiyatların yer aldığı menümüz yakında burada olacak.", menuLink: "Menüyü online gör",
+      skip: "İçeriğe geç", cartSay: "{n}, sepette {q} adet, toplam {s}", menuTitle: "Menü", menuSoon: "Yemeklerimizin ve fiyatların yer aldığı menümüz yakında burada olacak.", menuLink: "Menüyü online gör",
       aboutTitle: "Hakkımızda", aboutText: "Mesopotamia Küche, Sehnde'nin merkezinde Breite Straße üzerindedir. Oryantal yemekler, vegan seçenekler ve açık hava oturma alanı sunuyoruz.",
       tagOutdoor: "Açık hava oturma", tagVegan: "Vegan seçenekler", tagTakeaway: "Paket servis", tagRoom: "Özel salon", tagHappy: "Happy hour yemekleri", reviews: "Google'da yorumlar",
       resTitle: "Masa ayırtın",
@@ -1457,7 +1469,7 @@ html[lang="zh"] body, html[lang="zh"] input, html[lang="zh"] select, html[lang="
       orderTitle: "اطلب", orderIntro: "اختر التوصيل أو الاستلام. ستنتقل مباشرة إلى صفحة الطلب لدى الشريك.",
       deliveryTitle: "التوصيل", deliveryText: "يصل الطعام إلى بابك. تعتمد رسوم التوصيل على مزود الخدمة.",
       pickupTitle: "الاستلام", pickupText: "اطلب عبر الإنترنت واستلم من المطعم، Breite Straße 35.",
-      menuTitle: "القائمة", menuSoon: "ستظهر قائمتنا الكاملة بالأطباق والأسعار هنا قريبًا.", menuLink: "عرض القائمة عبر الإنترنت",
+      skip: "انتقل إلى المحتوى", cartSay: "{n}، {q} في السلة، المجموع {s}", menuTitle: "القائمة", menuSoon: "ستظهر قائمتنا الكاملة بالأطباق والأسعار هنا قريبًا.", menuLink: "عرض القائمة عبر الإنترنت",
       aboutTitle: "من نحن", aboutText: "يقع مطعم Mesopotamia Küche في شارع Breite Straße وسط Sehnde. نقدم أطباقًا شرقية وخيارات نباتية ومقاعد في الهواء الطلق.",
       tagOutdoor: "مقاعد خارجية", tagVegan: "خيارات نباتية", tagTakeaway: "طلبات خارجية", tagRoom: "غرفة خاصة", tagHappy: "أطباق الهابي آور", reviews: "التقييمات على Google",
       resTitle: "احجز طاولة",
@@ -1502,7 +1514,7 @@ html[lang="zh"] body, html[lang="zh"] input, html[lang="zh"] select, html[lang="
     addrLabel: "地址", hoursLabel: "营业时间", hoursVal: "每天 11:30 – 22:00", hoursNote: "节假日营业时间可能不同。", phoneLabel: "电话", copy: "复制", copied: "已复制",
     orderTitle: "订餐", orderIntro: "请选择外送或自取，您将直接进入合作平台的订餐页面。",
     deliveryTitle: "外送", deliveryText: "美食送到您家，配送费由平台决定。", pickupTitle: "自取", pickupText: "在线下单，到餐厅取餐，地址：Breite Straße 35。",
-    menuTitle: "菜单", aboutTitle: "关于我们", aboutText: "Mesopotamia Küche 位于森德市中心的 Breite Straße，提供东方菜肴、纯素选择和户外座位。",
+    skip: "跳到主要内容", cartSay: "{n}，购物篮中 {q} 份，合计 {s}", menuTitle: "菜单", aboutTitle: "关于我们", aboutText: "Mesopotamia Küche 位于森德市中心的 Breite Straße，提供东方菜肴、纯素选择和户外座位。",
     tagOutdoor: "户外座位", tagVegan: "纯素选择", tagTakeaway: "可外带", tagRoom: "独立包间", tagHappy: "欢乐时光餐点", reviews: "谷歌评价",
     resTitle: "预订餐桌", resIntro: "请填写表格，然后一键通过 WhatsApp 或短信发送给餐厅。",
     fName: "姓名", fPhone: "您的电话号码", fDate: "日期", fTime: "时间", fGuests: "人数", fNotes: "备注（选填）",
@@ -2627,6 +2639,16 @@ html[lang="zh"] body, html[lang="zh"] input, html[lang="zh"] select, html[lang="
     var again = document.querySelectorAll('select[data-size]');
     for (var i = 0; i < again.length; i++) if (again[i].getAttribute('data-size') === id) again[i].focus({ preventScroll: true });
   });
+  /* sayCart(): tells screen readers what + / - did, e.g. "Cacık, 3 im Korb, Summe 15,30 €" */
+  var sayTimer;
+  function sayCart(id, q) {
+    var it = flatItems().map(chosen).filter(function (x) { return x.id === id; })[0];
+    if (!it) return;
+    clearTimeout(sayTimer); /* several quick taps: only the last one is read out */
+    sayTimer = setTimeout(function () {
+      $('cartLive').textContent = T[lang].cartSay.replace('{n}', function () { return sizeName(it, lang); }).replace('{q}', q).replace('{s}', money(cartTotal()));
+    }, 150);
+  }
   /* view switch, category buttons, phone button to the order box */
   $('menuViews').addEventListener('click', function (ev) {
     var b = ev.target.closest('button[data-view]'), v = b && b.getAttribute('data-view');
@@ -2646,7 +2668,7 @@ html[lang="zh"] body, html[lang="zh"] input, html[lang="zh"] select, html[lang="
     var id = b.getAttribute('data-id'), d = Number(b.getAttribute('data-d'));
     var q = Math.max(0, Math.min(20, (cart[id] || 0) + d));
     if (q) cart[id] = q; else delete cart[id];
-    renderCart();
+    renderCart(); sayCart(id, q);
   });
   /* Order form submit: checks cart, name, phone, pickup time, terms -> review screen */
   $('orderForm').addEventListener('submit', function (ev) {
@@ -2686,7 +2708,10 @@ html[lang="zh"] body, html[lang="zh"] input, html[lang="zh"] select, html[lang="
     renderOrderSummary();
     $('orderForm').hidden = true;
     $('orderSummary').hidden = false;
-    $('orderSummary').scrollIntoView({ behavior: 'smooth', block: 'center' });
+    var box = $('orderSummary');
+    if (box.offsetHeight > window.innerHeight - 270) jump(box); /* long review: start at its heading */
+    else box.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    $('osHead').focus({ preventScroll: true }); /* screen readers say that the review has opened */
   });
   $('osEdit').addEventListener('click', function () {
     $('orderSummary').hidden = true; $('orderForm').hidden = false; $('oName').focus();
@@ -2783,6 +2808,12 @@ html[lang="zh"] body, html[lang="zh"] input, html[lang="zh"] select, html[lang="
   }
   function openView(v, h) { showView(v); window.scrollTo(0, 0); setHash(h); }
   /* routeFromHash(): address suffix -> which page is shown */
+  /* skip link: goes to the heading of the page that is open (start page, Unsere Küche, Impressum, Datenschutz) */
+  $('skipLink').addEventListener('click', function (ev) {
+    ev.preventDefault();
+    var v = ['story', 'legal', 'privacy'].filter(function (id) { return !$(id).hidden; })[0], h = $(v || 'top').querySelector('h1, h2');
+    h.setAttribute('tabindex', '-1'); jump($(v || 'top')); h.focus({ preventScroll: true });
+  });
   function routeFromHash() {
     var h = location.hash;
     showView(h === '#kueche' ? 'story' : h === '#impressum' ? 'legal' : h === '#datenschutz' ? 'privacy' : 'main');
