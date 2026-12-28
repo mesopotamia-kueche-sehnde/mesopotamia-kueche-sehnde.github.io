@@ -413,7 +413,12 @@
     newDay();
     var asked = Date.now();
     api('&after=' + pollFrom()).then(function (r) {
-      if (!r.ok) { setStatus(r.error === 'key' ? 'Passwort falsch' : 'Fehler', 'err'); return; }
+      if (!r.ok && r.error === 'key') {
+        /* the password was changed in the Sheet (tab Zugang): stop, ask for the new one and beep */
+        clearInterval(timer); setStatus('Passwort falsch oder geändert: bitte neu eingeben', 'err');
+        $('setup').style.display = ''; keyEl.value = ''; keyEl.focus(); beep(); return;
+      }
+      if (!r.ok) { setStatus('Fehler', 'err'); return; }
       setStatus('Verbunden · ' + new Date().toLocaleTimeString('de-DE'), 'ok');
       var fresh = r.orders.filter(function (o) { return o.id > lastId && !known(o); });
       if (fresh.length) { beep(); }
