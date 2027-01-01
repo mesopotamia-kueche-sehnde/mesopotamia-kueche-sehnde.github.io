@@ -212,7 +212,7 @@ bdi, .ltr:not(.qrurl) { white-space: nowrap; }
 
 /* ================================================================== */
 /* CSS 2  HEADER + NAVIGATION                                         */
-/* Sticky top bar: logo, language buttons DE/EN/TR/AR/ZH, menu pills. */
+/* Sticky top bar: logo, language button (globe), menu pills.          */
 /* ================================================================== */
 /* header + nav */
 .site-head { position: sticky; top: env(safe-area-inset-top, 0px); z-index: 30; background: var(--hero); color: var(--hero-fg); border-bottom: 1px solid rgba(255,255,255,0.12); }
@@ -222,14 +222,29 @@ html[lang="ar"] .brand { font-family: var(--font-ar); font-weight: 600; }
 .brand svg { flex: none; }
 .brand-n { display: inline-flex; flex-wrap: wrap; column-gap: .3em; line-height: 1.15; }
 @media (max-width: 700px) { .brand { font-size: 1rem; gap: 7px; } .brand-n { flex-direction: column; } }
-.langs { display: flex; gap: 4px; }
-.langs button {
-  min-width: 42px; min-height: 36px; border-radius: 6px; border: 1px solid rgba(255,255,255,0.28);
-  background: transparent; color: var(--hero-fg); font: 600 13px var(--font-body); cursor: pointer;
+/* one globe button; pressing it opens the list of languages (name on top of a see-through flag) */
+/* Arabic has no flag of its own (many countries), so it gets a green sign with an Arabic letter. */
+.lang-box { position: relative; flex: none; }
+.lang-btn {
+  display: grid; place-items: center; width: 44px; height: 44px; border-radius: 999px; border: 1px solid rgba(255,255,255,0.28);
+  background: transparent; color: var(--hero-fg); cursor: pointer; padding: 0;
 }
-.langs button[aria-pressed="true"] { background: var(--accent); color: var(--on-accent); border-color: var(--accent); }
-@media (max-width: 410px) { .head-row { gap: 8px; } .langs { gap: 3px; } .langs button { min-width: 0; padding-inline: 8px; } }
-@media (max-width: 350px) { .brand { font-size: .85rem; } .brand svg { display: none; } .langs button { padding-inline: 5px; } }
+.lang-btn:hover, .lang-btn[aria-expanded="true"] { background: rgba(255,255,255,0.1); }
+.langs {
+  position: absolute; top: calc(100% + 6px); inset-inline-end: 0; z-index: 5; min-width: 190px; padding: 6px;
+  display: grid; gap: 5px; border-radius: 10px; border: 1px solid rgba(255,255,255,0.28); background: var(--hero); box-shadow: 0 10px 28px rgba(0,0,0,0.4);
+}
+.langs[hidden] { display: none; }
+.langs button {
+  position: relative; overflow: hidden; display: grid; place-items: center; min-height: 46px; padding: 0 14px; border-radius: 7px; border: 1px solid rgba(255,255,255,0.25);
+  background: #0a1e2e; color: #fff; font: 700 17px var(--font-body); cursor: pointer;
+}
+.langs svg { position: absolute; inset: 0; width: 100%; height: 100%; opacity: .5; }
+.langs span { position: relative; text-shadow: 0 0 3px #000, 0 0 6px #000, 0 1px 2px #000; }
+.langs button:hover svg { opacity: .65; }
+.langs button[aria-pressed="true"] { border-color: var(--accent); }
+.langs button[aria-pressed="true"]::after { content: ""; position: absolute; inset: 0; border: 3px solid var(--accent); border-radius: 6px; }
+@media (max-width: 350px) { .brand { font-size: .85rem; } }
 .nav { display: flex; gap: 6px; overflow-x: auto; padding-block: 4px 10px; scrollbar-width: none; }
 .nav::-webkit-scrollbar { display: none; }
 .nav button {
@@ -687,7 +702,7 @@ html[lang="zh"] body, html[lang="zh"] input, html[lang="zh"] select, html[lang="
 
 <!-- ================================================================== -->
 <!-- HEADER                                                             -->
-<!-- Logo, language buttons (data-lang) and menu pills (data-go).       -->
+<!-- Logo, globe button with languages (data-lang), menu pills (data-go). -->
 <!-- data-go="x" scrolls to the section with id="x".                    -->
 <!-- data-i18n="key" = text is replaced from the T table in the script. -->
 <!-- ================================================================== -->
@@ -698,12 +713,17 @@ html[lang="zh"] body, html[lang="zh"] input, html[lang="zh"] select, html[lang="
         <svg width="26" height="26" viewBox="0 0 26 26" aria-hidden="true" focusable="false"><path d="M3 21 L13 21 L8 5 Z" fill="var(--accent)"/><path d="M15 12 L24 12 L24 16 L15 16 Z" fill="var(--accent)" opacity="0.75"/></svg>
         <span class="brand-n"><span>Mesopotamia</span> <span>Küche Sehnde</span></span>
       </span>
-      <div class="langs" role="group" aria-label="Sprache / Language">
-        <button type="button" data-lang="de" aria-pressed="true">DE</button>
-        <button type="button" data-lang="en" aria-pressed="false">EN</button>
-        <button type="button" data-lang="tr" aria-pressed="false">TR</button>
-        <button type="button" data-lang="ar" aria-pressed="false">AR</button>
-        <button type="button" data-lang="zh" aria-pressed="false">ZH</button>
+      <div class="lang-box">
+        <button type="button" class="lang-btn" id="langBtn" aria-expanded="false" aria-controls="langList" aria-label="Sprache / Language: Deutsch">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9"/><ellipse cx="12" cy="12" rx="4" ry="9"/><path d="M3.6 9h16.8M3.6 15h16.8"/></svg>
+        </button>
+        <div class="langs" id="langList" role="group" aria-label="Sprache / Language" hidden>
+          <button type="button" data-lang="de" lang="de" aria-pressed="true"><svg viewBox="0 0 69 18" preserveAspectRatio="none" aria-hidden="true" focusable="false"><path fill="#000" d="M0 0h69v18H0z"/><path fill="#d00" d="M0 6h69v12H0z"/><path fill="#ffce00" d="M0 12h69v6H0z"/></svg><span>Deutsch</span></button>
+          <button type="button" data-lang="en" lang="en" aria-pressed="false"><svg viewBox="0 0 69 18" preserveAspectRatio="none" aria-hidden="true" focusable="false"><path fill="#012169" d="M0 0h69v18H0z"/><path stroke="#fff" stroke-width="4" d="M0 0l69 18M69 0L0 18"/><path stroke="#c8102e" stroke-width="1.6" d="M0 0l69 18M69 0L0 18"/><path stroke="#fff" stroke-width="6.4" d="M34.5 0v18M0 9h69"/><path stroke="#c8102e" stroke-width="3.8" d="M34.5 0v18M0 9h69"/></svg><span>English</span></button>
+          <button type="button" data-lang="tr" lang="tr" aria-pressed="false"><svg viewBox="0 0 69 18" preserveAspectRatio="none" aria-hidden="true" focusable="false"><path fill="#e30a17" d="M0 0h69v18H0z"/><circle cx="9" cy="9" r="5" fill="#fff"/><circle cx="10.3" cy="9" r="4" fill="#e30a17"/><path fill="#fff" d="M13.20 9.00 L15.00 8.42 L15.00 6.53 L16.11 8.06 L17.90 7.47 L16.79 9.00 L17.90 10.53 L16.11 9.94 L15.00 11.47 L15.00 9.58Z"/></svg><span>Türkçe</span></button>
+          <button type="button" data-lang="ar" lang="ar" aria-pressed="false"><svg viewBox="0 0 69 18" preserveAspectRatio="none" aria-hidden="true" focusable="false"><path fill="#00703c" d="M0 0h69v18H0z"/><text x="10" y="13" text-anchor="middle" fill="#fff" font-size="15" font-weight="700" font-family="Noto Naskh Arabic, Geeza Pro, Segoe UI, Tahoma, serif">ع</text></svg><span>العربية</span></button>
+          <button type="button" data-lang="zh" lang="zh" aria-pressed="false"><svg viewBox="0 0 69 18" preserveAspectRatio="none" aria-hidden="true" focusable="false"><path fill="#de2910" d="M0 0h69v18H0z"/><path fill="#ffde00" d="M7.00 3.50 L7.90 6.26 L10.80 6.26 L8.45 7.97 L9.35 10.74 L7.00 9.03 L4.65 10.74 L5.55 7.97 L3.20 6.26 L6.10 6.26ZM13.20 1.60 L13.51 2.57 L14.53 2.57 L13.71 3.17 L14.02 4.13 L13.20 3.53 L12.38 4.13 L12.69 3.17 L11.87 2.57 L12.89 2.57ZM16.00 4.60 L16.31 5.57 L17.33 5.57 L16.51 6.17 L16.82 7.13 L16.00 6.53 L15.18 7.13 L15.49 6.17 L14.67 5.57 L15.69 5.57ZM16.00 8.40 L16.31 9.37 L17.33 9.37 L16.51 9.97 L16.82 10.93 L16.00 10.33 L15.18 10.93 L15.49 9.97 L14.67 9.37 L15.69 9.37ZM13.20 11.40 L13.51 12.37 L14.53 12.37 L13.71 12.97 L14.02 13.93 L13.20 13.33 L12.38 13.93 L12.69 12.97 L11.87 12.37 L12.89 12.37Z"/></svg><span>中文</span></button>
+        </div>
       </div>
     </div>
     <nav class="nav view-main" aria-label="Navigation">
@@ -1583,6 +1603,7 @@ html[lang="zh"] body, html[lang="zh"] input, html[lang="zh"] select, html[lang="
     var btns = document.querySelectorAll(".langs button");
     for (var j = 0; j < btns.length; j++) {
       btns[j].setAttribute("aria-pressed", btns[j].getAttribute("data-lang") === l ? "true" : "false");
+      if (btns[j].getAttribute("data-lang") === l) $("langBtn").setAttribute("aria-label", "Sprache / Language: " + btns[j].querySelector("span").textContent);
     }
     renderHours(); buildGuests(); clearErrors(); buildTimes();
     buildOrderTimes(); buildMenuViews(); renderCart(); if (lastOrder && !$("orderSummary").hidden) renderOrderSummary();
@@ -1735,8 +1756,14 @@ html[lang="zh"] body, html[lang="zh"] input, html[lang="zh"] select, html[lang="
 
   var langBtns = document.querySelectorAll(".langs button");
   for (var i = 0; i < langBtns.length; i++) {
-    langBtns[i].addEventListener("click", function () { setLang(this.getAttribute("data-lang"), true); });
+    langBtns[i].addEventListener("click", function () { setLang(this.getAttribute("data-lang"), true); showLangs(false); $("langBtn").focus(); });
   }
+  /* globe button: opens and closes the list; a press elsewhere, Escape or leaving the list closes it */
+  function showLangs(on) { $("langList").hidden = !on; $("langBtn").setAttribute("aria-expanded", on ? "true" : "false"); }
+  $("langBtn").addEventListener("click", function () { showLangs($("langList").hidden); });
+  document.addEventListener("click", function (e) { if (!e.target.closest(".lang-box")) showLangs(false); });
+  document.querySelector(".lang-box").addEventListener("keydown", function (e) { if (e.key === "Escape" && !$("langList").hidden) { showLangs(false); $("langBtn").focus(); } });
+  document.querySelector(".lang-box").addEventListener("focusout", function (e) { if (e.relatedTarget && !this.contains(e.relatedTarget)) showLangs(false); });
   var goEls = document.querySelectorAll("[data-go]");
   for (var g = 0; g < goEls.length; g++) {
     goEls[g].addEventListener("click", function () { go(this.getAttribute("data-go")); });
