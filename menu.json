@@ -2490,7 +2490,7 @@
   "Restaurant_Address": "Breite Str. 35, 31319 Sehnde",
   "Website_Base_URL": "https://mesopotamia-kueche.eatbu.com/",
   "Default_Language": "de",
-  "Announcement_Banner": "January special Calzone-style pide with lamb and vegetables",
+  "Announcement_Banner": "Januar-Special: Pide Calzone mit geschnetzeltem Lammfleisch und Gemüse",
   "GitHub_Images_Base_URL": "./images/",
   "Currency": "€",
   "Categories_Order": "Saisonales, Tagesgericht, Mittagstisch, Kalte Vorspeisen, Warme Vorspeisen, Suppen, Salate, Aus dem Topf, Grillgerichte, Fisch, Steinofen Pide, Pasta & Spezialitäten, Für Kinder, Desserts, Vorspeisen, Platten, Beilagen, Vegetarisch",
@@ -2525,10 +2525,10 @@
   "Special_Hours": "",
   "Small_Direct_Percent": "0",
   "Happy_Hour_Days": "Mon-Sun",
-  "Announcement_Banner_EN": "January special Calzone-style pide with lamb and vegetables",
-  "Announcement_Banner_TR": "Ocak ayına özel: Kuzu eti ve sebzelerle hazırlanan calzone tarzı pide.",
-  "Announcement_Banner_AR": "عرض خاص لشهر يناير: فطيرة كالزون محشوة باللحم والخضار",
-  "Announcement_Banner_ZH": "一月特供：羊肉蔬菜卡尔佐内风味皮塔饼"
+  "Announcement_Banner_EN": "January Special: Pide Calzone with shredded lamb and vegetables",
+  "Announcement_Banner_TR": "Ocak Ayı Özel: Kuzu eti ve sebzelerle hazırlanan Pide Calzone",
+  "Announcement_Banner_AR": "عرض خاص لشهر يناير: كالزوني بيدي مع لحم ضأن مبشور وخضراوات",
+  "Announcement_Banner_ZH": "一月特惠：羊肉丝蔬菜馅饼"
  },
- "updated": "2027-01-02T13:17:01Z"
+ "updated": "2027-01-02T13:21:39Z"
 }
