@@ -2490,7 +2490,7 @@
   "Restaurant_Address": "Breite Str. 35, 31319 Sehnde",
   "Website_Base_URL": "https://mesopotamia-kueche.eatbu.com/",
   "Default_Language": "de",
-  "Announcement_Banner": "Weihnachts-Special im Dezember: Tava Berxe (geschmortes Lammfleisch mit Kräutern und Knoblauchjoghurt)",
+  "Announcement_Banner": "January special Calzone-style pide with lamb and vegetables",
   "GitHub_Images_Base_URL": "./images/",
   "Currency": "€",
   "Categories_Order": "Saisonales, Tagesgericht, Mittagstisch, Kalte Vorspeisen, Warme Vorspeisen, Suppen, Salate, Aus dem Topf, Grillgerichte, Fisch, Steinofen Pide, Pasta & Spezialitäten, Für Kinder, Desserts, Vorspeisen, Platten, Beilagen, Vegetarisch",
@@ -2525,10 +2525,10 @@
   "Special_Hours": "",
   "Small_Direct_Percent": "0",
   "Happy_Hour_Days": "Mon-Sun",
-  "Announcement_Banner_EN": "Christmas special in December: Tava Berxe (braised lamb with herbs and garlic yogurt)",
-  "Announcement_Banner_TR": "Aralık ayında Noel özel yemeği: Tava Berxe (otlar ve sarımsaklı yoğurtla pişirilmiş kuzu eti)",
-  "Announcement_Banner_AR": "طبق خاص بمناسبة عيد الميلاد في ديسمبر: تافا بيركس (لحم ضأن مطهو ببطء مع الأعشاب والزبادي بالثوم)",
-  "Announcement_Banner_ZH": "十二月圣诞特餐：塔瓦·贝尔克斯（香草蒜蓉酸奶炖羊肉）"
+  "Announcement_Banner_EN": "January special Calzone-style pide with lamb and vegetables",
+  "Announcement_Banner_TR": "Ocak ayına özel: Kuzu eti ve sebzelerle hazırlanan calzone tarzı pide.",
+  "Announcement_Banner_AR": "عرض خاص لشهر يناير: فطيرة كالزون محشوة باللحم والخضار",
+  "Announcement_Banner_ZH": "一月特供：羊肉蔬菜卡尔佐内风味皮塔饼"
  },
- "updated": "2026-12-27T19:37:44Z"
+ "updated": "2027-01-02T13:17:01Z"
 }
